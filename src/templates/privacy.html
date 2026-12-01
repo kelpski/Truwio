@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="{{p.lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>{{a.meta.privacyTitle}}</title>
+  <meta name="description" content="{{a.meta.privacyDescription}}">
+  <link rel="canonical" href="{{p.canonical}}">
+  <link rel="alternate" hreflang="en" href="{{p.hrefEn}}">
+  <link rel="alternate" hreflang="lv" href="{{p.hrefLv}}">
+  <link rel="alternate" hreflang="x-default" href="{{p.hrefEn}}">
+  <meta name="theme-color" content="#060912">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Truwio">
+  <meta property="og:title" content="{{a.meta.privacyTitle}}">
+  <meta property="og:description" content="{{a.meta.privacyDescription}}">
+  <meta property="og:url" content="{{p.canonical}}">
+  <meta property="og:image" content="{{p.ogImage}}">
+  <meta property="og:locale" content="{{a.meta.locale}}">
+  <link rel="icon" href="{{p.root}}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{p.root}}assets/img/apple-touch-icon.png">
+  <link rel="preload" href="{{p.root}}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{p.root}}assets/css/styles.css">
+  <script src="{{p.root}}assets/js/main.js" defer></script>
+</head>
+<body class="page-legal" data-lang="{{p.lang}}">
+  <a class="skip" href="#main">{{t.ui.skip}}</a>
+
+  <header class="site-header is-solid" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="{{p.home}}" aria-label="{{a.ui.homeLabel}}">
+        <svg class="brand-icon" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="arcGrad" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#2ee6ff"/></linearGradient></defs>
+          <path class="brand-arc" d="M7 21 Q22 -3 37 21" fill="none" stroke="url(#arcGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7" cy="21" r="3.6" fill="#ffb547"/><circle cx="37" cy="21" r="3.6" fill="#2ee6ff"/>
+        </svg>
+        <span class="brand-word">Truwio</span>
+      </a>
+      <a class="back-link" href="{{p.home}}"><span aria-hidden="true">←</span> {{t.ui.backHome}}</a>
+      <a class="lang-switch" href="{{p.alt}}" hreflang="{{p.otherLang}}" lang="{{p.otherLang}}">
+        <span class="sr-only">{{t.ui.langLabel}}: </span>{{t.ui.switchTo}}
+        <span class="lang-code" aria-hidden="true">{{p.otherLang}}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="legal-main">
+    <article class="wrap prose">
+      <p class="kicker">{{t.privacy.kicker}}</p>
+      <h1>{{t.privacy.title}}</h1>
+      <p class="updated">{{t.privacy.updated}}</p>
+      <p class="lead">{{t.privacy.intro}}</p>
+
+      <h2>{{t.privacy.h1}}</h2>
+      <p>{{t.privacy.p1}}</p>
+
+      <h2>{{t.privacy.h2}}</h2>
+      <p>{{t.privacy.p2}}</p>
+      <p>{{t.privacy.p2b}}</p>
+      <p>{{t.privacy.p2c}}</p>
+
+      <h2>{{t.privacy.h3}}</h2>
+      <ul>
+        <li>{{t.privacy.l3a}}</li>
+        <li>{{t.privacy.l3b}}</li>
+        <li>{{t.privacy.l3c}}</li>
+        <li>{{t.privacy.l3d}}</li>
+        <li>{{t.privacy.l3e}}</li>
+      </ul>
+
+      <h2>{{t.privacy.h4}}</h2>
+      <p>{{t.privacy.p4}}</p>
+      <ul>
+        <li>{{t.privacy.l4a}}</li>
+        <li>{{t.privacy.l4b}}</li>
+        <li>{{t.privacy.l4c}}</li>
+      </ul>
+      <p>{{t.privacy.p4b}}</p>
+
+      <h2>{{t.privacy.h5}}</h2>
+      <p>{{t.privacy.p5}}</p>
+
+      <h2>{{t.privacy.h6}}</h2>
+      <p>{{t.privacy.p6}}</p>
+      <p>{{t.privacy.p6b}}</p>
+
+      <h2>{{t.privacy.h7}}</h2>
+      <p>{{t.privacy.p7}}</p>
+
+      <h2>{{t.privacy.h8}}</h2>
+      <p>{{t.privacy.p8}}</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <p>© {{c.year}} Truwio · {{c.legalName}} · {{t.footer.reg}} {{c.regNumber}}</p>
+      <a href="{{p.home}}">{{t.ui.backHome}}</a>
+    </div>
+  </footer>
+</body>
+</html>

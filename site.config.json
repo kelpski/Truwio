@@ -1,0 +1,10 @@
+{
+  "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders. They show as highlighted markers on the site until you replace them. Run `node build.mjs` after editing.",
+  "siteUrl": "[[SITE_URL]]",
+  "email": "[[EMAIL]]",
+  "linkedin": "[[LINKEDIN_URL]]",
+  "legalName": "[[LEGAL NAME]]",
+  "regNumber": "[[NUMBER]]",
+  "address": "[[ADDRESS]]",
+  "formEndpoint": ""
+}
