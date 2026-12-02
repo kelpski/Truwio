@@ -156,11 +156,11 @@
       </div>
     </section>
 
-    <!-- 02 - Connection -->
-    <section class="chapter chapter-connection" id="suppliers" data-chapter="2" data-dwell="1.1" aria-labelledby="sup-title">
+    <!-- 02 - Connection: three short scenes (suppliers, buyers, results) while the camera orbits the bridge -->
+    <section class="chapter chapter-connection" id="suppliers" data-chapter="2" data-dwell="2.1" data-beats="3" aria-labelledby="sup-title">
       <div class="stage">
-        <div class="content content-split">
-          <div class="col col-suppliers">
+        <div class="content content-beats">
+          <div class="beat beat-suppliers" data-beat="0">
             <p class="overline" data-rise><span class="ov-num">02</span> - Savienojums</p>
             <p class="side-label amber" data-rise>Piegādātājiem</p>
             <h2 id="sup-title" data-split tabindex="-1">Jūs ražojat labu produktu. Truwio atrod pircējus.</h2>
@@ -171,18 +171,13 @@
               <li tabindex="0" data-focus="intro"><h3>Iepazīstināšana</h3><p>Personiska iepazīstināšana ar cilvēkiem, kuri pieņem lēmumus. Nevis auksti saraksti vai masveida e-pasti.</p></li>
               <li tabindex="0" data-focus="support"><h3>Atbalsts darījumā</h3><p>Palīdzība saziņā, atkārtotā sazināšanās un praktiskos jautājumos - līdz parakstītam pasūtījumam.</p></li>
             </ul>
-            <div class="results" data-rise>
-              <h3><span class="pulse" aria-hidden="true"></span>Samaksa galvenokārt par rezultātu</h3>
-              <p>Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenes biznesu, jūsu izmaksas paliek nelielas.</p>
-              <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Pārrunāt jūsu produktu</a>
-            </div>
           </div>
 
-          <div class="col col-buyers" id="buyers" tabindex="-1">
-            <p class="side-label cyan" data-rise>Pircējiem</p>
-            <h2 data-split>Jauni produkti un piegādātāji ar viena personiska kontakta palīdzību</h2>
-            <p class="lead" data-rise>Veikaliem, e-veikaliem, restorāniem, izplatītājiem, dīleriem un uzņēmumiem, kuri meklē ko jaunu - bez desmitiem nevēlamu piedāvājumu šķirošanas.</p>
-            <ul class="points" data-rise>
+          <div class="beat beat-buyers" data-beat="1" id="buyers" tabindex="-1">
+            <p class="side-label cyan">Pircējiem</p>
+            <h2>Jauni produkti un piegādātāji ar viena personiska kontakta palīdzību</h2>
+            <p class="lead">Veikaliem, e-veikaliem, restorāniem, izplatītājiem, dīleriem un uzņēmumiem, kuri meklē ko jaunu - bez desmitiem nevēlamu piedāvājumu šķirošanas.</p>
+            <ul class="points">
               <li tabindex="0" data-focus="intro">Viens kontakts, kurš pazīst piegādātājus un viņu produktus</li>
               <li tabindex="0" data-focus="buyers">Piedāvājumi tiek pārbaudīti atbilstībai jūsu uzņēmumam, pirms tie nonāk pie jums</li>
               <li tabindex="0" data-focus="research">Jūs pērkat tieši no piegādātāja - Truwio nepārdod savā vārdā</li>
@@ -191,7 +186,12 @@
             <a class="btn btn-ghost" href="#contact" data-magnetic data-role-link="buyer">Pastāstiet, ko meklējat</a>
           </div>
 
-          <p class="disclaimer connection-note" data-rise>Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.</p>
+          <div class="beat beat-results" data-beat="2">
+            <h3><span class="pulse" aria-hidden="true"></span>Samaksa galvenokārt par rezultātu</h3>
+            <p>Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenes biznesu, jūsu izmaksas paliek nelielas.</p>
+            <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Pārrunāt jūsu produktu</a>
+            <p class="disclaimer">Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.</p>
+          </div>
         </div>
       </div>
     </section>

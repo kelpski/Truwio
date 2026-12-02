@@ -269,37 +269,60 @@ export async function start({ canvas, state, globeUrl }) {
   scene.add(trail.group);
   const trailSamples = trailCurve.getSpacedPoints(1500);
 
-  /* ---------- Camera keys: arrive (A) and leave (D) for each chapter ---------- */
+  /* ---------- Camera shots: arrive (A), optional resting scenes, leave (D) per chapter ---------- */
   const G = W.globe;
-  const keys = [
-    { p: V(0, 0.4, 8.5), t: V(0, 0.45, 0), side: 0.9 },                 // A0 origin
-    { p: V(1.4, 0.6, -3), t: V(3, 0.2, -26), side: 0.5 },               // D0
-    { p: V(-1, 1.6, -33), t: V(5.4, 0.4, -50), side: 0.85 },            // A1 discovery
-    { p: V(0.6, 1.1, -50), t: V(6.1, 0, -65), side: 0.85 },             // D1
-    { p: V(0, 0.9, -103.5), t: V(0, -0.2, -120), side: 0 },             // A2 connection
-    { p: V(-3.6, 2.6, -105.5), t: V(0, 0, -120), side: 0 },            // D2 (orbit)
-    { p: V(-2, 1.2, -158), t: V(-6.3, 0.2, -172), side: -0.85 },        // A3 alignment
-    { p: V(-3.4, 0.8, -161), t: V(-6, 0, -178), side: -0.85 },          // D3
-    { p: G.clone().add(V(-3.2, 1.6, 17.5)), t: latviaW.clone(), side: 0.8 },   // A4 expansion
-    { p: G.clone().add(V(-10, 5, 33)), t: G.clone().add(V(0, 1.2, 0)), side: 0.72 },   // D4 (pull back)
-    { p: V(-1, 0.6, -288), t: W.trust.clone(), side: -0.85 },           // A5 trust
-    { p: V(-2, 0.5, -291.5), t: W.trust.clone(), side: -0.85 },         // D5
-    { p: V(0, 0.6, -321), t: V(0, 0.2, -345), side: 0 },                // A6 clarity
-    { p: V(0, 0.6, -327), t: V(0, 0.2, -350), side: 0 },                // D6
-    { p: V(0, 0.6, -360), t: V(0, 1.8, -378), side: 0 },                // A7 contact
-    { p: V(0, 0.5, -362), t: V(0, 1.8, -378), side: 0 },                // D7
+  const shots = [
+    [{ p: V(0, 0.4, 8.5), t: V(0, 0.45, 0), side: 0.9 },                  // 00 origin
+     { p: V(1.4, 0.6, -3), t: V(3, 0.2, -26), side: 0.5 }],
+    [{ p: V(-1, 1.6, -33), t: V(5.4, 0.4, -50), side: 0.85 },             // 01 discovery
+     { p: V(0.6, 1.1, -50), t: V(6.1, 0, -65), side: 0.85 }],
+    [{ p: V(2.0, 0.7, -107), t: V(-1.6, 0.1, -120), side: 0.62 },         // 02 suppliers: amber side, text left
+     { p: V(-2.0, 0.7, -107), t: V(1.6, 0.1, -120), side: -0.62 },        //    buyers: cyan side, text right
+     { p: V(0, 2.2, -104.5), t: V(0, -0.9, -120), side: 0 }],             //    results: whole bridge above the text
+    [{ p: V(-2, 1.2, -158), t: V(-6.3, 0.2, -172), side: -0.85 },         // 03 alignment
+     { p: V(-3.4, 0.8, -161), t: V(-6, 0, -178), side: -0.85 }],
+    [{ p: G.clone().add(V(-3.2, 1.6, 17.5)), t: latviaW.clone(), side: 0.8 },  // 04 expansion
+     { p: G.clone().add(V(-10, 5, 33)), t: G.clone().add(V(0, 1.2, 0)), side: 0.72 }],
+    [{ p: V(-1, 0.6, -288), t: W.trust.clone(), side: -0.85 },            // 05 trust
+     { p: V(-2, 0.5, -291.5), t: W.trust.clone(), side: -0.85 }],
+    [{ p: V(0, 0.6, -321), t: V(0, 0.2, -345), side: 0 },                 // 06 clarity
+     { p: V(0, 0.6, -327), t: V(0, 0.2, -350), side: 0 }],
+    [{ p: V(0, 0.6, -360), t: V(0, 1.8, -378), side: 0 },                 // 07 contact
+     { p: V(0, 0.5, -362), t: V(0, 1.8, -378), side: 0 }],
   ];
+  const keys = shots.flat();
   const nKeys = keys.length;
+  const KMAX = 2 * shots.length - 1;
+  const startOf = []; shots.reduce((acc, s, i) => { startOf[i] = acc; return acc + s.length; }, 0);
+  // Scenes inside a chapter: each holds for HOLD of the reading range (must match main.js).
+  const HOLD = 0.22;
+  const sceneMove = (n) => (1 - n * HOLD) / (n - 1);
+  const sceneHome = (j, n) => j * (HOLD + sceneMove(n)) + HOLD / 2;
+  const sceneAt = (r, n) => {
+    const L = HOLD + sceneMove(n); const j = Math.min(n - 1, Math.floor(r / L));
+    return Math.min(n - 1, j + ((r - j * L - HOLD) / sceneMove(n) > 0.5 ? 1 : 0));
+  };
+  // Camera key k (2i = arrive, 2i+1 = leave chapter i) → position along the shot list.
+  const keyIndex = (k) => {
+    const i = Math.min(shots.length - 1, Math.floor(k / 2)); const r = k - 2 * i;
+    const n = shots[i].length, st = startOf[i];
+    if (r <= 1) {
+      if (n === 2) return st + r;
+      const L = HOLD + sceneMove(n); const j = Math.min(n - 1, Math.floor(r / L));
+      return st + j + (j < n - 1 ? smooth((r - j * L - HOLD) / sceneMove(n)) : 0);
+    }
+    return st + n - 1 + (r - 1);
+  };
   const camCurve = new CatmullRomCurve3(keys.map((k) => k.p), false, 'centripetal');
   const tgtCurve = new CatmullRomCurve3(keys.map((k) => k.t), false, 'centripetal');
-  const sideAt = (k) => {
-    const i = Math.min(nKeys - 2, Math.floor(k)); const f = smooth(k - i);
+  const sideAt = (x) => {
+    const i = Math.min(nKeys - 2, Math.floor(x)); const f = smooth(x - i);
     return MathUtils.lerp(keys[i].side, keys[i + 1].side, f);
   };
   // Camera key → how far along the trail is lit.
   const litTable = [];
-  for (let k = 0; k <= nKeys - 1 + 1e-6; k += 0.05) {
-    const t = tgtCurve.getPoint(k / (nKeys - 1));
+  for (let k = 0; k <= KMAX + 1e-6; k += 0.05) {
+    const t = tgtCurve.getPoint(keyIndex(k) / (nKeys - 1));
     let best = 0, bd = Infinity;
     trailSamples.forEach((q, j) => { const d = q.distanceToSquared(t); if (d < bd) { bd = d; best = j; } });
     litTable.push(best / (trailSamples.length - 1));
@@ -627,7 +650,11 @@ export async function start({ canvas, state, globeUrl }) {
 
     // --- Camera key ---
     let kT = state.k;
-    if (reduced) kT = Math.min(nKeys - 1, state.chapter * 2);
+    if (reduced) {
+      // Still compositions: one per chapter, or one per resting scene.
+      const ch = state.chapter, n = shots[ch].length;
+      kT = Math.min(KMAX, ch * 2 + (n > 2 ? sceneHome(sceneAt(state.local[ch] || 0, n), n) : 0));
+    }
     if (state.jump) {
       kS = state.jump.instant || reduced ? state.jump.k : Math.max(0, state.jump.k - 0.9);
       state.jump = null;
@@ -636,8 +663,9 @@ export async function start({ canvas, state, globeUrl }) {
     kS = reduced ? kT : kS + (kT - kS) * (1 - Math.exp(-dt * 3.4));
     if (Math.abs(kT - kS) < 1e-4) kS = kT;
     vel = MathUtils.lerp(vel, (kS - prev) / Math.max(dt, 1e-3), 0.2);
-    const k = clamp(kS, 0, nKeys - 1);
-    const kn = k / (nKeys - 1);
+    const k = clamp(kS, 0, KMAX);
+    const kp = keyIndex(k);
+    const kn = kp / (nKeys - 1);
 
     // --- Intro (logo forms, camera eases back into the hero composition) ---
     const it = reduced ? 1 : clamp((now - introStart) / 1000 / 3.2);
@@ -665,7 +693,7 @@ export async function start({ canvas, state, globeUrl }) {
     roll = MathUtils.lerp(roll, reduced ? 0 : clamp(-turn * 0.6 * Math.min(1, Math.abs(vel) * 1.2), -0.18, 0.18), 0.06);
     camera.rotateZ(roll);
     // Composition: shift the frame so the chapter's visual sits beside the text.
-    const side = sideAt(k) * (mobile ? 0.12 : 1) * ipos;
+    const side = sideAt(kp) * (mobile ? 0.12 : 1) * ipos;
     camera.setViewOffset(Wpx, Hpx, -side * 0.2 * Wpx, mobile ? 0.16 * Hpx * ipos : 0, Wpx, Hpx);
 
     // --- Global atmosphere ---

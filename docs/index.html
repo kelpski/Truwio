@@ -156,11 +156,11 @@
       </div>
     </section>
 
-    <!-- 02 - Connection -->
-    <section class="chapter chapter-connection" id="suppliers" data-chapter="2" data-dwell="1.1" aria-labelledby="sup-title">
+    <!-- 02 - Connection: three short scenes (suppliers, buyers, results) while the camera orbits the bridge -->
+    <section class="chapter chapter-connection" id="suppliers" data-chapter="2" data-dwell="2.1" data-beats="3" aria-labelledby="sup-title">
       <div class="stage">
-        <div class="content content-split">
-          <div class="col col-suppliers">
+        <div class="content content-beats">
+          <div class="beat beat-suppliers" data-beat="0">
             <p class="overline" data-rise><span class="ov-num">02</span> - Connection</p>
             <p class="side-label amber" data-rise>For suppliers</p>
             <h2 id="sup-title" data-split tabindex="-1">You make a good product. Truwio finds the buyers.</h2>
@@ -171,18 +171,13 @@
               <li tabindex="0" data-focus="intro"><h3>Introductions</h3><p>Warm, personal introductions to the people who make decisions. Not cold lists, not mass emails.</p></li>
               <li tabindex="0" data-focus="support"><h3>Deal support</h3><p>Help with communication, follow-ups and practical questions, all the way to a signed order.</p></li>
             </ul>
-            <div class="results" data-rise>
-              <h3><span class="pulse" aria-hidden="true"></span>Paid mainly on results</h3>
-              <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.</p>
-              <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Discuss your product</a>
-            </div>
           </div>
 
-          <div class="col col-buyers" id="buyers" tabindex="-1">
-            <p class="side-label cyan" data-rise>For buyers</p>
-            <h2 data-split>New products and suppliers, through one personal contact</h2>
-            <p class="lead" data-rise>For stores, e-stores, restaurants, distributors, dealers and companies looking for something new - without sorting through dozens of cold pitches.</p>
-            <ul class="points" data-rise>
+          <div class="beat beat-buyers" data-beat="1" id="buyers" tabindex="-1">
+            <p class="side-label cyan">For buyers</p>
+            <h2>New products and suppliers, through one personal contact</h2>
+            <p class="lead">For stores, e-stores, restaurants, distributors, dealers and companies looking for something new - without sorting through dozens of cold pitches.</p>
+            <ul class="points">
               <li tabindex="0" data-focus="intro">One contact who knows the suppliers and their products</li>
               <li tabindex="0" data-focus="buyers">Offers checked for fit with your business before they reach you</li>
               <li tabindex="0" data-focus="research">You buy directly from the supplier - Truwio does not sell in its own name</li>
@@ -191,7 +186,12 @@
             <a class="btn btn-ghost" href="#contact" data-magnetic data-role-link="buyer">Tell me what you're looking for</a>
           </div>
 
-          <p class="disclaimer connection-note" data-rise>The visualisation is illustrative. It does not show real clients, deals or partners.</p>
+          <div class="beat beat-results" data-beat="2">
+            <h3><span class="pulse" aria-hidden="true"></span>Paid mainly on results</h3>
+            <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.</p>
+            <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Discuss your product</a>
+            <p class="disclaimer">The visualisation is illustrative. It does not show real clients, deals or partners.</p>
+          </div>
         </div>
       </div>
     </section>

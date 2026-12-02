@@ -94,6 +94,18 @@
     const steps = [...document.querySelectorAll('[data-step]')];
     const stepsList = document.querySelector('[data-steps]');
     const markets = [...document.querySelectorAll('[data-market]')];
+    // Chapters split into scenes (data-beats): each scene holds while the camera rests on its key.
+    // Must match keyIndex() in galaxy.js: HOLD of the reading range per scene, the rest is camera moves.
+    const HOLD = 0.22;
+    const beatInfo = (n) => { const move = (1 - n * HOLD) / (n - 1); return { L: HOLD + move, move }; };
+    const beatAt = (local, n) => {
+      const { L, move } = beatInfo(n);
+      const j = Math.min(n - 1, Math.floor(local / L));
+      const f = (local - j * L - HOLD) / move;
+      return Math.min(n - 1, j + (f > 0.5 ? 1 : 0));
+    };
+    const beatHome = (j, n) => j * beatInfo(n).L + HOLD / 2;
+    const beatChapters = chapters.map((ch) => (ch.dataset.beats ? { n: +ch.dataset.beats, beats: [...ch.querySelectorAll('[data-beat]')] } : null));
     const flash = document.querySelector('.warp-flash');
     state.local = new Array(N).fill(0);
 
@@ -185,6 +197,11 @@
       if (stepsList) stepsList.style.setProperty('--steps', Math.max(0, (sOn - 1) / 3));
       const mOn = state.reduced ? 4 : on(state.local[4]);
       markets.forEach((el, j) => el.classList.toggle('is-on', j < mOn));
+      beatChapters.forEach((b, j) => {
+        if (!b) return;
+        const shown = beatAt(state.local[j], b.n);
+        b.beats.forEach((el, i) => el.classList.toggle('is-shown', i === shown));
+      });
 
       // Rail + nav
       if (rail) rail.style.setProperty('--journey', (k / (2 * N - 1)).toFixed(4));
@@ -223,6 +240,10 @@
       const m = M[ci];
       if (el === m.el) return { top: m.top, ci };
       // An element inside a chapter: place it under the header while the stage is pinned.
+      const beat = el.closest('[data-beat]');
+      if (beat && beatChapters[ci] && !state.mobile) {
+        return { top: m.top + beatHome(+beat.dataset.beat, beatChapters[ci].n) * (m.readEnd - m.top), ci };
+      }
       const inStage = el.getBoundingClientRect().top - m.stage.getBoundingClientRect().top;
       const top = clamp(m.top + Math.max(0, inStage - 100) * (m.overflow > 0 ? 1 : 0), m.top, m.readEnd);
       return { top, ci };
@@ -258,6 +279,17 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       requestAnimationFrame(() => go(location.hash, { push: false, instant: true }));
     }
+
+    /* ---------- Keyboard focus inside a resting scene brings that scene forward ---------- */
+    beatChapters.forEach((b, ci) => {
+      if (!b) return;
+      chapters[ci].addEventListener('focusin', (e) => {
+        const beat = e.target.closest('[data-beat]');
+        if (!beat || beat.classList.contains('is-shown') || state.mobile) return;
+        const m = M[ci];
+        window.scrollTo({ top: m.top + beatHome(+beat.dataset.beat, b.n) * (m.readEnd - m.top), behavior: 'instant' });
+      });
+    });
 
     /* ---------- Service highlights → constellation ---------- */
     document.querySelectorAll('[data-focus]').forEach((li) => {
