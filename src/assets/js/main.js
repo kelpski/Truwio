@@ -1,4 +1,4 @@
-/* Truwio — page behaviour. No dependencies.
+/* Truwio - page behaviour. No dependencies.
    On the home page this also runs the journey: it turns the native scroll position into
    a camera position for the 3D galaxy (window.truwioJourney), choreographs chapter content
    and loads the galaxy module. The Privacy Policy page only uses the shared parts. */
@@ -18,7 +18,7 @@
   const state = (window.truwioJourney = {
     k: 0,               // camera key: chapter i spans 2i (arrive) → 2i+1 (leave) → 2i+2 (next arrive)
     chapter: 0,
-    local: [],          // reading progress within each chapter, 0–1
+    local: [],          // reading progress within each chapter, 0-1
     focus: null,        // highlighted service in the Connection chapter
     mouse: { x: 0, y: 0 },
     reduced: reduceMQ.matches,
@@ -361,7 +361,7 @@
         if (email) {
           const lines = [
             `${S.name || 'Name'}: ${data.get('name')}`,
-            `${S.company || 'Company'}: ${data.get('company') || '—'}`,
+            `${S.company || 'Company'}: ${data.get('company') || '-'}`,
             `${S.email || 'Email'}: ${data.get('email')}`,
             `${S.role || 'Role'} ${data.get('role') === 'buyer' ? S.roleBuyer : S.roleSupplier}`,
             '', data.get('message'),
