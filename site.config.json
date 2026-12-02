@@ -1,8 +1,8 @@
 {
   "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders. They show as highlighted markers on the site until you replace them. Run `node build.mjs` after editing.",
-  "siteUrl": "[[SITE_URL]]",
-  "email": "[[EMAIL]]",
-  "linkedin": "[[LINKEDIN_URL]]",
+  "siteUrl": "https://truwio.com",
+  "email": "Kristofers@truwio.com",
+  "linkedin": "https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/",
   "legalName": "[[LEGAL NAME]]",
   "regNumber": "[[NUMBER]]",
   "address": "[[ADDRESS]]",

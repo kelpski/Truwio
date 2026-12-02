@@ -49,7 +49,7 @@ function configFor(lang) {
   c.emailHref = isPh(cfg.email) ? '#contact' : `mailto:${cfg.email}`;
   c.emailReal = isPh(cfg.email) ? '' : cfg.email;
   c.linkedinHtml = isPh(cfg.linkedin) ? phHtml(cfg.linkedin)
-    : `<a href="${esc(cfg.linkedin)}" rel="noopener me" target="_blank">${esc(cfg.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</a>`;
+    : `<a href="${esc(cfg.linkedin)}" rel="noopener me" target="_blank">${esc(decodeURIComponent(cfg.linkedin).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
   c.endpoint = isPh(cfg.formEndpoint) ? '' : cfg.formEndpoint;
   c.year = String(new Date().getFullYear());
   return c;
