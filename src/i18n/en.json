@@ -168,13 +168,16 @@
   "footer": {
     "tagline": "Trusted introductions to new markets",
     "legal": "Legal details",
-    "legalName": "Legal name",
-    "reg": "Registration no.",
+    "legalName": "Name",
     "address": "Address",
     "email": "Email",
     "privacy": "Privacy Policy",
     "cookies": "Cookies: this website does not use cookies or tracking. Fonts are served from this site, not from third parties.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "status": "Status",
+    "statusValue": "Self-employed, registered with the State Revenue Service of Latvia",
+    "vat": "VAT no.",
+    "tradingAs": "Truwio is the trading name of {{c.legalName}}."
   },
   "privacy": {
     "kicker": "Legal",
@@ -182,7 +185,7 @@
     "updated": "Last updated: [[DATE]]",
     "intro": "This policy explains how Truwio collects and uses personal data, why, and what rights you have under the EU General Data Protection Regulation (GDPR).",
     "h1": "1. Who is responsible for your data",
-    "p1": "The data controller is <strong>[[LEGAL NAME]]</strong>, registration number [[NUMBER]], [[ADDRESS]], operating as Truwio. Contact: {{c.emailHtml}}.",
+    "p1": "The data controller is <strong>{{c.legalName}}</strong>, a self-employed person registered with the State Revenue Service of Latvia and trading as Truwio, {{c.address}}. Contact: {{c.emailHtml}}.",
     "h2": "2. What data I collect",
     "p2": "<strong>Contact form and email.</strong> When you use the contact form or write to me, I receive your name, company, email address, whether you are a supplier or buyer, your message and anything else you choose to share.",
     "p2b": "<strong>Business contacts.</strong> To find buyers for suppliers, I collect business contact details of people at companies that may be interested — such as name, job title, company, work email and phone number — from public sources like company websites, business registers and professional networks, or directly from the people themselves.",

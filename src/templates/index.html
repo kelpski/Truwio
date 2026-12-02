@@ -45,7 +45,7 @@
     "inLanguage": "{{p.lang}}",
     "founder": { "@type": "Person", "name": "Kristofers Kelpis" },
     "areaServed": ["Latvia", "Lithuania", "Estonia", "Europe"],
-    "address": { "@type": "PostalAddress", "addressCountry": "LV" },
+    "address": { "@type": "PostalAddress", "streetAddress": "Tīnūžu šoseja 21", "addressLocality": "Ikšķile", "addressRegion": "Ogres novads", "postalCode": "LV-5052", "addressCountry": "LV" },
     "knowsLanguage": ["en", "lv"]
   }
   </script>
@@ -430,13 +430,15 @@
           <span class="brand-word">Truwio</span>
         </a>
         <p>{{t.footer.tagline}}</p>
+        <p class="fine">{{t.footer.tradingAs}}</p>
       </div>
       <div>
         <h2 class="footer-h">{{t.footer.legal}}</h2>
         <dl class="legal">
           <div><dt>{{t.footer.legalName}}</dt><dd>{{c.legalName}}</dd></div>
-          <div><dt>{{t.footer.reg}}</dt><dd>{{c.regNumber}}</dd></div>
+          <div><dt>{{t.footer.status}}</dt><dd>{{t.footer.statusValue}}</dd></div>
           <div><dt>{{t.footer.address}}</dt><dd>{{c.address}}</dd></div>
+          {{c.vatRowHtml}}
           <div><dt>{{t.footer.email}}</dt><dd>{{c.emailHtml}}</dd></div>
         </dl>
       </div>

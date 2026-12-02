@@ -50,6 +50,7 @@ function configFor(lang) {
   c.emailReal = isPh(cfg.email) ? '' : cfg.email;
   c.linkedinHtml = isPh(cfg.linkedin) ? phHtml(cfg.linkedin)
     : `<a href="${esc(cfg.linkedin)}" rel="noopener me" target="_blank">${esc(decodeURIComponent(cfg.linkedin).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
+  c.vatRowHtml = isPh(cfg.vatNumber) ? '' : `<div><dt>${esc(dict[lang].footer.vat)}</dt><dd>${esc(cfg.vatNumber)}</dd></div>`;
   c.endpoint = isPh(cfg.formEndpoint) ? '' : cfg.formEndpoint;
   c.year = String(new Date().getFullYear());
   return c;

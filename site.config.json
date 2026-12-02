@@ -1,10 +1,10 @@
 {
-  "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders. They show as highlighted markers on the site until you replace them. Run `node build.mjs` after editing.",
+  "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders and show as highlighted markers on the site. vatNumber: leave empty until VAT-registered; the VAT line then stays hidden. Run `node build.mjs` after editing.",
   "siteUrl": "https://truwio.com",
   "email": "Kristofers@truwio.com",
   "linkedin": "https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/",
-  "legalName": "[[LEGAL NAME]]",
-  "regNumber": "[[NUMBER]]",
-  "address": "[[ADDRESS]]",
+  "legalName": "Kristofers [[Ķelpis or Kelpis? Confirm spelling]]",
+  "address": "Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052",
+  "vatNumber": "",
   "formEndpoint": ""
 }

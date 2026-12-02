@@ -168,13 +168,16 @@
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",
     "legal": "Rekvizīti",
-    "legalName": "Juridiskais nosaukums",
-    "reg": "Reģistrācijas nr.",
+    "legalName": "Vārds, uzvārds",
     "address": "Adrese",
     "email": "E-pasts",
     "privacy": "Privātuma politika",
     "cookies": "Sīkdatnes: šī vietne neizmanto sīkdatnes vai izsekošanu. Fonti tiek ielādēti no šīs vietnes, nevis no trešajām pusēm.",
-    "rights": "Visas tiesības aizsargātas."
+    "rights": "Visas tiesības aizsargātas.",
+    "status": "Statuss",
+    "statusValue": "Pašnodarbināta persona, reģistrēta Valsts ieņēmumu dienestā",
+    "vat": "PVN reģ. nr.",
+    "tradingAs": "Truwio ir zīmols, ar kuru darbojas {{c.legalName}}."
   },
   "privacy": {
     "kicker": "Juridiskā informācija",
@@ -182,7 +185,7 @@
     "updated": "Pēdējo reizi atjaunināta: [[DATUMS]]",
     "intro": "Šajā politikā skaidrots, kā Truwio vāc un izmanto personas datus, kāpēc, un kādas tiesības jums ir saskaņā ar ES Vispārīgo datu aizsardzības regulu (VDAR).",
     "h1": "1. Kas atbild par jūsu datiem",
-    "p1": "Datu pārzinis ir <strong>[[JURIDISKAIS NOSAUKUMS]]</strong>, reģistrācijas numurs [[NUMURS]], [[ADRESE]], kas darbojas ar nosaukumu Truwio. Kontakti: {{c.emailHtml}}.",
+    "p1": "Datu pārzinis ir <strong>{{c.legalName}}</strong> — pašnodarbināta persona, reģistrēta Valsts ieņēmumu dienestā, kas darbojas ar zīmolu Truwio, {{c.address}}. Kontakti: {{c.emailHtml}}.",
     "h2": "2. Kādus datus es vācu",
     "p2": "<strong>Kontaktforma un e-pasts.</strong> Ja izmantojat kontaktformu vai rakstāt man, es saņemu jūsu vārdu, uzņēmumu, e-pasta adresi, informāciju, vai esat piegādātājs vai pircējs, jūsu ziņu un citu informāciju, ko izvēlaties sniegt.",
     "p2b": "<strong>Biznesa kontakti.</strong> Lai atrastu pircējus piegādātājiem, es vācu potenciāli ieinteresētu uzņēmumu darbinieku biznesa kontaktinformāciju — piemēram, vārdu, amatu, uzņēmumu, darba e-pastu un tālruni — no publiskiem avotiem, piemēram, uzņēmumu tīmekļa vietnēm, komercreģistriem un profesionālajiem tīkliem, vai tieši no pašiem cilvēkiem.",
