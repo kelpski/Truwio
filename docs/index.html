@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://truwio.com/">
   <link rel="alternate" hreflang="lv" href="https://truwio.com/lv/">
   <link rel="alternate" hreflang="x-default" href="https://truwio.com/">
-  <meta name="theme-color" content="#060912">
+  <meta name="theme-color" content="#05070f">
   <meta name="color-scheme" content="dark">
 
   <meta property="og:type" content="website">
@@ -33,6 +33,7 @@
   <link rel="preload" href="./assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/journey.css">
 
   <script type="application/ld+json">
   {
@@ -51,11 +52,18 @@
   </script>
   <script src="./assets/js/main.js" defer></script>
 </head>
-<body data-lang="en" data-strings="./assets/js/strings.en.json">
+<body class="journey" data-lang="en" data-strings="./assets/js/strings.en.json"
+      data-galaxy="./assets/js/galaxy.js" data-globe="./assets/data/globe-land.json">
   <a class="skip" href="#main">Skip to content</a>
 
+  <!-- One persistent 3D galaxy behind the whole journey -->
+  <div class="galaxy-fallback" aria-hidden="true"></div>
+  <canvas class="galaxy" id="galaxy" aria-hidden="true"></canvas>
+  <div class="galaxy-veil" aria-hidden="true"></div>
+  <div class="warp-flash" aria-hidden="true"></div>
+
   <header class="site-header" data-header>
-    <div class="wrap header-inner">
+    <div class="header-bar">
       <a class="brand" href="./#top" aria-label="Truwio — home">
         <svg class="brand-icon" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
           <defs>
@@ -63,9 +71,7 @@
               <stop offset="0" stop-color="#ffb547"/>
               <stop offset="1" stop-color="#2ee6ff"/>
             </linearGradient>
-            <filter id="arcGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="1.6"/>
-            </filter>
+            <filter id="arcGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
           </defs>
           <path d="M7 21 Q22 -3 37 21" fill="none" stroke="url(#arcGrad)" stroke-width="3.2" stroke-linecap="round" filter="url(#arcGlow)" opacity=".75"/>
           <path class="brand-arc" d="M7 21 Q22 -3 37 21" fill="none" stroke="url(#arcGrad)" stroke-width="2" stroke-linecap="round"/>
@@ -100,328 +106,262 @@
     </div>
   </header>
 
+  <!-- Chapter progress -->
+  <nav class="chapter-rail" aria-label="Journey chapters">
+    <ol>
+      <li><a href="#top" data-rail="0"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">00 — Origin</span></a></li>
+      <li><a href="#how" data-rail="1"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">01 — Discovery</span></a></li>
+      <li><a href="#suppliers" data-rail="2"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">02 — Connection</span></a></li>
+      <li><a href="#pricing" data-rail="3"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">03 — Alignment</span></a></li>
+      <li><a href="#markets" data-rail="4"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">04 — Expansion</span></a></li>
+      <li><a href="#about" data-rail="5"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">05 — Trust</span></a></li>
+      <li><a href="#faq" data-rail="6"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">06 — Clarity</span></a></li>
+      <li><a href="#contact" data-rail="7"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">07 — Contact</span></a></li>
+    </ol>
+    <span class="rail-track" aria-hidden="true"><span class="rail-fill"></span></span>
+  </nav>
+
   <main id="main">
-    <!-- 1. HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <canvas class="hero-canvas" data-network aria-hidden="true"></canvas>
-      <div class="hero-veil" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Independent business development · Based in Latvia</p>
-        <h1 id="hero-title" class="hero-title reveal" style="--d:1">Trusted introductions to <span class="grad">new markets</span></h1>
-        <p class="hero-sub reveal" style="--d:2">Truwio helps manufacturers and suppliers find real buyers in Latvia, the Baltics and Europe. You pay mainly on results.</p>
-        <div class="hero-ctas reveal" style="--d:3">
-          <a class="btn btn-primary" href="#suppliers">I'm a supplier <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#contact">Get in touch</a>
-        </div>
-        <p class="hero-note reveal" style="--d:4">A one-person service with a personal approach — you deal directly with the person doing the work.</p>
-      </div>
-      <a class="scroll-cue" href="#how" aria-label="Scroll to learn more"><span aria-hidden="true"></span></a>
-    </section>
-
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 2. HOW IT WORKS -->
-    <section class="section" id="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker">Process</p>
-          <h2 id="how-title">How it works</h2>
-          <p class="lead">Four clear steps from first conversation to first order. You are kept informed at every stage.</p>
-        </header>
-        <ol class="steps" data-steps>
-          <li class="step glass reveal" style="--d:0">
-            <span class="step-num" aria-hidden="true">01</span>
-            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span>
-            <h3>Research</h3>
-            <p>I study your product, pricing and the target market to understand who is most likely to buy — and why.</p>
-          </li>
-          <li class="step glass reveal" style="--d:1">
-            <span class="step-num" aria-hidden="true">02</span>
-            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 20.5 4l-6.5 17-3-7.5z"/><path d="m11 13.5 3.5-3.5"/></svg></span>
-            <h3>Outreach & qualification</h3>
-            <p>I contact potential buyers directly, present your offer and check real interest, volumes and fit before anyone's time is spent.</p>
-          </li>
-          <li class="step glass reveal" style="--d:2">
-            <span class="step-num" aria-hidden="true">03</span>
-            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="2.5"/><circle cx="19" cy="16" r="2.5"/><path d="M7 14.5C9 8 15 8 17 14.5"/></svg></span>
-            <h3>Introduction</h3>
-            <p>When a buyer is genuinely interested, I introduce you to each other, with the context both sides need.</p>
-          </li>
-          <li class="step glass reveal" style="--d:3">
-            <span class="step-num" aria-hidden="true">04</span>
-            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>
-            <h3>Support until the deal closes</h3>
-            <p>I stay involved through samples, quotes, questions and follow-ups until the deal is done.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 3. FOR SUPPLIERS -->
-    <section class="section" id="suppliers" aria-labelledby="sup-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker kicker-amber">For suppliers</p>
-          <h2 id="sup-title">You make a good product. Truwio finds the buyers.</h2>
-          <p class="lead">For manufacturers and product or service suppliers from Europe and Asia who want customers in Latvia, the Baltics and wider Europe.</p>
-        </header>
-        <div class="grid grid-4">
-          <article class="card glass reveal" style="--d:0">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-            <h3>Market research</h3><p>A clear picture of the market: who buys products like yours, at what price points and through which channels.</p>
-          </article>
-          <article class="card glass reveal" style="--d:1">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span>
-            <h3>Finding and qualifying buyers</h3><p>Stores, e-stores, restaurants, distributors, dealers and companies — contacted personally and checked for real interest.</p>
-          </article>
-          <article class="card glass reveal" style="--d:2">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 20c.8-3.5 3-5.5 5.5-5.5s4.7 2 5.5 5.5M13 15c1-.4 2-.5 3-.5 2.5 0 4.7 2 5.5 5.5"/></svg></span>
-            <h3>Introductions</h3><p>Warm, personal introductions to the people who make decisions. Not cold lists, not mass emails.</p>
-          </article>
-          <article class="card glass reveal" style="--d:3">
-            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 13.5 3.5 9 8 4.5M3.5 9H15a5.5 5.5 0 0 1 0 11h-3"/></svg></span>
-            <h3>Deal support</h3><p>Help with communication, follow-ups and practical questions, all the way to a signed order.</p>
-          </article>
-        </div>
-        <div class="callout glass reveal">
-          <div>
-            <h3 class="callout-title"><span class="pulse" aria-hidden="true"></span>Paid mainly on results</h3>
-            <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.</p>
+    <!-- 00 — Origin -->
+    <section class="chapter chapter-origin" id="top" data-chapter="0" data-dwell="0.15" aria-labelledby="hero-title">
+      <div class="stage">
+        <div class="content side-left">
+          <p class="eyebrow" data-rise><span class="dot" aria-hidden="true"></span>Independent business development, based in Latvia</p>
+          <h1 id="hero-title" class="hero-title" data-split tabindex="-1">Trusted introductions to <span class="grad">new markets</span></h1>
+          <p class="hero-sub" data-rise>Truwio helps manufacturers and suppliers find real buyers in Latvia, the Baltics and Europe. You pay mainly on results.</p>
+          <div class="hero-ctas" data-rise>
+            <a class="btn btn-primary btn-glow" href="#suppliers" data-magnetic data-role-link="supplier">I'm a supplier</a>
+            <a class="btn btn-ghost" href="#contact" data-magnetic>Get in touch</a>
           </div>
-          <a class="btn btn-primary" href="#contact" data-role-link="supplier">Discuss your product <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="hero-note" data-rise>A one-person service with a personal approach — you deal directly with the person doing the work.</p>
+        </div>
+        <a class="explore" href="#how" data-rise><span class="explore-line" aria-hidden="true"></span>Explore the journey</a>
+      </div>
+    </section>
+
+    <!-- 01 — Discovery -->
+    <section class="chapter" id="how" data-chapter="1" data-dwell="1.5" aria-labelledby="how-title">
+      <div class="stage">
+        <div class="content side-left">
+          <p class="overline" data-rise><span class="ov-num">01</span> — Discovery</p>
+          <h2 id="how-title" data-split tabindex="-1">How it works</h2>
+          <p class="lead" data-rise>Four clear steps from first conversation to first order. You are kept informed at every stage.</p>
+          <ol class="steps" data-steps>
+            <li class="step" data-step="0"><span class="step-num" aria-hidden="true">01</span><div><h3>Research</h3><p>I study your product, pricing and the target market to understand who is most likely to buy — and why.</p></div></li>
+            <li class="step" data-step="1"><span class="step-num" aria-hidden="true">02</span><div><h3>Outreach & qualification</h3><p>I contact potential buyers directly, present your offer and check real interest, volumes and fit before anyone's time is spent.</p></div></li>
+            <li class="step" data-step="2"><span class="step-num" aria-hidden="true">03</span><div><h3>Introduction</h3><p>When a buyer is genuinely interested, I introduce you to each other, with the context both sides need.</p></div></li>
+            <li class="step" data-step="3"><span class="step-num" aria-hidden="true">04</span><div><h3>Support until the deal closes</h3><p>I stay involved through samples, quotes, questions and follow-ups until the deal is done.</p></div></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
+    <!-- 02 — Connection -->
+    <section class="chapter chapter-connection" id="suppliers" data-chapter="2" data-dwell="1.1" aria-labelledby="sup-title">
+      <div class="stage">
+        <div class="content content-split">
+          <div class="col col-suppliers">
+            <p class="overline" data-rise><span class="ov-num">02</span> — Connection</p>
+            <p class="side-label amber" data-rise>For suppliers</p>
+            <h2 id="sup-title" data-split tabindex="-1">You make a good product. Truwio finds the buyers.</h2>
+            <p class="lead" data-rise>For manufacturers and product or service suppliers from Europe and Asia who want customers in Latvia, the Baltics and wider Europe.</p>
+            <ul class="services" aria-label="What suppliers get" data-rise>
+              <li tabindex="0" data-focus="research"><h3>Market research</h3><p>A clear picture of the market: who buys products like yours, at what price points and through which channels.</p></li>
+              <li tabindex="0" data-focus="buyers"><h3>Finding and qualifying buyers</h3><p>Stores, e-stores, restaurants, distributors, dealers and companies — contacted personally and checked for real interest.</p></li>
+              <li tabindex="0" data-focus="intro"><h3>Introductions</h3><p>Warm, personal introductions to the people who make decisions. Not cold lists, not mass emails.</p></li>
+              <li tabindex="0" data-focus="support"><h3>Deal support</h3><p>Help with communication, follow-ups and practical questions, all the way to a signed order.</p></li>
+            </ul>
+            <div class="results" data-rise>
+              <h3><span class="pulse" aria-hidden="true"></span>Paid mainly on results</h3>
+              <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.</p>
+              <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Discuss your product</a>
+            </div>
+          </div>
 
-    <!-- 4. FOR BUYERS -->
-    <section class="section" id="buyers" aria-labelledby="buy-title">
-      <div class="wrap split">
-        <header class="section-head reveal">
-          <p class="kicker">For buyers</p>
-          <h2 id="buy-title">New products and suppliers, through one personal contact</h2>
-          <p class="lead">For stores, e-stores, restaurants, distributors, dealers and companies looking for something new — without sorting through dozens of cold pitches.</p>
-          <a class="btn btn-ghost" href="#contact" data-role-link="buyer">Tell me what you're looking for <span class="arrow" aria-hidden="true">→</span></a>
-        </header>
-        <ul class="checklist glass reveal" style="--d:1">
-          <li>One contact who knows the suppliers and their products</li>
-          <li>Offers checked for fit with your business before they reach you</li>
-          <li>You buy directly from the supplier — Truwio does not sell in its own name</li>
-          <li>Introductions to suppliers working with Truwio cost you nothing. A dedicated search for suppliers is available on commission, agreed in writing.</li>
-        </ul>
+          <div class="col col-buyers" id="buyers" tabindex="-1">
+            <p class="side-label cyan" data-rise>For buyers</p>
+            <h2 data-split>New products and suppliers, through one personal contact</h2>
+            <p class="lead" data-rise>For stores, e-stores, restaurants, distributors, dealers and companies looking for something new — without sorting through dozens of cold pitches.</p>
+            <ul class="points" data-rise>
+              <li tabindex="0" data-focus="intro">One contact who knows the suppliers and their products</li>
+              <li tabindex="0" data-focus="buyers">Offers checked for fit with your business before they reach you</li>
+              <li tabindex="0" data-focus="research">You buy directly from the supplier — Truwio does not sell in its own name</li>
+              <li tabindex="0" data-focus="support">Introductions to suppliers working with Truwio cost you nothing. A dedicated search for suppliers is available on commission, agreed in writing.</li>
+            </ul>
+            <a class="btn btn-ghost" href="#contact" data-magnetic data-role-link="buyer">Tell me what you're looking for</a>
+          </div>
+
+          <p class="disclaimer connection-note" data-rise>The visualisation is illustrative. It does not show real clients, deals or partners.</p>
+        </div>
       </div>
     </section>
 
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 5. HOW TRUWIO IS PAID -->
-    <section class="section" id="pricing" aria-labelledby="pay-title">
-      <div class="wrap">
-        <header class="section-head reveal">
-          <p class="kicker kicker-amber">Fees</p>
-          <h2 id="pay-title">How Truwio is paid</h2>
-          <p class="lead">Transparent and fair: Truwio does well when you do. Everything is agreed in writing before any outreach begins.</p>
-        </header>
-        <div class="pay-grid">
-          <article class="card glass card-feature reveal" style="--d:0">
-            <span class="badge" aria-hidden="true">%</span>
-            <h3>Commission or success fee</h3><p>A percentage of sales, or a fixed fee, on deals that come from Truwio's introductions. The rate is agreed with each supplier in advance.</p>
-          </article>
-          <article class="card glass reveal" style="--d:1">
-            <span class="badge badge-amber" aria-hidden="true">+</span>
-            <h3>Optional small retainer</h3><p>Sometimes a modest monthly retainer covers research and outreach time. If it applies, it is discussed openly and agreed upfront.</p>
-          </article>
-          <div class="agreement glass reveal" style="--d:2">
+    <!-- 03 — Alignment -->
+    <section class="chapter" id="pricing" data-chapter="3" data-dwell="0.7" aria-labelledby="pay-title">
+      <div class="stage">
+        <div class="content side-right">
+          <p class="overline" data-rise><span class="ov-num">03</span> — Alignment</p>
+          <h2 id="pay-title" data-split tabindex="-1">How Truwio is paid</h2>
+          <p class="lead" data-rise>Transparent and fair: Truwio does well when you do. Everything is agreed in writing before any outreach begins.</p>
+          <div class="terms" data-rise>
+            <div class="term"><span class="term-mark" aria-hidden="true">%</span><div><h3>Commission or success fee</h3><p>A percentage of sales, or a fixed fee, on deals that come from Truwio's introductions. The rate is agreed with each supplier in advance.</p></div></div>
+            <div class="term"><span class="term-mark amber" aria-hidden="true">+</span><div><h3>Optional small retainer</h3><p>Sometimes a modest monthly retainer covers research and outreach time. If it applies, it is discussed openly and agreed upfront.</p></div></div>
+          </div>
+          <div class="agreement" data-rise>
             <h3>A written agreement covers:</h3>
-            <ul class="checklist plain">
+            <ul>
               <li><strong>The rate</strong> — commission or success fee, and any retainer</li>
               <li><strong>When commission is earned</strong> — clearly defined, so there are no surprises</li>
               <li><strong>A tail period</strong> — how repeat orders from introduced buyers are treated, and for how long</li>
               <li><strong>Excluded customers</strong> — your existing customers are listed and excluded</li>
             </ul>
           </div>
+          <p class="fine" data-rise>Truwio does not hold stock, import goods or sell in its own name. Contracts, delivery and invoicing are directly between supplier and buyer.</p>
         </div>
-        <p class="fine reveal">Truwio does not hold stock, import goods or sell in its own name. Contracts, delivery and invoicing are directly between supplier and buyer.</p>
       </div>
     </section>
 
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 6. MARKETS -->
-    <section class="section" id="markets" aria-labelledby="mkt-title">
-      <div class="wrap split split-markets">
-        <div class="rings-wrap reveal" data-rings>
-          <svg class="rings" viewBox="0 0 400 400" role="img" aria-label="Diagram: three expanding rings — Latvia at the centre, then the Baltics, then wider Europe.">
-            <defs>
-              <radialGradient id="coreGlow">
-                <stop offset="0" stop-color="#2ee6ff" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#2ee6ff" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle class="ripple" cx="200" cy="200" r="60"/>
-            <circle class="ripple r2" cx="200" cy="200" r="60"/>
-            <circle class="ripple r3" cx="200" cy="200" r="60"/>
-            <circle class="ring ring-3" cx="200" cy="200" r="180"/>
-            <circle class="ring ring-2" cx="200" cy="200" r="118"/>
-            <circle class="ring ring-1" cx="200" cy="200" r="58"/>
-            <circle cx="200" cy="200" r="46" fill="url(#coreGlow)"/>
-            <g class="ring-dots">
-              <circle cx="306" cy="125" r="2.5"/><circle cx="96" cy="152" r="2"/><circle cx="262" cy="350" r="2.2"/>
-              <circle cx="54" cy="268" r="2"/><circle cx="350" cy="250" r="2.4"/><circle cx="148" cy="38" r="2"/>
-              <circle cx="300" cy="230" r="2.2" class="amber"/><circle cx="128" cy="250" r="2" class="amber"/>
-            </g>
-            <circle class="core" cx="200" cy="200" r="7"/>
-            <text class="ring-label l1" x="200" y="230" text-anchor="middle">Latvia</text>
-            <text class="ring-label l2" x="200" y="100" text-anchor="middle">The Baltics</text>
-            <text class="ring-label l3" x="200" y="40" text-anchor="middle">Wider Europe</text>
-          </svg>
-        </div>
-        <div>
-          <header class="section-head reveal">
-            <p class="kicker">Markets</p>
-            <h2 id="mkt-title">Start close to home, then grow outwards</h2>
-            <p class="lead">Most work starts in Latvia and expands as a product proves itself.</p>
-          </header>
-          <ol class="market-list">
-            <li class="reveal" style="--d:1"><span class="mk-dot" aria-hidden="true"></span><div><h3>Latvia</h3><p>Home market. Local knowledge, local language and in-person meetings.</p></div></li>
-            <li class="reveal" style="--d:2"><span class="mk-dot" aria-hidden="true"></span><div><h3>The Baltics</h3><p>Latvia, Lithuania and Estonia — a natural next step once a product works locally.</p></div></li>
-            <li class="reveal" style="--d:3"><span class="mk-dot" aria-hidden="true"></span><div><h3>Wider Europe</h3><p>Further European markets, as your product and capacity allow.</p></div></li>
+    <!-- 04 — Expansion -->
+    <section class="chapter" id="markets" data-chapter="4" data-dwell="1.4" aria-labelledby="mkt-title">
+      <div class="stage">
+        <div class="content side-left">
+          <p class="overline" data-rise><span class="ov-num">04</span> — Expansion</p>
+          <h2 id="mkt-title" data-split tabindex="-1">Start close to home, then grow outwards</h2>
+          <p class="lead" data-rise>Most work starts in Latvia and expands as a product proves itself.</p>
+          <ol class="markets" data-markets>
+            <li data-market="0"><span class="mk-dot" aria-hidden="true"></span><div><h3>Latvia</h3><p>Home market. Local knowledge, local language and in-person meetings.</p></div></li>
+            <li data-market="1"><span class="mk-dot" aria-hidden="true"></span><div><h3>The Baltics</h3><p>Latvia, Lithuania and Estonia — a natural next step once a product works locally.</p></div></li>
+            <li data-market="2"><span class="mk-dot" aria-hidden="true"></span><div><h3>Wider Europe</h3><p>Further European markets, as your product and capacity allow.</p></div></li>
+            <li data-market="3"><span class="mk-dot" aria-hidden="true"></span><div><h3>Where suppliers come from</h3><p>Manufacturers and suppliers from Europe and Asia — the starting point of each introduction.</p></div></li>
           </ol>
+          <p class="disclaimer" data-rise>The globe shows target markets and potential coverage — not existing customers, partners or operations.</p>
         </div>
       </div>
     </section>
 
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 7. ABOUT -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="wrap about">
-        <figure class="portrait reveal">
-          <!-- Replace with: <img src="./assets/img/kristofers.jpg" alt="Photo of Kristofers Ķelpis" width="480" height="560" loading="lazy"> -->
-          <div class="portrait-ph" role="img" aria-label="Photo of Kristofers Ķelpis (Placeholder — to be completed)">
-            <svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 136c4-30 22-46 46-46s42 16 46 46"/></svg>
-            <span><mark class="ph" title="Placeholder">[PHOTO]</mark></span>
-          </div>
-        </figure>
-        <div>
-          <header class="section-head reveal">
-            <p class="kicker kicker-amber">About</p>
-            <h2 id="about-title">Truwio is run by Kristofers Ķelpis</h2>
-          </header>
-          <p class="reveal">Kristofers is based in Riga and studies engineering at Ogres Valsts ģimnāzija. He started Truwio because many good products never reach the shops, restaurants and companies that would want them — simply because nobody makes the introduction. Truwio is his way of being that link: careful research, honest communication and follow-through until the deal is done.</p>
-          <p class="reveal">Truwio is a one-person service. You deal with me directly, from the first call to the closed deal — no hand-offs, no account managers.</p>
-          <dl class="facts reveal">
-            <div><dt>Based in</dt><dd>Riga, Latvia</dd></div>
-            <div><dt>Languages</dt><dd>English, Latvian</dd></div>
-            <div><dt>Works with</dt><dd>Suppliers from Europe and Asia</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 8. FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap narrow">
-        <header class="section-head center reveal">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Questions, answered plainly</h2>
-        </header>
-        <div class="faq">
-          <details class="glass reveal"><summary>Who pays you?</summary><div class="faq-body"><p>Whoever asks Truwio to work for them. Usually that is the supplier, who pays a commission or success fee on deals that come from Truwio's introductions, sometimes with a small monthly retainer. If you are a buyer and Truwio introduces you to a supplier it works for, there is no cost to you. If you would like Truwio to search for suppliers on your behalf, that is also possible on commission — always agreed in writing first.</p></div></details>
-          <details class="glass reveal"><summary>What kinds of products do you work with?</summary><div class="faq-body"><p>Products and services from manufacturers and suppliers in Europe and Asia that suit stores, e-stores, restaurants, distributors, dealers and companies. Not sure your product fits? Ask — you'll get an honest answer.</p></div></details>
-          <details class="glass reveal"><summary>Do you hold stock?</summary><div class="faq-body"><p>No. Truwio does not hold stock, import goods or sell in its own name. Buyers order directly from the supplier, and contracts, delivery and invoicing are between the two of you.</p></div></details>
-          <details class="glass reveal"><summary>Which markets do you cover?</summary><div class="faq-body"><p>Latvia first, then the other Baltic countries — Lithuania and Estonia — and wider Europe.</p></div></details>
-          <details class="glass reveal"><summary>How do we start?</summary><div class="faq-body"><p>Send a short message through the contact form. We'll have a call, I'll check whether there is a realistic market for your product, and if it makes sense we'll agree terms in writing before any outreach begins.</p></div></details>
-          <details class="glass reveal"><summary>Is there a written agreement?</summary><div class="faq-body"><p>Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded.</p></div></details>
-        </div>
-      </div>
-    </section>
-
-    <div class="connector" aria-hidden="true"><span class="connector-line"></span></div>
-
-    <!-- 9. CONTACT -->
-    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap split split-contact">
-        <div>
-          <header class="section-head reveal">
-            <p class="kicker kicker-amber">Contact</p>
-            <h2 id="contact-title">Get in touch</h2>
-            <p class="lead">Tell me a little about your product, or what you're looking for. I'll reply personally within 2 working days.</p>
-          </header>
-          <div class="direct reveal">
-            <h3>Or contact directly</h3>
-            <dl>
-              <div><dt>Email</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
-              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/" rel="noopener me" target="_blank">linkedin.com/in/kristofers-ķelpis-3ab596387</a></dd></div>
+    <!-- 05 — Trust -->
+    <section class="chapter chapter-trust" id="about" data-chapter="5" data-dwell="0.6" aria-labelledby="about-title">
+      <div class="stage">
+        <div class="content content-person">
+          <figure class="portrait" data-rise>
+            <!-- Replace with: <img src="./assets/img/kristofers.jpg" alt="Photo of Kristofers Ķelpis" width="480" height="560" loading="lazy"> -->
+            <div class="portrait-ph" role="img" aria-label="Photo of Kristofers Ķelpis (Placeholder — to be completed)">
+              <svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 136c4-30 22-46 46-46s42 16 46 46"/></svg>
+              <span><mark class="ph" title="Placeholder">[PHOTO]</mark></span>
+            </div>
+            <span class="portrait-light" aria-hidden="true"></span>
+          </figure>
+          <div class="person-text">
+            <p class="overline" data-rise><span class="ov-num">05</span> — Trust</p>
+            <h2 id="about-title" class="statement" data-split tabindex="-1">Behind every connection is a person.</h2>
+            <h3 class="person-name" data-rise>Truwio is run by Kristofers Ķelpis</h3>
+            <p data-rise>Kristofers is based in Riga and studies engineering at Ogres Valsts ģimnāzija. He started Truwio because many good products never reach the shops, restaurants and companies that would want them — simply because nobody makes the introduction. Truwio is his way of being that link: careful research, honest communication and follow-through until the deal is done.</p>
+            <p data-rise>Truwio is a one-person service. You deal with me directly, from the first call to the closed deal — no hand-offs, no account managers.</p>
+            <dl class="facts" data-rise>
+              <div><dt>Based in</dt><dd>Riga, Latvia</dd></div>
+              <div><dt>Languages</dt><dd>English, Latvian</dd></div>
+              <div><dt>Works with</dt><dd>Suppliers from Europe and Asia</dd></div>
             </dl>
           </div>
         </div>
+      </div>
+    </section>
 
-        <form class="form glass reveal" id="contact-form" action="https://formspree.io/f/xbgonwvk" method="post" novalidate
-              data-endpoint="https://formspree.io/f/xbgonwvk" data-email="Kristofers@truwio.com">
-          <div class="form-summary" role="alert" data-form-summary hidden></div>
+    <!-- 06 — Clarity -->
+    <section class="chapter" id="faq" data-chapter="6" data-dwell="0.4" aria-labelledby="faq-title">
+      <div class="stage">
+        <div class="content content-center">
+          <p class="overline" data-rise><span class="ov-num">06</span> — Clarity</p>
+          <h2 id="faq-title" data-split tabindex="-1">Questions, answered plainly</h2>
+          <div class="faq" data-rise>
+            <details><summary>Who pays you?</summary><div class="faq-body"><p>Whoever asks Truwio to work for them. Usually that is the supplier, who pays a commission or success fee on deals that come from Truwio's introductions, sometimes with a small monthly retainer. If you are a buyer and Truwio introduces you to a supplier it works for, there is no cost to you. If you would like Truwio to search for suppliers on your behalf, that is also possible on commission — always agreed in writing first.</p></div></details>
+            <details><summary>What kinds of products do you work with?</summary><div class="faq-body"><p>Products and services from manufacturers and suppliers in Europe and Asia that suit stores, e-stores, restaurants, distributors, dealers and companies. Not sure your product fits? Ask — you'll get an honest answer.</p></div></details>
+            <details><summary>Do you hold stock?</summary><div class="faq-body"><p>No. Truwio does not hold stock, import goods or sell in its own name. Buyers order directly from the supplier, and contracts, delivery and invoicing are between the two of you.</p></div></details>
+            <details><summary>Which markets do you cover?</summary><div class="faq-body"><p>Latvia first, then the other Baltic countries — Lithuania and Estonia — and wider Europe.</p></div></details>
+            <details><summary>How do we start?</summary><div class="faq-body"><p>Send a short message through the contact form. We'll have a call, I'll check whether there is a realistic market for your product, and if it makes sense we'll agree terms in writing before any outreach begins.</p></div></details>
+            <details><summary>Is there a written agreement?</summary><div class="faq-body"><p>Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded.</p></div></details>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="field">
-            <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
-            <p class="err" id="e-name" data-err-for="name"></p>
-          </div>
-          <div class="field">
-            <label for="f-company">Company</label>
-            <input id="f-company" name="company" type="text" autocomplete="organization">
-          </div>
-          <div class="field field-full">
-            <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" inputmode="email">
-            <p class="err" id="e-email" data-err-for="email"></p>
-          </div>
-
-          <fieldset class="field field-full roles" aria-describedby="e-role">
-            <legend>I'm a… <span class="req" aria-hidden="true">*</span></legend>
-            <div class="seg">
-              <input type="radio" id="r-supplier" name="role" value="supplier" required>
-              <label for="r-supplier">Supplier</label>
-              <input type="radio" id="r-buyer" name="role" value="buyer">
-              <label for="r-buyer">Buyer</label>
+    <!-- 07 — Contact -->
+    <section class="chapter chapter-contact" id="contact" data-chapter="7" data-dwell="0" aria-labelledby="contact-title">
+      <div class="stage">
+        <div class="content content-contact">
+          <div class="contact-intro">
+            <p class="overline" data-rise><span class="ov-num">07</span> — Contact</p>
+            <h2 id="contact-title" data-split tabindex="-1">Your next market starts with a connection.</h2>
+            <p class="lead" data-rise>Tell me a little about your product, or what you're looking for. I'll reply personally within 2 working days.</p>
+            <div class="direct" data-rise>
+              <h3>Or contact directly</h3>
+              <dl>
+                <div><dt>Email</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/" rel="noopener me" target="_blank">linkedin.com/in/kristofers-ķelpis-3ab596387</a></dd></div>
+              </dl>
             </div>
-            <p class="err" id="e-role" data-err-for="role"></p>
-          </fieldset>
-
-          <div class="field field-full">
-            <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
-            <textarea id="f-message" name="message" rows="5" required placeholder="What do you make, or what are you looking for?" aria-describedby="e-message"></textarea>
-            <p class="err" id="e-message" data-err-for="message"></p>
           </div>
 
-          <!-- Spam trap: hidden from people, left empty by them -->
-          <div class="hp" aria-hidden="true">
-            <label for="f-website">Website</label>
-            <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
-          </div>
+          <form class="form" id="contact-form" action="https://formspree.io/f/xbgonwvk" method="post" novalidate data-rise
+                data-endpoint="https://formspree.io/f/xbgonwvk" data-email="Kristofers@truwio.com">
+            <div class="form-summary" role="alert" data-form-summary hidden></div>
 
-          <div class="field field-full consent">
-            <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
-            <label for="f-consent">I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href="./privacy.html">Privacy Policy</a>.</label>
-            <p class="err" id="e-consent" data-err-for="consent"></p>
-          </div>
+            <div class="field">
+              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <p class="err" id="e-name" data-err-for="name"></p>
+            </div>
+            <div class="field">
+              <label for="f-company">Company</label>
+              <input id="f-company" name="company" type="text" autocomplete="organization">
+            </div>
+            <div class="field field-full">
+              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" inputmode="email">
+              <p class="err" id="e-email" data-err-for="email"></p>
+            </div>
 
-          <input type="hidden" name="language" value="en">
-          <div class="form-foot field-full">
-            <p class="req-note"><span aria-hidden="true">*</span> Required</p>
-            <button class="btn btn-primary" type="submit" data-submit>Send message <span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-          <p class="form-status field-full" role="status" aria-live="polite" data-form-status></p>
-        </form>
+            <fieldset class="field field-full roles" aria-describedby="e-role">
+              <legend>I'm a… <span class="req" aria-hidden="true">*</span></legend>
+              <div class="seg">
+                <input type="radio" id="r-supplier" name="role" value="supplier" required>
+                <label for="r-supplier">Supplier</label>
+                <input type="radio" id="r-buyer" name="role" value="buyer">
+                <label for="r-buyer">Buyer</label>
+              </div>
+              <p class="err" id="e-role" data-err-for="role"></p>
+            </fieldset>
+
+            <div class="field field-full">
+              <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
+              <textarea id="f-message" name="message" rows="4" required placeholder="What do you make, or what are you looking for?" aria-describedby="e-message"></textarea>
+              <p class="err" id="e-message" data-err-for="message"></p>
+            </div>
+
+            <!-- Spam trap: hidden from people, left empty by them -->
+            <div class="hp" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field field-full consent">
+              <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
+              <label for="f-consent">I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href="./privacy.html">Privacy Policy</a>.</label>
+              <p class="err" id="e-consent" data-err-for="consent"></p>
+            </div>
+
+            <input type="hidden" name="language" value="en">
+            <div class="form-foot field-full">
+              <p class="req-note"><span aria-hidden="true">*</span> Required</p>
+              <button class="btn btn-primary btn-glow" type="submit" data-submit data-magnetic>Send message</button>
+            </div>
+            <p class="form-status field-full" role="status" aria-live="polite" data-form-status></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- 10. FOOTER -->
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div class="footer-brand">

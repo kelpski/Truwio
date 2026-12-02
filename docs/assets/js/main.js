@@ -1,116 +1,309 @@
-/* Truwio — site behaviour. No dependencies. */
+/* Truwio — page behaviour. No dependencies.
+   On the home page this also runs the journey: it turns the native scroll position into
+   a camera position for the 3D galaxy (window.truwioJourney), choreographs chapter content
+   and loads the galaxy module. The Privacy Policy page only uses the shared parts. */
 (() => {
   'use strict';
 
   const doc = document.documentElement;
   doc.classList.add('js');
+  const body = document.body;
   const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let reduced = reduceMQ.matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const isJourney = body.classList.contains('journey');
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = (t) => t * t * (3 - 2 * t);
 
-  /* ---------- Header state ---------- */
+  /* ---------- Shared state read by the galaxy every frame ---------- */
+  const state = (window.truwioJourney = {
+    k: 0,               // camera key: chapter i spans 2i (arrive) → 2i+1 (leave) → 2i+2 (next arrive)
+    chapter: 0,
+    local: [],          // reading progress within each chapter, 0–1
+    focus: null,        // highlighted service in the Connection chapter
+    mouse: { x: 0, y: 0 },
+    reduced: reduceMQ.matches,
+    jump: null,         // set when navigation jumps far; the galaxy glides into the destination
+    success: 0,         // timestamp of a delivered contact message
+    intro: false,
+    mobile: window.matchMedia('(max-width: 900px)').matches,
+  });
+  reduceMQ.addEventListener('change', (e) => { state.reduced = e.matches; });
+
+  /* ---------- Header ---------- */
   const header = document.querySelector('[data-header]');
-  const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 24);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  const onScrollHeader = () => header && header.classList.toggle('is-scrolled', window.scrollY > 24);
+  onScrollHeader();
+  window.addEventListener('scroll', onScrollHeader, { passive: true });
 
   /* ---------- Mobile nav ---------- */
   const toggle = document.querySelector('[data-nav-toggle]');
   const menu = document.querySelector('[data-nav-menu]');
+  let setMenu = () => {};
   if (toggle && menu) {
     const label = toggle.querySelector('[data-nav-label]');
-    const setOpen = (open) => {
+    setMenu = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
       menu.classList.toggle('is-open', open);
       header.classList.toggle('menu-open', open);
       if (label) label.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
     };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     });
-    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   }
 
-  /* ---------- Keep the section when switching language ---------- */
+  /* ---------- Language switch: keep the chapter, fade between pages ---------- */
   document.querySelectorAll('[data-lang-switch]').forEach((a) => {
-    a.addEventListener('click', () => {
-      if (location.hash && location.hash.length > 1) a.href = a.href.split('#')[0] + location.hash;
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      const hash = location.hash && location.hash.length > 1 ? location.hash : '';
+      const href = a.href.split('#')[0] + hash;
+      if (state.reduced) { a.href = href; return; }
+      e.preventDefault();
+      body.classList.add('page-leave');
+      setTimeout(() => { location.href = href; }, 220);
     });
   });
+  window.addEventListener('pageshow', () => body.classList.remove('page-leave'));
 
-  /* ---------- Active nav link ---------- */
-  const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]:not(.btn)')];
-  if (navLinks.length && 'IntersectionObserver' in window) {
-    const map = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        navLinks.forEach((a) => a.removeAttribute('aria-current'));
-        const link = map.get(en.target.id);
-        if (link) link.setAttribute('aria-current', 'true');
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
-  }
-
-  /* ---------- Scroll reveals ---------- */
-  const revealEls = document.querySelectorAll('.reveal, .connector, [data-rings]');
-  if ('IntersectionObserver' in window && !reduced) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-in'));
-  }
-
-  /* ---------- Steps progress line ---------- */
-  const steps = document.querySelector('[data-steps]');
-  if (steps && !reduced) {
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = steps.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.35)));
-      steps.style.setProperty('--progress', p.toFixed(3));
-    };
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  } else if (steps) {
-    steps.style.setProperty('--progress', '1');
-  }
-
-  /* ---------- Card glow follows pointer ---------- */
-  document.querySelectorAll('.card, .step').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      el.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-  });
-
-  /* ---------- Contact form: pre-select role from CTA ---------- */
+  /* ---------- Contact role pre-selection ---------- */
   document.querySelectorAll('[data-role-link]').forEach((a) => {
     a.addEventListener('click', () => {
       const radio = document.querySelector(`input[name="role"][value="${a.dataset.roleLink}"]`);
       if (radio) radio.checked = true;
     });
   });
-  const supplierHero = document.querySelector('.hero .btn-primary');
 
   /* ---------- Contact form ---------- */
   const form = document.getElementById('contact-form');
   if (form) initForm(form);
 
+  if (isJourney) initJourney();
+
+  /* ======================================================================
+     Journey
+     ====================================================================== */
+  function initJourney() {
+    const chapters = [...document.querySelectorAll('.chapter')];
+    const N = chapters.length;
+    const railLinks = [...document.querySelectorAll('[data-rail]')];
+    const rail = document.querySelector('.chapter-rail');
+    const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]:not(.btn)')];
+    const steps = [...document.querySelectorAll('[data-step]')];
+    const stepsList = document.querySelector('[data-steps]');
+    const markets = [...document.querySelectorAll('[data-market]')];
+    const flash = document.querySelector('.warp-flash');
+    state.local = new Array(N).fill(0);
+
+    /* Intro: the logo forms first (animation only; content is in the page from the start). */
+    if (!state.reduced && window.scrollY < 10 && !location.hash) {
+      doc.classList.add('intro-play');
+      state.intro = true;
+      setTimeout(() => doc.classList.remove('intro-play'), 4200);
+    }
+
+    /* Split headings into words for masked reveals. Elements (like the gradient phrase) stay whole. */
+    document.querySelectorAll('[data-split]').forEach((el) => {
+      let i = 0;
+      const wrap = (node) => {
+        const w = document.createElement('span'); w.className = 'w';
+        const wi = document.createElement('span'); wi.className = 'wi'; wi.style.setProperty('--i', i++);
+        wi.appendChild(node); w.appendChild(wi); return w;
+      };
+      [...el.childNodes].forEach((node) => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            frag.appendChild(/^\s+$/.test(part) ? document.createTextNode(part) : wrap(document.createTextNode(part)));
+          });
+          el.replaceChild(frag, node);
+        } else {
+          el.replaceChild(wrap(node.cloneNode(true)), node);
+        }
+      });
+    });
+    chapters.forEach((ch) => ch.querySelectorAll('[data-rise]').forEach((el, i) => el.style.setProperty('--r', i)));
+
+    /* ---------- Measuring ---------- */
+    let vh = window.innerHeight;
+    let M = []; // { top, readEnd, next }
+    const measure = () => {
+      vh = window.innerHeight;
+      state.mobile = window.innerWidth <= 900;
+      M = chapters.map((ch) => {
+        const stage = ch.querySelector('.stage');
+        const dwell = parseFloat(ch.dataset.dwell || '0') * vh * (state.mobile ? 0.7 : 1);
+        ch.style.setProperty('--dwell', `${dwell}px`);
+        const overflow = Math.max(0, stage.offsetHeight - vh);
+        stage.style.setProperty('--stick', `${-overflow}px`);
+        return { el: ch, stage, dwell, overflow };
+      });
+      M.forEach((m, i) => {
+        m.top = m.el.getBoundingClientRect().top + window.scrollY;
+        m.readEnd = m.top + m.overflow + m.dwell;
+      });
+      M.forEach((m, i) => { m.next = i < N - 1 ? M[i + 1].top : m.readEnd + vh; });
+      update();
+    };
+
+    /* ---------- Scroll → camera and choreography ---------- */
+    let lastChapter = -1;
+    const update = () => {
+      if (!M.length) return;
+      const s = window.scrollY;
+      let i = 0;
+      for (let j = 0; j < N; j++) if (s >= M[j].top - 1) i = j;
+      const m = M[i];
+      let k, current = i;
+      if (s <= m.readEnd || i === N - 1) {
+        const local = clamp((s - m.top) / Math.max(1, m.readEnd - m.top));
+        k = 2 * i + (i === N - 1 && m.readEnd <= m.top ? 1 : local);
+      } else {
+        const u = clamp((s - m.readEnd) / Math.max(1, m.next - m.readEnd));
+        k = 2 * i + 1 + smooth(u);
+        if (u > 0.55) current = i + 1;
+      }
+      state.k = k;
+      state.chapter = current;
+
+      M.forEach((c, j) => {
+        state.local[j] = clamp((s - c.top) / Math.max(1, c.readEnd - c.top));
+        const exit = j === N - 1 ? 0 : clamp((s - c.readEnd) / (0.5 * vh));
+        const content = c.stage.firstElementChild;
+        if (content) content.style.setProperty('--exit', state.reduced ? Math.min(exit * 2, 1) : exit);
+        const active = s >= c.top - 0.62 * vh && s <= c.next - 0.15 * vh;
+        c.el.classList.toggle('is-active', active);
+      });
+
+      // Discovery steps and market rings unfold with reading progress.
+      const on = (p) => [0.02, 0.27, 0.52, 0.77].filter((t) => p >= t).length;
+      const sOn = state.reduced ? 4 : on(state.local[1]);
+      steps.forEach((el, j) => el.classList.toggle('is-on', j < sOn));
+      if (stepsList) stepsList.style.setProperty('--steps', Math.max(0, (sOn - 1) / 3));
+      const mOn = state.reduced ? 4 : on(state.local[4]);
+      markets.forEach((el, j) => el.classList.toggle('is-on', j < mOn));
+
+      // Rail + nav
+      if (rail) rail.style.setProperty('--journey', (k / (2 * N - 1)).toFixed(4));
+      if (current !== lastChapter) {
+        lastChapter = current;
+        railLinks.forEach((a, j) => {
+          a.classList.toggle('is-past', j < current);
+          if (j === current) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+        });
+        const id = chapters[current].id;
+        navLinks.forEach((a) => {
+          const target = a.getAttribute('href').slice(1);
+          if (target === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+    };
+
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
+    }, { passive: true });
+    let rt;
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 60); });
+      chapters.forEach((ch) => ro.observe(ch.querySelector('.stage')));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+
+    /* ---------- Navigation: short controlled transitions ---------- */
+    const chapterOf = (el) => chapters.indexOf(el.closest('.chapter'));
+    const scrollTargetFor = (el) => {
+      const ci = chapterOf(el);
+      if (ci < 0) return { top: el.getBoundingClientRect().top + window.scrollY - 90, ci: N - 1 };
+      const m = M[ci];
+      if (el === m.el) return { top: m.top, ci };
+      // An element inside a chapter: place it under the header while the stage is pinned.
+      const inStage = el.getBoundingClientRect().top - m.stage.getBoundingClientRect().top;
+      const top = clamp(m.top + Math.max(0, inStage - 100) * (m.overflow > 0 ? 1 : 0), m.top, m.readEnd);
+      return { top, ci };
+    };
+    const go = (hash, { push = true, instant = false } = {}) => {
+      const el = hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+      if (!el) return false;
+      const { top, ci } = scrollTargetFor(el);
+      const far = Math.abs(ci - state.chapter) >= 2;
+      if (instant || state.reduced || far) {
+        if (far && !instant && !state.reduced && flash) {
+          flash.classList.remove('is-on'); void flash.offsetWidth; flash.classList.add('is-on');
+        }
+        window.scrollTo({ top, behavior: 'instant' });
+        state.jump = { k: 2 * ci + (top > M[ci].top + 2 ? state.local[ci] : 0), instant: instant || state.reduced };
+      } else {
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+      if (push) history.pushState(null, '', hash);
+      const focusEl = el.matches('[tabindex]') ? el : el.querySelector('[tabindex="-1"]');
+      if (focusEl) focusEl.focus({ preventScroll: true });
+      return true;
+    };
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const hash = a.getAttribute('href');
+      if (hash === '#main') return;
+      if (go(hash)) { e.preventDefault(); setMenu(false); }
+    });
+    window.addEventListener('popstate', () => go(location.hash || '#top', { push: false, instant: true }));
+    if (location.hash) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      requestAnimationFrame(() => go(location.hash, { push: false, instant: true }));
+    }
+
+    /* ---------- Service highlights → constellation ---------- */
+    document.querySelectorAll('[data-focus]').forEach((li) => {
+      const on = () => { state.focus = li.dataset.focus; li.classList.add('is-lit'); };
+      const off = () => { if (state.focus === li.dataset.focus) state.focus = null; li.classList.remove('is-lit'); };
+      li.addEventListener('pointerenter', on); li.addEventListener('pointerleave', off);
+      li.addEventListener('focus', on); li.addEventListener('blur', off);
+    });
+
+    /* ---------- Pointer: camera parallax + magnetic buttons ---------- */
+    window.addEventListener('pointermove', (e) => {
+      state.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      state.mouse.y = -((e.clientY / window.innerHeight) * 2 - 1);
+    }, { passive: true });
+    if (finePointer) {
+      document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          if (state.reduced) return;
+          const r = btn.getBoundingClientRect();
+          const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+          btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
+        });
+        btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+      });
+    }
+
+    /* ---------- Load the galaxy ---------- */
+    const canvas = document.getElementById('galaxy');
+    const gl = (() => {
+      try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (_) { return false; }
+    })();
+    if (!gl || !canvas) { doc.classList.add('no-webgl'); return; }
+    const src = new URL(body.dataset.galaxy, location.href).href;
+    import(src)
+      .then((mod) => mod.start({ canvas, state, globeUrl: new URL(body.dataset.globe, location.href).href }))
+      .then(() => { canvas.classList.add('is-ready'); doc.classList.add('galaxy-ready'); })
+      .catch((err) => { console.warn('Galaxy unavailable:', err); doc.classList.add('no-webgl'); });
+  }
+
+  /* ======================================================================
+     Contact form
+     ====================================================================== */
   async function initForm(form) {
     let S = {};
     try {
-      const res = await fetch(document.body.dataset.strings, { cache: 'force-cache' });
+      const res = await fetch(body.dataset.strings, { cache: 'force-cache' });
       if (res.ok) S = await res.json();
     } catch (_) { /* fall back to browser validation messages */ }
 
@@ -128,7 +321,6 @@
       message: { el: form.elements.message, test: (v) => v.trim().length > 1, msg: 'errMessage' },
       consent: { el: form.elements.consent, test: () => form.elements.consent.checked, msg: 'errConsent' },
     };
-
     const setErr = (key, on) => {
       const f = fields[key];
       const out = form.querySelector(`[data-err-for="${key}"]`);
@@ -137,13 +329,11 @@
     };
     const check = (key) => {
       const f = fields[key];
-      const v = f.el.value !== undefined && key !== 'role' ? f.el.value : '';
+      const v = key !== 'role' && f.el.value !== undefined ? f.el.value : '';
       const ok = f.test(v);
       setErr(key, !ok);
       return ok;
     };
-
-    // Re-validate a field once the user has touched it.
     Object.keys(fields).forEach((key) => {
       const ev = key === 'consent' || key === 'role' ? 'change' : 'blur';
       const target = key === 'role' ? form.querySelectorAll('input[name="role"]') : [fields[key].el];
@@ -168,18 +358,16 @@
       data.delete('website');
 
       if (!endpoint) {
-        // No form service configured yet: fall back to the visitor's email app.
         if (email) {
-          const body = [
+          const lines = [
             `${S.name || 'Name'}: ${data.get('name')}`,
             `${S.company || 'Company'}: ${data.get('company') || '—'}`,
             `${S.email || 'Email'}: ${data.get('email')}`,
             `${S.role || 'Role'} ${data.get('role') === 'buyer' ? S.roleBuyer : S.roleSupplier}`,
-            '',
-            data.get('message'),
+            '', data.get('message'),
           ].join('\n');
           status.textContent = S.notConnected || '';
-          window.location.href = `mailto:${email}?subject=${encodeURIComponent(S.mailSubject || 'Enquiry')}&body=${encodeURIComponent(body)}`;
+          window.location.href = `mailto:${email}?subject=${encodeURIComponent(S.mailSubject || 'Enquiry')}&body=${encodeURIComponent(lines)}`;
         } else {
           status.textContent = S.notConnectedNoEmail || '';
           status.classList.add('bad');
@@ -197,6 +385,9 @@
         Object.keys(fields).forEach((k) => fields[k].el.removeAttribute('aria-invalid'));
         status.textContent = S.success || 'OK';
         status.classList.add('ok');
+        // Only a delivered message completes the connection in the galaxy.
+        state.success = performance.now();
+        window.dispatchEvent(new CustomEvent('truwio:connected'));
       } catch (_) {
         status.textContent = S.error || 'Error';
         status.classList.add('bad');
@@ -204,204 +395,6 @@
         submit.disabled = false;
         submit.innerHTML = label;
       }
-    });
-  }
-  if (supplierHero) supplierHero.addEventListener('click', () => {
-    const radio = document.querySelector('input[name="role"][value="supplier"]');
-    if (radio) radio.checked = true;
-  });
-
-  /* ---------- Hero network ---------- */
-  const canvas = document.querySelector('[data-network]');
-  if (canvas && canvas.getContext) initNetwork(canvas);
-
-  function initNetwork(canvas) {
-    const ctx = canvas.getContext('2d');
-    const AMBER = [255, 181, 71];
-    const CYAN = [46, 230, 255];
-    let W = 0, H = 0, DPR = 1, nodes = [], links = [], raf = 0, last = 0, spawnTimer = 0, visible = true;
-
-    // Pre-rendered glow sprites (cheaper than shadowBlur every frame).
-    const sprite = (rgb) => {
-      const s = document.createElement('canvas');
-      const size = 64; s.width = s.height = size;
-      const g = s.getContext('2d');
-      const grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      grd.addColorStop(0, `rgba(${rgb},0.9)`);
-      grd.addColorStop(0.18, `rgba(${rgb},0.45)`);
-      grd.addColorStop(1, `rgba(${rgb},0)`);
-      g.fillStyle = grd; g.fillRect(0, 0, size, size);
-      return s;
-    };
-    const glowA = sprite(AMBER.join(','));
-    const glowC = sprite(CYAN.join(','));
-
-    const rand = (a, b) => a + Math.random() * (b - a);
-
-    function resize() {
-      const r = canvas.getBoundingClientRect();
-      DPR = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      const count = Math.round(Math.min(78, Math.max(26, (W * H) / 17000)));
-      nodes = Array.from({ length: count }, () => {
-        const supplier = Math.random() < 0.34;
-        return {
-          x: rand(0, W), y: rand(0, H),
-          vx: rand(-0.012, 0.012), vy: rand(-0.008, 0.008),
-          r: supplier ? rand(1.6, 2.6) : rand(1.1, 2.1),
-          supplier, phase: rand(0, Math.PI * 2), links: 0,
-        };
-      });
-      links = [];
-      if (reduced) seedStatic();
-    }
-
-    function spawnLink() {
-      const free = nodes.filter((n) => n.supplier && n.links < 2);
-      if (!free.length) return;
-      const a = free[(Math.random() * free.length) | 0];
-      const maxD = Math.min(340, Math.max(180, W * 0.24));
-      const cands = nodes.filter((b) => !b.supplier && b.links < 2 && Math.hypot(b.x - a.x, b.y - a.y) < maxD && Math.hypot(b.x - a.x, b.y - a.y) > 60 && !links.some((l) => l.a === a && l.b === b));
-      if (!cands.length) return;
-      const b = cands[(Math.random() * cands.length) | 0];
-      a.links++; b.links++;
-      links.push({ a, b, t: 0, life: rand(7, 11), bend: rand(0.18, 0.32) * (Math.random() < 0.5 ? -1 : 1) });
-    }
-
-    function seedStatic() {
-      for (let i = 0; i < 9; i++) spawnLink();
-      links.forEach((l) => { l.t = 2.2; });
-    }
-
-    function ctrl(l) {
-      const mx = (l.a.x + l.b.x) / 2, my = (l.a.y + l.b.y) / 2;
-      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y;
-      return [mx - dy * l.bend, my + dx * l.bend];
-    }
-    function qpt(ax, ay, cx, cy, bx, by, t) {
-      const u = 1 - t;
-      return [u * u * ax + 2 * u * t * cx + t * t * bx, u * u * ay + 2 * u * t * cy + t * t * by];
-    }
-
-    function draw(dt, now) {
-      ctx.clearRect(0, 0, W, H);
-
-      // Move nodes
-      if (!reduced) {
-        for (const n of nodes) {
-          n.x += n.vx * dt; n.y += n.vy * dt;
-          if (n.x < -20) n.x = W + 20; else if (n.x > W + 20) n.x = -20;
-          if (n.y < -20) n.y = H + 20; else if (n.y > H + 20) n.y = -20;
-        }
-      }
-
-      // Faint mesh
-      const D = 130, D2 = D * D;
-      ctx.lineWidth = 0.6;
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-          if (d2 < D2) {
-            ctx.strokeStyle = `rgba(120,190,255,${(1 - d2 / D2) * 0.11})`;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-      }
-
-      // Supplier → buyer arcs
-      for (let i = links.length - 1; i >= 0; i--) {
-        const l = links[i];
-        if (!reduced) l.t += dt / 1000;
-        const grow = Math.min(1, l.t / 1.8);
-        const fade = l.t > l.life - 1.6 ? Math.max(0, (l.life - l.t) / 1.6) : 1;
-        if (l.t >= l.life) { l.a.links--; l.b.links--; links.splice(i, 1); continue; }
-        const [cx, cy] = ctrl(l);
-        const ease = 1 - Math.pow(1 - grow, 3);
-
-        // Draw the partial curve by sampling
-        const steps = 28;
-        const n = Math.max(1, Math.round(steps * ease));
-        const grad = ctx.createLinearGradient(l.a.x, l.a.y, l.b.x, l.b.y);
-        grad.addColorStop(0, `rgba(${AMBER},${0.85 * fade})`);
-        grad.addColorStop(1, `rgba(${CYAN},${0.85 * fade})`);
-        ctx.beginPath();
-        ctx.moveTo(l.a.x, l.a.y);
-        for (let s = 1; s <= n; s++) {
-          const [px, py] = qpt(l.a.x, l.a.y, cx, cy, l.b.x, l.b.y, (s / steps));
-          ctx.lineTo(px, py);
-        }
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 3.5; ctx.globalAlpha = 0.16; ctx.stroke();
-        ctx.lineWidth = 1.2; ctx.globalAlpha = 1; ctx.stroke();
-
-        // Travelling pulse once connected
-        if (grow >= 1 && !reduced) {
-          const pt = ((l.t - 1.8) / 2.4) % 1;
-          const [px, py] = qpt(l.a.x, l.a.y, cx, cy, l.b.x, l.b.y, pt);
-          ctx.globalAlpha = fade;
-          ctx.drawImage(pt < 0.5 ? glowA : glowC, px - 9, py - 9, 18, 18);
-          ctx.globalAlpha = 1;
-        }
-        // Connection flash at the buyer end
-        if (grow >= 1) {
-          const k = Math.max(0, 1 - (l.t - 1.8) / 1.2);
-          if (k > 0 || reduced) {
-            const s = reduced ? 22 : 22 + 30 * (1 - k);
-            ctx.globalAlpha = (reduced ? 0.5 : k * 0.9) * fade;
-            ctx.drawImage(glowC, l.b.x - s / 2, l.b.y - s / 2, s, s);
-            ctx.globalAlpha = 1;
-          }
-        }
-      }
-
-      // Nodes
-      for (const n of nodes) {
-        const tw = reduced ? 1 : 0.75 + 0.25 * Math.sin(now / 1400 + n.phase);
-        const active = n.links > 0;
-        const g = n.supplier ? glowA : glowC;
-        const s = (active ? 16 : 10) * n.r * tw;
-        ctx.globalAlpha = active ? 0.95 : 0.55;
-        ctx.drawImage(g, n.x - s / 2, n.y - s / 2, s, s);
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = n.supplier ? `rgba(${AMBER},0.95)` : `rgba(${CYAN},0.9)`;
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r * 0.75, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-
-    function frame(now) {
-      raf = 0;
-      const dt = Math.min(64, now - (last || now));
-      last = now;
-      spawnTimer -= dt;
-      if (spawnTimer <= 0 && links.length < Math.max(4, Math.round(nodes.length / 7))) {
-        spawnLink();
-        spawnTimer = rand(900, 1700);
-      }
-      draw(dt, now);
-      if (visible && !document.hidden && !reduced) raf = requestAnimationFrame(frame);
-    }
-    const start = () => { if (!raf && !reduced) { last = 0; raf = requestAnimationFrame(frame); } };
-    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
-
-    resize();
-    if (reduced) draw(0, 0); else start();
-
-    let rt;
-    window.addEventListener('resize', () => {
-      clearTimeout(rt);
-      rt = setTimeout(() => { resize(); if (reduced) draw(0, 0); }, 150);
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { visible = en.isIntersecting; visible ? start() : stop(); }).observe(canvas);
-    }
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    reduceMQ.addEventListener('change', (e) => {
-      reduced = e.matches;
-      if (reduced) { stop(); resize(); draw(0, 0); } else { resize(); start(); }
     });
   }
 })();

@@ -114,6 +114,21 @@ for (const lang of LANGS) {
   writeFileSync(join(OUT, 'assets', 'js', `strings.${lang}.json`), JSON.stringify(js));
 }
 
+// Bundle the 3D galaxy (three.js is tree-shaken into one file served from this site).
+try {
+  const { build } = await import('esbuild');
+  await build({
+    entryPoints: [join(SRC, 'scene', 'galaxy.js')], bundle: true, format: 'esm', minify: true,
+    target: ['es2020'], legalComments: 'eof', outfile: join(OUT, 'assets', 'js', 'galaxy.js'), logLevel: 'warning',
+  });
+} catch (err) {
+  if (err && err.code === 'ERR_MODULE_NOT_FOUND') {
+    console.error('esbuild is missing: run `npm install` once, then `node build.mjs` again.');
+    process.exit(1);
+  }
+  throw err;
+}
+
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl}${pg.url[l]}</loc>\n${LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${siteUrl}${pg.url[x]}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pg.url[DEFAULT]}"/>\n  </url>`));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);

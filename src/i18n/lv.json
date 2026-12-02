@@ -17,7 +17,8 @@
     "switchTo": "English",
     "homeLabel": "Truwio — sākumlapa",
     "backHome": "Atpakaļ uz sākumlapu",
-    "placeholderNote": "Aizpildāms teksts"
+    "placeholderNote": "Aizpildāms teksts",
+    "jumpTo": "Doties uz nodaļu"
   },
   "nav": {
     "how": "Kā tas notiek",
@@ -30,13 +31,14 @@
     "contact": "Sazināties"
   },
   "hero": {
-    "eyebrow": "Neatkarīga biznesa attīstība · Latvijā",
+    "eyebrow": "Neatkarīga biznesa attīstība Latvijā",
     "title": "Uzticami kontakti <span class=\"grad\">jauniem tirgiem</span>",
     "sub": "Truwio palīdz ražotājiem un piegādātājiem atrast reālus pircējus Latvijā, Baltijā un Eiropā. Jūs maksājat galvenokārt par rezultātu.",
     "ctaSupplier": "Esmu piegādātājs",
     "ctaContact": "Sazināties",
     "note": "Viena cilvēka pakalpojums ar personisku pieeju — jūs sadarbojaties tieši ar to, kurš dara darbu.",
-    "scroll": "Ritiniet, lai uzzinātu vairāk"
+    "scroll": "Ritiniet, lai uzzinātu vairāk",
+    "explore": "Izpētiet ceļu"
   },
   "how": {
     "kicker": "Process",
@@ -65,7 +67,9 @@
     "c4d": "Palīdzība saziņā, atkārtotā sazināšanās un praktiskos jautājumos — līdz parakstītam pasūtījumam.",
     "resultsTitle": "Samaksa galvenokārt par rezultātu",
     "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenes biznesu, jūsu izmaksas paliek nelielas.",
-    "cta": "Pārrunāt jūsu produktu"
+    "cta": "Pārrunāt jūsu produktu",
+    "disclaimer": "Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.",
+    "servicesLabel": "Ko saņem piegādātāji"
   },
   "buyers": {
     "kicker": "Pircējiem",
@@ -102,7 +106,10 @@
     "m2d": "Latvija, Lietuva un Igaunija — dabisks nākamais solis, kad produkts darbojas vietējā tirgū.",
     "m3t": "Plašāka Eiropa",
     "m3d": "Citi Eiropas tirgi — atbilstoši jūsu produktam un jaudai.",
-    "mapLabel": "Diagramma: trīs paplašinoši apļi — centrā Latvija, tad Baltija, tad plašāka Eiropa."
+    "mapLabel": "Diagramma: trīs paplašinoši apļi — centrā Latvija, tad Baltija, tad plašāka Eiropa.",
+    "m4t": "No kurienes nāk piegādātāji",
+    "m4d": "Ražotāji un piegādātāji no Eiropas un Āzijas — katras iepazīstināšanas sākumpunkts.",
+    "disclaimer": "Globuss attēlo mērķa tirgus un iespējamo darbības jomu — nevis esošus klientus, partnerus vai darbību."
   },
   "about": {
     "kicker": "Par mani",
@@ -116,7 +123,8 @@
     "f2k": "Valodas",
     "f2v": "Angļu, latviešu",
     "f3k": "Sadarbojas ar",
-    "f3v": "Piegādātājiem no Eiropas un Āzijas"
+    "f3v": "Piegādātājiem no Eiropas un Āzijas",
+    "statement": "Aiz katra savienojuma ir cilvēks."
   },
   "faq": {
     "kicker": "BUJ",
@@ -163,7 +171,9 @@
     "direct": "Vai sazinieties tieši",
     "emailLabel": "E-pasts",
     "linkedinLabel": "LinkedIn",
-    "mailSubject": "Jautājums no truwio vietnes"
+    "mailSubject": "Jautājums no truwio vietnes",
+    "headline": "Jūsu nākamais tirgus sākas ar vienu savienojumu.",
+    "connected": "Savienojums izveidots."
   },
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",
@@ -211,5 +221,16 @@
     "p7": "Šī vietne neizmanto sīkdatnes, analītiku vai izsekošanu. Fonti tiek ielādēti no šīs vietnes, nevis no trešajām pusēm. Ja tas mainīsies, šī politika tiks atjaunināta un, kur nepieciešams, tiks lūgta jūsu piekrišana.",
     "h8": "8. Izmaiņas",
     "p8": "Šī politika laiku pa laikam var tikt atjaunināta. Datums augšpusē norāda jaunāko versiju."
+  },
+  "chapters": {
+    "navLabel": "Ceļojuma nodaļas",
+    "c0": "Sākums",
+    "c1": "Atklāšana",
+    "c2": "Savienojums",
+    "c3": "Saskaņa",
+    "c4": "Paplašināšanās",
+    "c5": "Uzticēšanās",
+    "c6": "Skaidrība",
+    "c7": "Kontakti"
   }
 }
