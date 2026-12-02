@@ -74,7 +74,7 @@
     "p1": "Viens kontakts, kurš pazīst piegādātājus un viņu produktus",
     "p2": "Piedāvājumi tiek pārbaudīti atbilstībai jūsu uzņēmumam, pirms tie nonāk pie jums",
     "p3": "Jūs pērkat tieši no piegādātāja — Truwio nepārdod savā vārdā",
-    "p4": "Pircējiem bez maksas — Truwio komisiju maksā piegādātājs",
+    "p4": "Iepazīstināšana ar piegādātājiem, kuri sadarbojas ar Truwio, jums neko nemaksā. Mērķtiecīga piegādātāju meklēšana ir pieejama par komisiju, par to rakstiski vienojoties.",
     "cta": "Pastāstiet, ko meklējat"
   },
   "pricing": {
@@ -106,10 +106,10 @@
   },
   "about": {
     "kicker": "Par mani",
-    "title": "Truwio vada Kristofers Kelpis",
+    "title": "Truwio vada Kristofers Ķelpis",
     "bio": "Kristofers dzīvo Rīgā un mācās Ogres Valsts ģimnāzijā inženierzinātņu virzienā. Viņš izveidoja Truwio, jo daudzi labi produkti tā arī nenonāk līdz veikaliem, restorāniem un uzņēmumiem, kuriem tie noderētu — vienkārši tāpēc, ka neviens tos neiepazīstina. Truwio ir viņa veids, kā būt šim savienojošajam posmam: rūpīga izpēte, godīga saziņa un darbs līdz darījuma noslēgšanai.",
     "personal": "Truwio ir viena cilvēka pakalpojums. Jūs sadarbojaties tieši ar mani — no pirmās sarunas līdz noslēgtam darījumam, bez starpniekiem un klientu menedžeriem.",
-    "photoAlt": "Kristofera Kelpja fotoattēls",
+    "photoAlt": "Kristofera Ķelpja fotoattēls",
     "photoPh": "[[FOTO]]",
     "f1k": "Atrašanās vieta",
     "f1v": "Rīga, Latvija",
@@ -122,7 +122,7 @@
     "kicker": "BUJ",
     "title": "Atbildes uz biežāk uzdotajiem jautājumiem",
     "q1": "Kas jums maksā?",
-    "a1": "Piegādātājs. Truwio saņem komisiju vai veiksmes maksu par darījumiem, kas izriet no tā iepazīstināšanas, dažkārt arī nelielu ikmēneša maksu. Pircēji nemaksā neko.",
+    "a1": "Tas, kurš lūdz Truwio strādāt savā labā. Parasti tas ir piegādātājs, kurš maksā komisiju vai veiksmes maksu par darījumiem, kas izriet no Truwio iepazīstināšanas, dažkārt arī nelielu ikmēneša maksu. Ja esat pircējs un Truwio jūs iepazīstina ar piegādātāju, ar kuru tas sadarbojas, jums tas neko nemaksā. Ja vēlaties, lai Truwio meklē piegādātājus jūsu vārdā, arī tas ir iespējams par komisiju — vienmēr iepriekš rakstiski vienojoties.",
     "q2": "Ar kādiem produktiem jūs strādājat?",
     "a2": "Ar Eiropas un Āzijas ražotāju un piegādātāju produktiem un pakalpojumiem, kas piemēroti veikaliem, e-veikaliem, restorāniem, izplatītājiem, dīleriem un uzņēmumiem. Neesat pārliecināts, vai jūsu produkts der? Jautājiet — saņemsiet godīgu atbildi.",
     "q3": "Vai jūs glabājat krājumus?",
