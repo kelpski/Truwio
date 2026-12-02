@@ -119,6 +119,6 @@ const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, '.nojekyll'), '');
 
-const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && isPh(v)).map(([k]) => k);
+const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && k !== 'vatNumber' && isPh(v)).map(([k]) => k);
 console.log(`Built ${pages.length * LANGS.length} pages into docs/.`);
 if (left.length) console.log(`Placeholders still in site.config.json: ${left.join(', ')}`);
