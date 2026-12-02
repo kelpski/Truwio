@@ -370,10 +370,10 @@
   background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px;
   transition: background-size 0.5s var(--ease), border-color 0.3s;
 }
-.journey .form input:hover, .journey .form textarea:hover { border-bottom-color: rgba(160, 220, 255, 0.45); }
-.journey .form input:focus, .journey .form textarea:focus { box-shadow: none; background-color: transparent; background-size: 100% 1.5px; border-bottom-color: transparent; }
+.journey .form :is(input[type="text"], input[type="email"], textarea):hover { border-bottom-color: rgba(160, 220, 255, 0.45); }
+.journey .form :is(input[type="text"], input[type="email"], textarea):focus { box-shadow: none; background-color: transparent; background-size: 100% 1.5px; border-bottom-color: transparent; }
 .journey .form textarea { min-height: 110px; }
-.journey .form [aria-invalid="true"] { border-bottom-color: #ff7a7a !important; }
+.journey .form :is(input[type="text"], input[type="email"], textarea)[aria-invalid="true"] { border-bottom-color: #ff7a7a !important; }
 .journey .seg { background: rgba(3, 6, 14, 0.4); }
 .journey .form-summary { background: rgba(60, 10, 16, 0.6); }
 .form-status.ok { font: 600 1.05rem/1.4 var(--font-head); }

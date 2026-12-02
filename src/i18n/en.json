@@ -154,7 +154,7 @@
     "roleBuyer": "Buyer",
     "message": "Message",
     "messagePh": "What do you make, or what are you looking for?",
-    "consent": "I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href=\"{{p.privacy}}\">Privacy Policy</a>.",
+    "consent": "I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
     "required": "Required",
     "submit": "Send message",
     "sending": "Sending…",

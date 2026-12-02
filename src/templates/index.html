@@ -3,7 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
+       A refresh, a new tab or an outside link always opens at the hero. A #chapter is kept only when
+       it was carried over on purpose: by the language switch on this site, or by the back/forward buttons. */
+    (function () {
+      var d = document.documentElement, h = history;
+      d.classList.add("js");
+      if ("scrollRestoration" in h) h.scrollRestoration = "manual";
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var type = nav ? nav.type : "navigate";
+      var fromOtherPage = false;
+      try { var r = new URL(document.referrer); fromOtherPage = r.origin === location.origin && r.pathname !== location.pathname; } catch (e) {}
+      var keep = location.hash && ((type === "navigate" && fromOtherPage) || type === "back_forward");
+      if (!keep) {
+        if (location.hash) h.replaceState(h.state, "", location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
   <title>{{a.meta.title}}</title>
   <meta name="description" content="{{a.meta.description}}">
   <link rel="canonical" href="{{p.canonical}}">

@@ -154,7 +154,7 @@
     "roleBuyer": "Pircējs",
     "message": "Ziņa",
     "messagePh": "Ko jūs ražojat vai ko meklējat?",
-    "consent": "Piekrītu, ka Truwio izmanto šajā formā norādītos datus, lai atbildētu uz manu jautājumu, kā aprakstīts <a href=\"{{p.privacy}}\">Privātuma politikā</a>.",
+    "consent": "Piekrītu, ka Truwio izmanto šajā formā norādītos datus, lai atbildētu uz manu jautājumu, kā aprakstīts <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privātuma politikā</a>.",
     "required": "Obligāts",
     "submit": "Nosūtīt ziņu",
     "sending": "Sūta…",

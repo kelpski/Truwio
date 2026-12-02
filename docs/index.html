@@ -3,7 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
+       A refresh, a new tab or an outside link always opens at the hero. A #chapter is kept only when
+       it was carried over on purpose: by the language switch on this site, or by the back/forward buttons. */
+    (function () {
+      var d = document.documentElement, h = history;
+      d.classList.add("js");
+      if ("scrollRestoration" in h) h.scrollRestoration = "manual";
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var type = nav ? nav.type : "navigate";
+      var fromOtherPage = false;
+      try { var r = new URL(document.referrer); fromOtherPage = r.origin === location.origin && r.pathname !== location.pathname; } catch (e) {}
+      var keep = location.hash && ((type === "navigate" && fromOtherPage) || type === "back_forward");
+      if (!keep) {
+        if (location.hash) h.replaceState(h.state, "", location.pathname + location.search);
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
   <title>Truwio - Trusted introductions to new markets</title>
   <meta name="description" content="Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.">
   <link rel="canonical" href="https://truwio.com/">
@@ -346,7 +364,7 @@
 
             <div class="field field-full consent">
               <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
-              <label for="f-consent">I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href="./privacy.html">Privacy Policy</a>.</label>
+              <label for="f-consent">I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
               <p class="err" id="e-consent" data-err-for="consent"></p>
             </div>
 
