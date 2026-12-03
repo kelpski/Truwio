@@ -339,3 +339,33 @@ mark.ph {
   .glass { backdrop-filter: none; background: none; border-color: #ccc; }
   h1, h2, h3, strong { color: #000; }
 }
+
+/* ---------- Legal documents ---------- */
+.legal-doc { padding-bottom: 40px; }
+.legal-doc h1 { margin-bottom: 0.3em; }
+.doc-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.6em; }
+.draft-note { font-size: 0.88rem; color: var(--muted); }
+.toc { margin: 2em 0 1em; padding: 22px 26px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.02); }
+.toc-title { font-size: 1rem !important; margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; color: var(--text); }
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2 260px; column-gap: 32px; }
+.toc li { break-inside: avoid; margin: 0 0 8px; font-size: 0.95rem; }
+.toc a { color: var(--text-2); text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { color: var(--cyan); text-decoration: underline; }
+.legal-doc section { scroll-margin-top: calc(var(--header-h) + 16px); }
+.legal-doc section p, .legal-doc section li { max-width: 72ch; }
+.callout-legal { margin: 1.2em 0; padding: 16px 20px; border-left: 3px solid var(--amber); background: rgba(255, 181, 71, 0.06); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.callout-legal p { margin: 0; }
+.legal-dl { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--border); }
+.legal-dl > div { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.legal-dl dt { color: var(--muted); }
+.legal-dl dd { margin: 0; color: var(--text); }
+.table-wrap { overflow-x: auto; margin: 0 0 1em; }
+.legal-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 560px; }
+.legal-table th, .legal-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.legal-table th { color: var(--text); font-family: var(--font-head); font-weight: 600; }
+.doc-back { margin-top: 3em; }
+.legal-links ul { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.legal-links a { color: var(--text-2); font-size: 0.93rem; }
+.legal-links a:hover, .legal-links a[aria-current="page"] { color: var(--cyan); }
+.page-legal .site-footer > .wrap:first-child { padding-block: 26px 4px; }
+@media (max-width: 600px) { .legal-dl > div { grid-template-columns: 1fr; gap: 2px; } }

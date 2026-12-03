@@ -24,6 +24,7 @@
   </script>
   <title>{{a.meta.title}}</title>
   <meta name="description" content="{{a.meta.description}}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="{{p.canonical}}">
   <link rel="alternate" hreflang="en" href="{{p.hrefEn}}">
   <link rel="alternate" hreflang="lv" href="{{p.hrefLv}}">
@@ -298,6 +299,7 @@
             <details><summary>{{t.faq.q4}}</summary><div class="faq-body"><p>{{t.faq.a4}}</p></div></details>
             <details><summary>{{t.faq.q5}}</summary><div class="faq-body"><p>{{t.faq.a5}}</p></div></details>
             <details><summary>{{t.faq.q6}}</summary><div class="faq-body"><p>{{t.faq.a6}}</p></div></details>
+            <details><summary>{{t.faq.q7}}</summary><div class="faq-body"><p>{{t.faq.a7}}</p></div></details>
           </div>
         </div>
       </div>
@@ -326,16 +328,16 @@
 
             <div class="field">
               <label for="f-name">{{t.contact.name}} <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
               <p class="err" id="e-name" data-err-for="name"></p>
             </div>
             <div class="field">
               <label for="f-company">{{t.contact.company}}</label>
-              <input id="f-company" name="company" type="text" autocomplete="organization">
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
             </div>
             <div class="field field-full">
               <label for="f-email">{{t.contact.email}} <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" inputmode="email">
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
               <p class="err" id="e-email" data-err-for="email"></p>
             </div>
 
@@ -352,20 +354,20 @@
 
             <div class="field field-full">
               <label for="f-message">{{t.contact.message}} <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required placeholder="{{a.contact.messagePh}}" aria-describedby="e-message"></textarea>
+              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="{{a.contact.messagePh}}" aria-describedby="e-message form-notice"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them -->
+            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
+                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field field-full consent">
-              <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
-              <label for="f-consent">{{t.contact.consent}}</label>
-              <p class="err" id="e-consent" data-err-for="consent"></p>
+            <div class="field-full form-notice" id="form-notice">
+              <p>{{t.contact.notice}}</p>
+              <p class="fine">{{t.contact.noticeHint}}</p>
             </div>
 
             <input type="hidden" name="language" value="{{p.lang}}">
@@ -401,7 +403,8 @@
         </dl>
       </div>
       <div>
-        <p><a href="{{p.privacy}}">{{t.footer.privacy}}</a></p>
+        <h2 class="footer-h">{{t.footer.legalPages}}</h2>
+        <nav class="legal-links" aria-label="{{a.footer.legalPages}}">{{p.legalLinksHtml}}</nav>
         <p class="fine">{{t.footer.cookies}}</p>
       </div>
     </div>

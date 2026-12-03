@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -24,6 +25,7 @@
   </script>
   <title>Truwio - Trusted introductions to new markets</title>
   <meta name="description" content="Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/">
   <link rel="alternate" hreflang="en" href="https://truwio.com/">
   <link rel="alternate" hreflang="lv" href="https://truwio.com/lv/">
@@ -206,7 +208,7 @@
 
           <div class="beat beat-results" data-beat="2" data-nav="suppliers">
             <h3><span class="pulse" aria-hidden="true"></span>Paid mainly on results</h3>
-            <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.</p>
+            <p>Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no deal comes from the work, no commission is due - you pay only a retainer, if one was agreed in advance.</p>
             <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Discuss your product</a>
             <p class="disclaimer">The visualisation is illustrative. It does not show real clients, deals or partners.</p>
           </div>
@@ -278,7 +280,7 @@
             <dl class="facts" data-rise>
               <div><dt>Based in</dt><dd>Riga, Latvia</dd></div>
               <div><dt>Languages</dt><dd>English, Latvian</dd></div>
-              <div><dt>Works with</dt><dd>Suppliers from Europe and Asia</dd></div>
+              <div><dt>Who it's for</dt><dd>Suppliers from Europe and Asia</dd></div>
             </dl>
           </div>
         </div>
@@ -298,6 +300,7 @@
             <details><summary>Which markets do you cover?</summary><div class="faq-body"><p>Latvia first, then the other Baltic countries - Lithuania and Estonia - and wider Europe.</p></div></details>
             <details><summary>How do we start?</summary><div class="faq-body"><p>Send a short message through the contact form. We'll have a call, I'll check whether there is a realistic market for your product, and if it makes sense we'll agree terms in writing before any outreach begins.</p></div></details>
             <details><summary>Is there a written agreement?</summary><div class="faq-body"><p>Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded.</p></div></details>
+            <details><summary>Do you guarantee results?</summary><div class="faq-body"><p>No. I work carefully to find the right contacts, but no one can guarantee that an introduction leads to a deal, or any particular sales or revenue. That is why most of my income is commission on deals that actually happen. Suppliers and buyers agree their own terms and check each other independently.</p></div></details>
           </div>
         </div>
       </div>
@@ -326,16 +329,16 @@
 
             <div class="field">
               <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
               <p class="err" id="e-name" data-err-for="name"></p>
             </div>
             <div class="field">
               <label for="f-company">Company</label>
-              <input id="f-company" name="company" type="text" autocomplete="organization">
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
             </div>
             <div class="field field-full">
               <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" inputmode="email">
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
               <p class="err" id="e-email" data-err-for="email"></p>
             </div>
 
@@ -352,20 +355,20 @@
 
             <div class="field field-full">
               <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required placeholder="What do you make, or what are you looking for?" aria-describedby="e-message"></textarea>
+              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="What do you make, or what are you looking for?" aria-describedby="e-message form-notice"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them -->
+            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
+                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field field-full consent">
-              <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
-              <label for="f-consent">I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
-              <p class="err" id="e-consent" data-err-for="consent"></p>
+            <div class="field-full form-notice" id="form-notice">
+              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
+              <p class="fine">Please do not include confidential or sensitive personal information.</p>
             </div>
 
             <input type="hidden" name="language" value="en">
@@ -394,15 +397,16 @@
         <h2 class="footer-h">Legal details</h2>
         <dl class="legal">
           <div><dt>Name</dt><dd>Kristofers Ķelpis</dd></div>
-          <div><dt>Status</dt><dd>Self-employed, registered with the State Revenue Service of Latvia</dd></div>
+          <div><dt>Status</dt><dd>Self-employed <mark class="ph" title="Placeholder">[CONFIRM: registered with the State Revenue Service (VID)]</mark></dd></div>
           <div><dt>Address</dt><dd>Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052</dd></div>
           
           <div><dt>Email</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
         </dl>
       </div>
       <div>
-        <p><a href="./privacy.html">Privacy Policy</a></p>
-        <p class="fine">Cookies: this website does not use cookies or tracking. Fonts are served from this site, not from third parties.</p>
+        <h2 class="footer-h">Legal information</h2>
+        <nav class="legal-links" aria-label="Legal information"><ul><li><a href="./privacy.html">Privacy Policy</a></li><li><a href="./terms.html">Terms of Use</a></li><li><a href="./legal-notice.html">Legal notice</a></li><li><a href="./accessibility.html">Accessibility</a></li><li><a href="./licences.html">Third-party licences</a></li></ul></nav>
+        <p class="fine">No cookies or tracking. Fonts and all other files are served from this website.</p>
       </div>
     </div>
     <div class="wrap footer-bottom">

@@ -364,7 +364,6 @@
       email: { el: form.elements.email, test: (v) => emailRe.test(v.trim()), msg: 'errEmail' },
       role: { el: form.querySelector('.roles'), test: () => !!form.querySelector('input[name="role"]:checked'), msg: 'errRole' },
       message: { el: form.elements.message, test: (v) => v.trim().length > 1, msg: 'errMessage' },
-      consent: { el: form.elements.consent, test: () => form.elements.consent.checked, msg: 'errConsent' },
     };
     const setErr = (key, on) => {
       const f = fields[key];
@@ -379,10 +378,17 @@
       setErr(key, !ok);
       return ok;
     };
+    // Once a field has been flagged, clear its error as soon as it becomes valid - while typing,
+    // not on blur. Re-checking on blur changed the layout between mouse-down and mouse-up on the
+    // next control (the error line disappeared), so that click was lost.
     Object.keys(fields).forEach((key) => {
-      const ev = key === 'consent' || key === 'role' ? 'change' : 'blur';
+      const ev = key === 'role' ? 'change' : 'input';
       const target = key === 'role' ? form.querySelectorAll('input[name="role"]') : [fields[key].el];
-      target.forEach((t) => t.addEventListener(ev, () => { if (fields[key].el.hasAttribute('aria-invalid')) check(key); }));
+      target.forEach((t) => t.addEventListener(ev, () => {
+        if (fields[key].el.getAttribute('aria-invalid') !== 'true') return;
+        const v = key !== 'role' && fields[key].el.value !== undefined ? fields[key].el.value : '';
+        if (fields[key].test(v)) setErr(key, false);
+      }));
     });
 
     form.addEventListener('submit', async (e) => {
@@ -397,10 +403,9 @@
         return;
       }
       summary.hidden = true;
-      if (form.elements.website.value) return; // spam trap filled
+      if (form.elements._gotcha.value) return; // spam trap filled (Formspree also rejects these)
 
       const data = new FormData(form);
-      data.delete('website');
 
       if (!endpoint) {
         if (email) {

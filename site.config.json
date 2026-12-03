@@ -1,10 +1,12 @@
 {
-  "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders and show as highlighted markers on the site. vatNumber: leave empty until VAT-registered; the VAT line then stays hidden. Run `node build.mjs` after editing.",
+  "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders and show as highlighted markers. vatNumber: leave empty until VAT-registered. legalEffectiveDate: set on launch day (e.g. 15 January 2027). Run `node build.mjs` after editing; `node build.mjs --release` refuses to build while any placeholder remains.",
   "siteUrl": "https://truwio.com",
   "email": "Kristofers@truwio.com",
   "linkedin": "https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/",
   "legalName": "Kristofers Ķelpis",
   "address": "Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052",
   "vatNumber": "",
-  "formEndpoint": "https://formspree.io/f/xbgonwvk"
+  "formEndpoint": "https://formspree.io/f/xbgonwvk",
+  "legalEffectiveDate": "[[DATE]]",
+  "legalVersion": "1.0"
 }

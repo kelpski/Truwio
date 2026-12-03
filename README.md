@@ -8,7 +8,9 @@ Website for **Truwio** — *Trusted introductions to new markets*. Built as plai
 site.config.json        Contact details, legal details, site URL, form endpoint
 src/i18n/en.json        All English text
 src/i18n/lv.json        All Latvian text (please proofread)
-src/templates/          Page templates (index.html, privacy.html)
+src/legal/en.json       Legal pages in English: Privacy, Terms, Legal notice, Accessibility, Licences
+src/legal/lv.json       The same legal pages in Latvian (same sections, checked by the build)
+src/templates/          Page templates (index.html, legal.html for all legal pages)
 src/assets/css/         styles.css (shared, also the Privacy Policy) + journey.css (home page)
 src/assets/js/main.js   Scroll journey, chapters, navigation, contact form
 src/scene/galaxy.js     The 3D galaxy (three.js), bundled into docs/assets/js/galaxy.js
@@ -33,7 +35,15 @@ After any change, rebuild:
 node build.mjs
 ```
 
-The build stops with an error if a key exists in `en.json` but not in `lv.json`. To preview the built site locally:
+The build stops with an error if a key exists in `en.json` but not in `lv.json`, or if an English and a Latvian legal page have different sections.
+
+Before publishing, run the release check. It refuses to build while any `[[placeholder]]` would appear on the site:
+
+```bash
+node build.mjs --release
+```
+
+To preview the built site locally:
 
 ```bash
 cd docs && python3 -m http.server 8000
@@ -67,6 +77,13 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 - `privacy.*`: date, hosting, email and form providers, retention period, and any transfers outside the EEA.
 
 **Photo:** add `src/assets/img/kristofers.jpg`. Then, in `src/templates/index.html`, swap the `.portrait-ph` placeholder block for the commented-out `<img>` tag.
+
+## Legal and security
+
+- **Legal pages** (all in EN and LV, linked from every footer): Privacy Policy (including cookies), Terms of Use, Legal notice, Accessibility statement and Third-party licences. Items still to be confirmed are marked `[[CONFIRM: …]]`. Set `legalEffectiveDate` in `site.config.json` on launch day.
+- **Security:** each page carries a Content-Security-Policy. Inline scripts are allowed by hashes the build computes, so after editing an inline script, just rebuild. `docs/_headers` holds the extra security headers for Netlify or Cloudflare Pages (GitHub Pages ignores it). `docs/.well-known/security.txt` is regenerated with a one-year expiry.
+- **Compliance record:** `LEGAL-COMPLIANCE.md` covers legislation, the data inventory, providers, licences, the outreach checklist, blockers and maintenance.
+- **Draft contracts** go in `private-drafts/`, which is git-ignored on purpose. This repository is public, so never commit contracts, IDs or passwords.
 
 ## Notes
 

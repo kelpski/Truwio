@@ -105,12 +105,17 @@
 .chapter-rail .rail-label:not(:hover) { pointer-events: none; }
 @media (max-width: 900px) {
   .chapter-rail { right: 6px; }
-  .chapter-rail a { padding: 4px; }
+  .chapter-rail ol { gap: 0; }
+  .chapter-rail a { padding: 0 4px; min-height: 26px; min-width: 30px; justify-content: center; } /* 24px+ tap targets */
   .chapter-rail .rail-label { display: none; }
 }
 
 /* ---------- Chapters ---------- */
 .journey main { position: relative; z-index: 2; }
+/* Text backdrops and the 3D exit of chapter text reach past the screen edges. Clip them here
+   ('clip' creates no scroll container, so sticky stages keep working); otherwise phones zoom the
+   page out to fit the extra width. */
+.journey main, .journey .site-footer { overflow-x: clip; }
 /* Spacer (not padding: sticky elements cannot move into their parent's padding) */
 .chapter { position: relative; }
 .chapter::after { content: ""; display: block; height: calc(var(--travel) + var(--dwell, 0px)); }
@@ -207,7 +212,7 @@
   background: linear-gradient(var(--cyan), var(--amber)); box-shadow: 0 0 10px rgba(46, 230, 255, 0.6);
   transform-origin: top; transform: scaleY(var(--steps, 0)); transition: transform 0.6s var(--ease);
 }
-.step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 9px 0; opacity: 0.4; transition: opacity 0.6s var(--ease); }
+.step { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 9px 0; opacity: 0.64; transition: opacity 0.6s var(--ease); }
 .step.is-on { opacity: 1; }
 .step p { margin: 0; font-size: 0.97rem; }
 .step-num {
@@ -284,7 +289,7 @@
 
 /* ---------- 04 Expansion ---------- */
 .markets { list-style: none; display: grid; gap: 6px; }
-.markets li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 7px 0; opacity: 0.38; transition: opacity 0.6s var(--ease); }
+.markets li { display: grid; grid-template-columns: 22px 1fr; gap: 14px; padding: 7px 0; opacity: 0.64; transition: opacity 0.6s var(--ease); }
 .markets li.is-on { opacity: 1; }
 .markets p { margin: 0; font-size: 0.96rem; }
 .mk-dot { width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; border: 2px solid var(--cyan); transition: box-shadow 0.5s, background-color 0.5s; }
@@ -437,3 +442,8 @@
   .facts { margin-top: 14px; }
   .content-beats { min-height: calc(100svh - 106px); }
 }
+
+/* ---------- Contact form privacy notice (replaces a consent checkbox: enquiries do not need consent) ---------- */
+.form-notice { padding: 14px 16px; border-left: 2px solid rgba(46, 230, 255, 0.5); background: rgba(46, 230, 255, 0.04); border-radius: 0 10px 10px 0; }
+.form-notice p { margin: 0; font-size: 0.9rem; color: var(--text-2); line-height: 1.55; }
+.form-notice p + p { margin-top: 6px; }

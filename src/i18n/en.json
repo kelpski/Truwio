@@ -4,9 +4,7 @@
     "title": "Truwio - Trusted introductions to new markets",
     "description": "Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.",
     "ogTitle": "Truwio - Trusted introductions to new markets",
-    "ogDescription": "Independent business development and lead generation from Latvia. Real buyers in Latvia, the Baltics and Europe - paid mainly on results.",
-    "privacyTitle": "Privacy Policy - Truwio",
-    "privacyDescription": "How Truwio collects, uses and protects personal data, and the rights you have under the GDPR."
+    "ogDescription": "Independent business development and lead generation from Latvia. Real buyers in Latvia, the Baltics and Europe - paid mainly on results."
   },
   "ui": {
     "skip": "Skip to content",
@@ -66,7 +64,7 @@
     "c4t": "Deal support",
     "c4d": "Help with communication, follow-ups and practical questions, all the way to a signed order.",
     "resultsTitle": "Paid mainly on results",
-    "resultsText": "Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no business comes from the work, the cost to you stays small.",
+    "resultsText": "Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no deal comes from the work, no commission is due - you pay only a retainer, if one was agreed in advance.",
     "cta": "Discuss your product",
     "disclaimer": "The visualisation is illustrative. It does not show real clients, deals or partners.",
     "servicesLabel": "What suppliers get"
@@ -122,7 +120,7 @@
     "f1v": "Riga, Latvia",
     "f2k": "Languages",
     "f2v": "English, Latvian",
-    "f3k": "Works with",
+    "f3k": "Who it's for",
     "f3v": "Suppliers from Europe and Asia",
     "statement": "Behind every connection is a person."
   },
@@ -140,7 +138,9 @@
     "q5": "How do we start?",
     "a5": "Send a short message through the contact form. We'll have a call, I'll check whether there is a realistic market for your product, and if it makes sense we'll agree terms in writing before any outreach begins.",
     "q6": "Is there a written agreement?",
-    "a6": "Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded."
+    "a6": "Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded.",
+    "q7": "Do you guarantee results?",
+    "a7": "No. I work carefully to find the right contacts, but no one can guarantee that an introduction leads to a deal, or any particular sales or revenue. That is why most of my income is commission on deals that actually happen. Suppliers and buyers agree their own terms and check each other independently."
   },
   "contact": {
     "kicker": "Contact",
@@ -154,7 +154,6 @@
     "roleBuyer": "Buyer",
     "message": "Message",
     "messagePh": "What do you make, or what are you looking for?",
-    "consent": "I agree that Truwio may use the details in this form to reply to my enquiry, as described in the <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>.",
     "required": "Required",
     "submit": "Send message",
     "sending": "Sending…",
@@ -164,7 +163,6 @@
     "errEmail": "Please enter a valid email address.",
     "errRole": "Please choose supplier or buyer.",
     "errMessage": "Please write a short message.",
-    "errConsent": "Please tick the box to agree to the Privacy Policy.",
     "errSummary": "Please check the highlighted fields.",
     "notConnected": "The form is not connected yet. Your email app will open with the message ready to send.",
     "notConnectedNoEmail": "The form is not connected yet, and no email address has been set. [[Site owner: set formEndpoint and email in site.config.json]]",
@@ -173,7 +171,9 @@
     "linkedinLabel": "LinkedIn",
     "mailSubject": "Enquiry via truwio website",
     "headline": "Your next market starts with a connection.",
-    "connected": "Connection made."
+    "connected": "Connection made.",
+    "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",
+    "noticeHint": "Please do not include confidential or sensitive personal information."
   },
   "footer": {
     "tagline": "Trusted introductions to new markets",
@@ -182,45 +182,14 @@
     "address": "Address",
     "email": "Email",
     "privacy": "Privacy Policy",
-    "cookies": "Cookies: this website does not use cookies or tracking. Fonts are served from this site, not from third parties.",
+    "cookies": "No cookies or tracking. Fonts and all other files are served from this website.",
     "rights": "All rights reserved.",
     "status": "Status",
-    "statusValue": "Self-employed, registered with the State Revenue Service of Latvia",
+    "statusValue": "Self-employed [[CONFIRM: registered with the State Revenue Service (VID)]]",
     "vat": "VAT no.",
-    "tradingAs": "Truwio is the trading name of {{c.legalName}}."
-  },
-  "privacy": {
-    "kicker": "Legal",
-    "title": "Privacy Policy",
-    "updated": "Last updated: [[DATE]]",
-    "intro": "This policy explains how Truwio collects and uses personal data, why, and what rights you have under the EU General Data Protection Regulation (GDPR).",
-    "h1": "1. Who is responsible for your data",
-    "p1": "The data controller is <strong>{{c.legalName}}</strong>, a self-employed person registered with the State Revenue Service of Latvia and trading as Truwio, {{c.address}}. Contact: {{c.emailHtml}}.",
-    "h2": "2. What data I collect",
-    "p2": "<strong>Contact form and email.</strong> When you use the contact form or write to me, I receive your name, company, email address, whether you are a supplier or buyer, your message and anything else you choose to share.",
-    "p2b": "<strong>Business contacts.</strong> To find buyers for suppliers, I collect business contact details of people at companies that may be interested - such as name, job title, company, work email and phone number - from public sources like company websites, business registers and professional networks, or directly from the people themselves.",
-    "p2c": "<strong>Technical data.</strong> The website is hosted on GitHub Pages (GitHub, Inc.). When you visit it, GitHub may record standard server logs (such as IP address, browser type and time of visit) for security and operation.",
-    "h3": "3. Why I use it, and the legal basis",
-    "l3a": "<strong>Replying to your enquiry</strong> - based on your consent (Art. 6(1)(a) GDPR) and, where relevant, steps taken at your request before entering into an agreement (Art. 6(1)(b)).",
-    "l3b": "<strong>Performing an agreement</strong> with a supplier or buyer - Art. 6(1)(b).",
-    "l3c": "<strong>Contacting businesses about relevant products or suppliers</strong> - legitimate interest in developing business between companies (Art. 6(1)(f)). You can object at any time and I will stop.",
-    "l3d": "<strong>Keeping the website secure and working</strong> - legitimate interest (Art. 6(1)(f)).",
-    "l3e": "<strong>Meeting legal obligations</strong>, such as accounting records - Art. 6(1)(c).",
-    "h4": "4. Who receives your data",
-    "p4": "I do not sell personal data. Data is shared only where needed:",
-    "l4a": "with a supplier or buyer, when I make an introduction you have agreed to;",
-    "l4b": "with service providers who process data on my behalf: Google (Gmail, for email), Formspree (for the contact form) and GitHub (for website hosting);",
-    "l4c": "with authorities, where required by law.",
-    "p4b": "Google, Formspree and GitHub are based in the United States. Where personal data is transferred outside the EEA, this relies on the EU-US Data Privacy Framework or the European Commission's Standard Contractual Clauses.",
-    "h5": "5. How long I keep it",
-    "p5": "Enquiries and business contact details are kept for up to 24 months after the last contact, unless we work together, in which case they are kept for the duration of the agreement and as long as required by law afterwards (for example, accounting records).",
-    "h6": "6. Your rights",
-    "p6": "You have the right to access your data, have it corrected or deleted, restrict or object to its use, receive it in a portable format and withdraw consent at any time (this does not affect earlier use). To exercise any right, email {{c.emailHtml}}.",
-    "p6b": "You can also complain to the Latvian supervisory authority, the Data State Inspectorate (Datu valsts inspekcija), <a href=\"https://www.dvi.gov.lv\" rel=\"noopener\">www.dvi.gov.lv</a>.",
-    "h7": "7. Cookies",
-    "p7": "This website does not use cookies, analytics or tracking. Fonts are served from this website, not from third parties. If this changes, this policy will be updated and your consent will be asked where required.",
-    "h8": "8. Changes",
-    "p8": "This policy may be updated from time to time. The date at the top shows the latest version."
+    "tradingAs": "Truwio is the trading name of {{c.legalName}}.",
+    "legalPages": "Legal information",
+    "vatNone": "Not registered for VAT"
   },
   "chapters": {
     "navLabel": "Journey chapters",

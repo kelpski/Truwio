@@ -2,6 +2,7 @@
 <html lang="lv">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -24,6 +25,7 @@
   </script>
   <title>Truwio - Uzticami kontakti jauniem tirgiem</title>
   <meta name="description" content="Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/lv/">
   <link rel="alternate" hreflang="en" href="https://truwio.com/">
   <link rel="alternate" hreflang="lv" href="https://truwio.com/lv/">
@@ -206,7 +208,7 @@
 
           <div class="beat beat-results" data-beat="2" data-nav="suppliers">
             <h3><span class="pulse" aria-hidden="true"></span>Samaksa galvenokārt par rezultātu</h3>
-            <p>Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenes biznesu, jūsu izmaksas paliek nelielas.</p>
+            <p>Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenoved pie darījuma, komisija nav jāmaksā - jūs maksājat tikai ikmēneša maksu, ja par to iepriekš vienojāmies.</p>
             <a class="btn btn-primary btn-glow" href="#contact" data-magnetic data-role-link="supplier">Pārrunāt jūsu produktu</a>
             <p class="disclaimer">Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.</p>
           </div>
@@ -278,7 +280,7 @@
             <dl class="facts" data-rise>
               <div><dt>Atrašanās vieta</dt><dd>Rīga, Latvija</dd></div>
               <div><dt>Valodas</dt><dd>Angļu, latviešu</dd></div>
-              <div><dt>Sadarbojas ar</dt><dd>Piegādātājiem no Eiropas un Āzijas</dd></div>
+              <div><dt>Kam paredzēts</dt><dd>Piegādātājiem no Eiropas un Āzijas</dd></div>
             </dl>
           </div>
         </div>
@@ -298,6 +300,7 @@
             <details><summary>Kādos tirgos jūs strādājat?</summary><div class="faq-body"><p>Vispirms Latvijā, tad pārējās Baltijas valstīs - Lietuvā un Igaunijā - un plašākā Eiropā.</p></div></details>
             <details><summary>Kā sākt?</summary><div class="faq-body"><p>Nosūtiet īsu ziņu, izmantojot kontaktformu. Mēs sazvanīsimies, es pārbaudīšu, vai jūsu produktam ir reāls tirgus, un, ja tas ir lietderīgi, rakstiski vienosimies par noteikumiem, pirms sākas uzrunāšana.</p></div></details>
             <details><summary>Vai ir rakstisks līgums?</summary><div class="faq-body"><p>Jā, vienmēr. Tajā noteikta likme, kad komisija tiek nopelnīta, pēcperiods atkārtotiem pasūtījumiem un kuri no jūsu esošajiem klientiem ir izslēgti.</p></div></details>
+            <details><summary>Vai jūs garantējat rezultātu?</summary><div class="faq-body"><p>Nē. Es rūpīgi meklēju piemērotus kontaktus, taču neviens nevar garantēt, ka iepazīstināšana novedīs pie darījuma vai noteikta pārdošanas apjoma vai ieņēmumiem. Tāpēc lielākā daļa manu ienākumu ir komisija par darījumiem, kas patiešām notiek. Piegādātāji un pircēji paši vienojas par noteikumiem un paši pārbauda viens otru.</p></div></details>
           </div>
         </div>
       </div>
@@ -326,16 +329,16 @@
 
             <div class="field">
               <label for="f-name">Vārds <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
               <p class="err" id="e-name" data-err-for="name"></p>
             </div>
             <div class="field">
               <label for="f-company">Uzņēmums</label>
-              <input id="f-company" name="company" type="text" autocomplete="organization">
+              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
             </div>
             <div class="field field-full">
               <label for="f-email">E-pasts <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" inputmode="email">
+              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
               <p class="err" id="e-email" data-err-for="email"></p>
             </div>
 
@@ -352,20 +355,20 @@
 
             <div class="field field-full">
               <label for="f-message">Ziņa <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required placeholder="Ko jūs ražojat vai ko meklējat?" aria-describedby="e-message"></textarea>
+              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Ko jūs ražojat vai ko meklējat?" aria-describedby="e-message form-notice"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them -->
+            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
+                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
-              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field field-full consent">
-              <input type="checkbox" id="f-consent" name="consent" value="yes" required aria-describedby="e-consent">
-              <label for="f-consent">Piekrītu, ka Truwio izmanto šajā formā norādītos datus, lai atbildētu uz manu jautājumu, kā aprakstīts <a href="../lv/privacy.html" target="_blank" rel="noopener">Privātuma politikā</a>.</label>
-              <p class="err" id="e-consent" data-err-for="consent"></p>
+            <div class="field-full form-notice" id="form-notice">
+              <p>Šos datus izmantoju tikai, lai atbildētu uz jūsu jautājumu un, ja vēlaties, pārrunātu sadarbību. Jūsu ziņa tiek nogādāta manā e-pastā ar Formspree (ASV) starpniecību. Nav jaunumu vēstuļu un nav izsekošanas. Sīkāk: <a href="../lv/privacy.html" target="_blank" rel="noopener">Privātuma politika</a> (atveras jaunā cilnē).</p>
+              <p class="fine">Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju.</p>
             </div>
 
             <input type="hidden" name="language" value="lv">
@@ -394,15 +397,16 @@
         <h2 class="footer-h">Rekvizīti</h2>
         <dl class="legal">
           <div><dt>Vārds, uzvārds</dt><dd>Kristofers Ķelpis</dd></div>
-          <div><dt>Statuss</dt><dd>Pašnodarbināta persona, reģistrēta Valsts ieņēmumu dienestā</dd></div>
+          <div><dt>Statuss</dt><dd>Pašnodarbinātais <mark class="ph" title="Placeholder">[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā (VID)]</mark></dd></div>
           <div><dt>Adrese</dt><dd>Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052</dd></div>
           
           <div><dt>E-pasts</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
         </dl>
       </div>
       <div>
-        <p><a href="../lv/privacy.html">Privātuma politika</a></p>
-        <p class="fine">Sīkdatnes: šī vietne neizmanto sīkdatnes vai izsekošanu. Fonti tiek ielādēti no šīs vietnes, nevis no trešajām pusēm.</p>
+        <h2 class="footer-h">Juridiskā informācija</h2>
+        <nav class="legal-links" aria-label="Juridiskā informācija"><ul><li><a href="../lv/privacy.html">Privātuma politika</a></li><li><a href="../lv/terms.html">Lietošanas noteikumi</a></li><li><a href="../lv/legal-notice.html">Rekvizīti</a></li><li><a href="../lv/accessibility.html">Piekļūstamība</a></li><li><a href="../lv/licences.html">Trešo pušu licences</a></li></ul></nav>
+        <p class="fine">Nav sīkdatņu vai izsekošanas. Fonti un visi pārējie faili tiek ielādēti no šīs vietnes.</p>
       </div>
     </div>
     <div class="wrap footer-bottom">

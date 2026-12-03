@@ -4,9 +4,7 @@
     "title": "Truwio - Uzticami kontakti jauniem tirgiem",
     "description": "Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.",
     "ogTitle": "Truwio - Uzticami kontakti jauniem tirgiem",
-    "ogDescription": "Neatkarīga biznesa attīstība un potenciālo klientu piesaiste no Latvijas. Reāli pircēji Latvijā, Baltijā un Eiropā - samaksa galvenokārt par rezultātu.",
-    "privacyTitle": "Privātuma politika - Truwio",
-    "privacyDescription": "Kā Truwio vāc, izmanto un aizsargā personas datus, un kādas tiesības jums ir saskaņā ar VDAR."
+    "ogDescription": "Neatkarīga biznesa attīstība un potenciālo klientu piesaiste no Latvijas. Reāli pircēji Latvijā, Baltijā un Eiropā - samaksa galvenokārt par rezultātu."
   },
   "ui": {
     "skip": "Pāriet uz saturu",
@@ -66,7 +64,7 @@
     "c4t": "Atbalsts darījumā",
     "c4d": "Palīdzība saziņā, atkārtotā sazināšanās un praktiskos jautājumos - līdz parakstītam pasūtījumam.",
     "resultsTitle": "Samaksa galvenokārt par rezultātu",
-    "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenes biznesu, jūsu izmaksas paliek nelielas.",
+    "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenoved pie darījuma, komisija nav jāmaksā - jūs maksājat tikai ikmēneša maksu, ja par to iepriekš vienojāmies.",
     "cta": "Pārrunāt jūsu produktu",
     "disclaimer": "Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.",
     "servicesLabel": "Ko saņem piegādātāji"
@@ -122,7 +120,7 @@
     "f1v": "Rīga, Latvija",
     "f2k": "Valodas",
     "f2v": "Angļu, latviešu",
-    "f3k": "Sadarbojas ar",
+    "f3k": "Kam paredzēts",
     "f3v": "Piegādātājiem no Eiropas un Āzijas",
     "statement": "Aiz katra savienojuma ir cilvēks."
   },
@@ -140,7 +138,9 @@
     "q5": "Kā sākt?",
     "a5": "Nosūtiet īsu ziņu, izmantojot kontaktformu. Mēs sazvanīsimies, es pārbaudīšu, vai jūsu produktam ir reāls tirgus, un, ja tas ir lietderīgi, rakstiski vienosimies par noteikumiem, pirms sākas uzrunāšana.",
     "q6": "Vai ir rakstisks līgums?",
-    "a6": "Jā, vienmēr. Tajā noteikta likme, kad komisija tiek nopelnīta, pēcperiods atkārtotiem pasūtījumiem un kuri no jūsu esošajiem klientiem ir izslēgti."
+    "a6": "Jā, vienmēr. Tajā noteikta likme, kad komisija tiek nopelnīta, pēcperiods atkārtotiem pasūtījumiem un kuri no jūsu esošajiem klientiem ir izslēgti.",
+    "q7": "Vai jūs garantējat rezultātu?",
+    "a7": "Nē. Es rūpīgi meklēju piemērotus kontaktus, taču neviens nevar garantēt, ka iepazīstināšana novedīs pie darījuma vai noteikta pārdošanas apjoma vai ieņēmumiem. Tāpēc lielākā daļa manu ienākumu ir komisija par darījumiem, kas patiešām notiek. Piegādātāji un pircēji paši vienojas par noteikumiem un paši pārbauda viens otru."
   },
   "contact": {
     "kicker": "Kontakti",
@@ -154,7 +154,6 @@
     "roleBuyer": "Pircējs",
     "message": "Ziņa",
     "messagePh": "Ko jūs ražojat vai ko meklējat?",
-    "consent": "Piekrītu, ka Truwio izmanto šajā formā norādītos datus, lai atbildētu uz manu jautājumu, kā aprakstīts <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privātuma politikā</a>.",
     "required": "Obligāts",
     "submit": "Nosūtīt ziņu",
     "sending": "Sūta…",
@@ -164,7 +163,6 @@
     "errEmail": "Lūdzu, ievadiet derīgu e-pasta adresi.",
     "errRole": "Lūdzu, izvēlieties - piegādātājs vai pircējs.",
     "errMessage": "Lūdzu, uzrakstiet īsu ziņu.",
-    "errConsent": "Lūdzu, atzīmējiet, ka piekrītat Privātuma politikai.",
     "errSummary": "Lūdzu, pārbaudiet iezīmētos laukus.",
     "notConnected": "Forma vēl nav pieslēgta. Atvērsies jūsu e-pasta lietotne ar sagatavotu ziņu.",
     "notConnectedNoEmail": "Forma vēl nav pieslēgta, un e-pasta adrese nav norādīta. [[Vietnes īpašniekam: iestatiet formEndpoint un email failā site.config.json]]",
@@ -173,7 +171,9 @@
     "linkedinLabel": "LinkedIn",
     "mailSubject": "Jautājums no truwio vietnes",
     "headline": "Jūsu nākamais tirgus sākas ar vienu savienojumu.",
-    "connected": "Savienojums izveidots."
+    "connected": "Savienojums izveidots.",
+    "notice": "Šos datus izmantoju tikai, lai atbildētu uz jūsu jautājumu un, ja vēlaties, pārrunātu sadarbību. Jūsu ziņa tiek nogādāta manā e-pastā ar Formspree (ASV) starpniecību. Nav jaunumu vēstuļu un nav izsekošanas. Sīkāk: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privātuma politika</a> (atveras jaunā cilnē).",
+    "noticeHint": "Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju."
   },
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",
@@ -182,45 +182,14 @@
     "address": "Adrese",
     "email": "E-pasts",
     "privacy": "Privātuma politika",
-    "cookies": "Sīkdatnes: šī vietne neizmanto sīkdatnes vai izsekošanu. Fonti tiek ielādēti no šīs vietnes, nevis no trešajām pusēm.",
+    "cookies": "Nav sīkdatņu vai izsekošanas. Fonti un visi pārējie faili tiek ielādēti no šīs vietnes.",
     "rights": "Visas tiesības aizsargātas.",
     "status": "Statuss",
-    "statusValue": "Pašnodarbināta persona, reģistrēta Valsts ieņēmumu dienestā",
+    "statusValue": "Pašnodarbinātais [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā (VID)]]",
     "vat": "PVN reģ. nr.",
-    "tradingAs": "Truwio ir zīmols, ar kuru darbojas {{c.legalName}}."
-  },
-  "privacy": {
-    "kicker": "Juridiskā informācija",
-    "title": "Privātuma politika",
-    "updated": "Pēdējo reizi atjaunināta: [[DATUMS]]",
-    "intro": "Šajā politikā skaidrots, kā Truwio vāc un izmanto personas datus, kāpēc, un kādas tiesības jums ir saskaņā ar ES Vispārīgo datu aizsardzības regulu (VDAR).",
-    "h1": "1. Kas atbild par jūsu datiem",
-    "p1": "Datu pārzinis ir <strong>{{c.legalName}}</strong> - pašnodarbināta persona, reģistrēta Valsts ieņēmumu dienestā, kas darbojas ar zīmolu Truwio, {{c.address}}. Kontakti: {{c.emailHtml}}.",
-    "h2": "2. Kādus datus es vācu",
-    "p2": "<strong>Kontaktforma un e-pasts.</strong> Ja izmantojat kontaktformu vai rakstāt man, es saņemu jūsu vārdu, uzņēmumu, e-pasta adresi, informāciju, vai esat piegādātājs vai pircējs, jūsu ziņu un citu informāciju, ko izvēlaties sniegt.",
-    "p2b": "<strong>Biznesa kontakti.</strong> Lai atrastu pircējus piegādātājiem, es vācu potenciāli ieinteresētu uzņēmumu darbinieku biznesa kontaktinformāciju - piemēram, vārdu, amatu, uzņēmumu, darba e-pastu un tālruni - no publiskiem avotiem, piemēram, uzņēmumu tīmekļa vietnēm, komercreģistriem un profesionālajiem tīkliem, vai tieši no pašiem cilvēkiem.",
-    "p2c": "<strong>Tehniskie dati.</strong> Vietne tiek mitināta GitHub Pages (GitHub, Inc.). Apmeklējot vietni, GitHub var reģistrēt standarta servera žurnālus (piemēram, IP adresi, pārlūka veidu un apmeklējuma laiku) drošības un darbības nodrošināšanai.",
-    "h3": "3. Kāpēc es tos izmantoju un juridiskais pamats",
-    "l3a": "<strong>Atbilde uz jūsu jautājumu</strong> - pamatojoties uz jūsu piekrišanu (VDAR 6. panta 1. punkta a) apakšpunkts) un, ja attiecas, pasākumiem, kas veikti pēc jūsu pieprasījuma pirms līguma noslēgšanas (6. panta 1. punkta b) apakšpunkts).",
-    "l3b": "<strong>Līguma izpilde</strong> ar piegādātāju vai pircēju - 6. panta 1. punkta b) apakšpunkts.",
-    "l3c": "<strong>Uzņēmumu uzrunāšana par atbilstošiem produktiem vai piegādātājiem</strong> - leģitīmās intereses attīstīt uzņēmumu savstarpējo sadarbību (6. panta 1. punkta f) apakšpunkts). Jūs jebkurā laikā varat iebilst, un es pārtraukšu.",
-    "l3d": "<strong>Vietnes drošības un darbības nodrošināšana</strong> - leģitīmās intereses (6. panta 1. punkta f) apakšpunkts).",
-    "l3e": "<strong>Juridisko pienākumu izpilde</strong>, piemēram, grāmatvedības uzskaite - 6. panta 1. punkta c) apakšpunkts.",
-    "h4": "4. Kas saņem jūsu datus",
-    "p4": "Es nepārdodu personas datus. Dati tiek nodoti tikai tad, kad tas nepieciešams:",
-    "l4a": "piegādātājam vai pircējam, kad veicu iepazīstināšanu, kurai esat piekritis;",
-    "l4b": "pakalpojumu sniedzējiem, kas apstrādā datus manā vārdā: Google (Gmail, e-pastam), Formspree (kontaktformai) un GitHub (vietnes mitināšanai);",
-    "l4c": "iestādēm, ja to pieprasa likums.",
-    "p4b": "Google, Formspree un GitHub atrodas Amerikas Savienotajās Valstīs. Ja personas dati tiek nodoti ārpus EEZ, tas notiek, pamatojoties uz ES-ASV Datu privātuma regulējumu vai Eiropas Komisijas standarta līguma klauzulām.",
-    "h5": "5. Cik ilgi es tos glabāju",
-    "p5": "Jautājumi un biznesa kontaktinformācija tiek glabāta līdz 24 mēnešiem pēc pēdējās saziņas, ja vien mēs nesadarbojamies - tādā gadījumā dati tiek glabāti līguma darbības laikā un pēc tam tik ilgi, cik to prasa likums (piemēram, grāmatvedības dokumenti).",
-    "h6": "6. Jūsu tiesības",
-    "p6": "Jums ir tiesības piekļūt saviem datiem, pieprasīt to labošanu vai dzēšanu, ierobežot to izmantošanu vai iebilst pret to, saņemt tos pārnesamā formātā un jebkurā laikā atsaukt piekrišanu (tas neietekmē iepriekšējo izmantošanu). Lai izmantotu savas tiesības, rakstiet uz {{c.emailHtml}}.",
-    "p6b": "Jūs varat arī iesniegt sūdzību Latvijas uzraudzības iestādē - Datu valsts inspekcijā, <a href=\"https://www.dvi.gov.lv\" rel=\"noopener\">www.dvi.gov.lv</a>.",
-    "h7": "7. Sīkdatnes",
-    "p7": "Šī vietne neizmanto sīkdatnes, analītiku vai izsekošanu. Fonti tiek ielādēti no šīs vietnes, nevis no trešajām pusēm. Ja tas mainīsies, šī politika tiks atjaunināta un, kur nepieciešams, tiks lūgta jūsu piekrišana.",
-    "h8": "8. Izmaiņas",
-    "p8": "Šī politika laiku pa laikam var tikt atjaunināta. Datums augšpusē norāda jaunāko versiju."
+    "tradingAs": "Truwio ir zīmols, ar kuru darbojas {{c.legalName}}.",
+    "legalPages": "Juridiskā informācija",
+    "vatNone": "Nav reģistrēts PVN maksātāju reģistrā"
   },
   "chapters": {
     "navLabel": "Ceļojuma nodaļas",
