@@ -18,7 +18,8 @@
     "homeLabel": "Truwio - home",
     "backHome": "Back to the homepage",
     "placeholderNote": "Placeholder - to be completed",
-    "jumpTo": "Go to chapter"
+    "jumpTo": "Go to chapter",
+    "journeySlider": "Journey position"
   },
   "nav": {
     "how": "How it works",

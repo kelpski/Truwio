@@ -49,6 +49,8 @@ cd docs && python3 -m http.server 8000
 - **Reduced motion:** visitors who ask their device for reduced motion get still compositions per chapter, with no camera flights.
 - **Without WebGL**, the page shows a static starfield. All text and the form still work.
 - **Navigation:** jumping two or more chapters away uses a short "warp" instead of flying through every scene. Anchor links, the back button and keyboard focus all work.
+- **Journey rail (right edge):** it is a draggable timeline. Drag the glowing indicator or anywhere on the track to scrub through the whole journey (the camera follows live). Click the track to jump to that point, or click a dot to go to that chapter. With the indicator focused, the arrow keys move in small steps, Page Up and Page Down move by chapter, and Home and End go to the ends. Dragging only ever sets the scroll position, so scrolling stays the single source of truth.
+- **Refresh:** a refresh or a new tab always opens at the hero. A `#chapter` in the address is kept only when it is carried over by the language switch or the back and forward buttons.
 
 ## Placeholders to fill in
 

@@ -660,10 +660,12 @@ export async function start({ canvas, state, globeUrl }) {
       state.jump = null;
     }
     const prev = kS;
-    kS = reduced ? kT : kS + (kT - kS) * (1 - Math.exp(-dt * 3.4));
+    // While the journey rail is being dragged, follow almost directly (scrubbing); otherwise glide.
+    kS = reduced ? kT : kS + (kT - kS) * (1 - Math.exp(-dt * (state.dragging ? 18 : 3.4)));
     if (Math.abs(kT - kS) < 1e-4) kS = kT;
     vel = MathUtils.lerp(vel, (kS - prev) / Math.max(dt, 1e-3), 0.2);
     const k = clamp(kS, 0, KMAX);
+    state.cameraK = k; // read-only echo of where the camera actually is (used by tests)
     const kp = keyIndex(k);
     const kn = kp / (nKeys - 1);
 

@@ -18,7 +18,8 @@
     "homeLabel": "Truwio - sākumlapa",
     "backHome": "Atpakaļ uz sākumlapu",
     "placeholderNote": "Aizpildāms teksts",
-    "jumpTo": "Doties uz nodaļu"
+    "jumpTo": "Doties uz nodaļu",
+    "journeySlider": "Ceļojuma pozīcija"
   },
   "nav": {
     "how": "Kā tas notiek",

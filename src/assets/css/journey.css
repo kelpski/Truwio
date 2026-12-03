@@ -92,25 +92,68 @@
 .rail-dot { width: 22px; display: grid; place-items: center; }
 .rail-dot::before {
   content: ""; display: block; width: 6px; height: 6px; border-radius: 50%;
-  background: rgba(160, 200, 255, 0.35); transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  background: rgba(160, 200, 255, 0.35);
+  /* --near (0-1) is set by JS as the indicator passes this dot */
+  transform: scale(calc(1 + var(--near, 0) * 0.7));
+  box-shadow: 0 0 calc(var(--near, 0) * 10px) rgba(46, 230, 255, calc(var(--near, 0) * 0.7));
+  transition: background-color 0.3s, transform 0.18s var(--ease), box-shadow 0.18s;
 }
 .rail-label { opacity: 0; translate: 8px 0; transition: opacity 0.3s, translate 0.3s var(--ease); white-space: nowrap; }
 .chapter-rail a:hover .rail-label, .chapter-rail a:focus-visible .rail-label, .chapter-rail a[aria-current="step"] .rail-label { opacity: 1; translate: 0 0; }
 .chapter-rail a[aria-current="step"] { color: var(--text); }
-.chapter-rail a[aria-current="step"] .rail-dot::before { background: var(--cyan); box-shadow: 0 0 10px 2px rgba(46, 230, 255, 0.7); transform: scale(1.4); }
+.chapter-rail a[aria-current="step"] .rail-dot::before { background: rgba(46, 230, 255, 0.85); }
 .chapter-rail a.is-past .rail-dot::before { background: rgba(46, 230, 255, 0.55); }
 .chapter-rail a:hover .rail-dot::before { background: var(--amber); }
-.rail-track { position: absolute; right: 14px; top: 16px; bottom: 16px; width: 1px; background: rgba(160, 200, 255, 0.14); }
+.rail-track { position: absolute; right: 14.5px; top: 16px; bottom: 16px; width: 1px; background: linear-gradient(rgba(160, 200, 255, 0.10), rgba(160, 200, 255, 0.18), rgba(160, 200, 255, 0.10)); transition: background-color 0.3s, box-shadow 0.3s, width 0.3s; pointer-events: none; }
 .rail-fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--cyan), var(--amber)); transform-origin: top; transform: scaleY(var(--journey, 0)); box-shadow: 0 0 8px rgba(46, 230, 255, 0.5); }
 .chapter-rail .rail-label:not(:hover) { pointer-events: none; }
+
+/* Draggable timeline: a wide invisible grab area, a continuous indicator and a tooltip */
+.chapter-rail { touch-action: none; }
+.rail-hit { position: absolute; right: -6px; width: 42px; z-index: 0; cursor: grab; }
+.rail-thumb {
+  position: absolute; right: 15px; top: 16px; z-index: 2; width: 0; height: 0;
+  outline: none; cursor: grab; will-change: transform;
+}
+.rail-thumb::before {
+  content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 25%, var(--cyan) 45%, rgba(46, 230, 255, 0.35) 70%, transparent 72%);
+  box-shadow: 0 0 12px 3px rgba(46, 230, 255, 0.55);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.rail-thumb::after { content: ""; position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; } /* larger touch target */
+.rail-thumb:focus-visible::before { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px var(--cyan), 0 0 14px 4px rgba(46, 230, 255, 0.6); }
+.rail-tip {
+  position: absolute; right: 18px; top: 0; translate: 0 -50%;
+  display: flex; align-items: baseline; gap: 10px; padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  font: 500 0.82rem/1 var(--font-head); font-variant-numeric: tabular-nums; color: var(--text);
+  background: rgba(7, 11, 22, 0.78); border: 1px solid rgba(46, 230, 255, 0.28);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity 0.2s, transform 0.2s var(--ease);
+}
+.tip-pct { color: var(--cyan); font-size: 0.75rem; }
+.chapter-rail:hover .rail-track { background: rgba(160, 200, 255, 0.3); box-shadow: 0 0 10px rgba(46, 230, 255, 0.35); }
+.chapter-rail:hover .rail-fill { box-shadow: 0 0 12px rgba(46, 230, 255, 0.8); }
+.chapter-rail.is-dragging .rail-track { width: 2px; background: rgba(160, 200, 255, 0.32); box-shadow: 0 0 14px rgba(46, 230, 255, 0.5); }
+.chapter-rail.is-dragging .rail-thumb, .chapter-rail.is-dragging .rail-hit { cursor: grabbing; }
+.chapter-rail.is-dragging .rail-thumb::before { transform: scale(1.5); box-shadow: 0 0 18px 5px rgba(46, 230, 255, 0.7); }
+.chapter-rail.is-dragging .rail-tip, .rail-thumb:focus-visible .rail-tip, .rail-thumb:hover .rail-tip { opacity: 1; transform: none; }
+.chapter-rail.is-dragging .rail-label { opacity: 0 !important; }
+.rail-dragging, .rail-dragging * { cursor: grabbing !important; user-select: none !important; -webkit-user-select: none !important; }
 @media (max-width: 900px) {
   .chapter-rail { right: 6px; }
   .chapter-rail a { padding: 4px; }
   .chapter-rail .rail-label { display: none; }
+  .rail-hit { width: 34px; right: -4px; }
+  .rail-thumb { right: 15px; }
 }
 
 /* ---------- Chapters ---------- */
 .journey main { position: relative; z-index: 2; }
+/* Text backdrops and the 3D exit of chapter text reach past the screen edges. Clip them here
+   ('clip' creates no scroll container, so sticky stages keep working); otherwise phones zoom the
+   page out to fit the extra width, and every fixed element drifts as you scroll. */
+.journey main, .journey .site-footer { overflow-x: clip; }
 /* Spacer (not padding: sticky elements cannot move into their parent's padding) */
 .chapter { position: relative; }
 .chapter::after { content: ""; display: block; height: calc(var(--travel) + var(--dwell, 0px)); }
