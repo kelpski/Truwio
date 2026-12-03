@@ -162,7 +162,18 @@
     };
 
     /* ---------- Scroll → camera and choreography ---------- */
-    let lastChapter = -1;
+    let lastChapter = -1, lastNav = null;
+    // Which top-menu item is active. Usually the chapter's own id, but a chapter made of scenes
+    // (02: suppliers, buyers, results) shares one cinematic chapter between two menu items, so each
+    // scene names its menu item in data-nav: the scene on screen (or, on phones where the scenes
+    // are stacked, the scene at the middle of the screen) decides.
+    const navKeyFor = (ci) => {
+      const b = beatChapters[ci];
+      if (!b) return chapters[ci].id;
+      let beat = b.beats[beatAt(state.local[ci], b.n)];
+      if (state.mobile) b.beats.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.5) beat = el; });
+      return (beat && beat.dataset.nav) || chapters[ci].id;
+    };
     const update = () => {
       if (!M.length) return;
       const s = window.scrollY;
@@ -211,10 +222,12 @@
           a.classList.toggle('is-past', j < current);
           if (j === current) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
         });
-        const id = chapters[current].id;
+      }
+      const navKey = navKeyFor(current);
+      if (navKey !== lastNav) {
+        lastNav = navKey;
         navLinks.forEach((a) => {
-          const target = a.getAttribute('href').slice(1);
-          if (target === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (a.getAttribute('href').slice(1) === navKey) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
       }
     };
