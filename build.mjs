@@ -74,6 +74,14 @@ function configFor(lang) {
   return c;
 }
 
+// Legal dates are stored as YYYY-MM-DD and shown as "3 December 2026" (EN) / "03.12.2026." (LV).
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function fmtDate(iso, lang) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return phHtml(esc(iso));
+  return lang === 'lv' ? `${m[3]}.${m[2]}.${m[1]}.` : `${+m[3]} ${MONTHS_EN[+m[2] - 1]} ${m[1]}`;
+}
+
 function render(tpl, lang, page) {
   const t = dict[lang];
   const depth = page.out[lang].split('/').length - 1;
@@ -102,8 +110,8 @@ function render(tpl, lang, page) {
     p.docTitle = esc(d.title);
     p.docDescription = esc(d.description);
     p.docIntro = phHtml(d.intro);
-    const date = phHtml(esc(cfg.legalEffectiveDate)), ver = esc(cfg.legalVersion);
-    p.docMeta = `${esc(L.ui.effective)}: ${date} · ${esc(L.ui.updated)}: ${date} · ${esc(L.ui.version)} ${ver}`;
+    const eff = fmtDate(cfg.legalEffectiveDate, lang), upd = fmtDate(cfg.legalUpdatedDate || cfg.legalEffectiveDate, lang), ver = esc(cfg.legalVersion);
+    p.docMeta = `${esc(L.ui.effective)}: ${eff} · ${esc(L.ui.updated)}: ${upd} · ${esc(L.ui.version)} ${ver}`;
     p.docToc = d.sections.map((x) => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('');
     p.docBody = d.sections.map((x) => `<section id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.title)}</h2>${phHtml(x.html)}</section>`).join('\n      ');
     p.docDraftNote = /\[\[/.test(JSON.stringify(d)) || isPh(cfg.legalEffectiveDate) ? `<p class="draft-note"><mark class="ph">[ ]</mark> ${esc(L.ui.draftNote)}</p>` : '';

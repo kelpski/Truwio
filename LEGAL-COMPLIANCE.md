@@ -144,7 +144,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 5. **Two-factor authentication** switched on for email, Formspree, GitHub, the domain registrar and the host.
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
-8. **Effective date** set in `site.config.json`; then `node build.mjs --release` must pass.
+8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
 9. **Photo** added (or the About section adjusted), and the Latvian legal text proofread.
 
 ## 11. Owner confirmations needed
@@ -175,9 +175,11 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 | Version | Date | Change |
 |---|---|---|
 | 0.x | Before 3 Dec 2026 | A basic Privacy Policy only |
-| 1.0 (draft) | 3 Dec 2026 | Full Privacy Policy, Terms of Use, Legal notice, Accessibility statement and Third-party licences in EN/LV; form notice; security policy. **Not yet effective.** The effective date is set at launch |
+| 1.0 | 3 Dec 2026 | Full Privacy Policy, Terms of Use, Legal notice, Accessibility statement and Third-party licences in EN/LV; form notice; security policy. Effective and last-updated date: 3 December 2026 (set at the owner's request). Items marked `[[CONFIRM]]` are still open |
 
 ## 14. Maintenance schedule
+
+- **Dates rule (owner's instruction, 3 Dec 2026):** every time legal information is updated, set `legalUpdatedDate` in `site.config.json` to the date of the change, without asking. For a new version, also set `legalEffectiveDate` and bump `legalVersion`, and add a row to section 13.
 
 - **Every change that adds a script, font, embed or analytics:** re-run the storage and request tests; update the Privacy Policy section 13 and this file; introduce consent management **before** any non-essential technology goes live.
 - **Every quarter:** apply outreach retention; check the suppression list; check the Formspree and email account security.
