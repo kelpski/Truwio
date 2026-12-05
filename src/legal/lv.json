@@ -10,7 +10,7 @@
   },
   "docs": {
     "privacy": {
-      "slug": "privacy.html",
+      "slug": "privacy/",
       "nav": "Privātuma politika",
       "title": "Privātuma politika",
       "description": "Kā Truwio vāc, izmanto un aizsargā personas datus, uz kādiem tiesiskajiem pamatiem tas notiek un kādas tiesības jums ir saskaņā ar VDAR.",
@@ -94,7 +94,7 @@
       ]
     },
     "terms": {
-      "slug": "terms.html",
+      "slug": "terms/",
       "nav": "Lietošanas noteikumi",
       "title": "Lietošanas noteikumi",
       "description": "Noteikumi, kas attiecas uz Truwio vietnes lietošanu, tostarp Truwio pakalpojumu būtība, atbildības ierobežojumi un piemērojamie tiesību akti.",
@@ -178,7 +178,7 @@
       ]
     },
     "notice": {
-      "slug": "legal-notice.html",
+      "slug": "legal-notice/",
       "nav": "Rekvizīti",
       "title": "Rekvizīti",
       "description": "Informācija par Truwio vietnes uzturētāju, kas sniegta saskaņā ar Informācijas sabiedrības pakalpojumu likumu.",
@@ -202,7 +202,7 @@
       ]
     },
     "accessibility": {
-      "slug": "accessibility.html",
+      "slug": "accessibility/",
       "nav": "Piekļūstamība",
       "title": "Piekļūstamības paziņojums",
       "description": "Truwio vietnes pašreizējā piekļūstamība, zināmie ierobežojumi un kā ziņot par problēmu.",
@@ -236,7 +236,7 @@
       ]
     },
     "licences": {
-      "slug": "licences.html",
+      "slug": "licences/",
       "nav": "Trešo pušu licences",
       "title": "Trešo pušu licences",
       "description": "Truwio vietnē izmantotā atvērtā koda programmatūra, fonti un dati un to licences.",

@@ -10,7 +10,7 @@
   },
   "docs": {
     "privacy": {
-      "slug": "privacy.html",
+      "slug": "privacy/",
       "nav": "Privacy Policy",
       "title": "Privacy Policy",
       "description": "How Truwio collects, uses and protects personal data, the legal bases it relies on, and the rights you have under the GDPR.",
@@ -94,7 +94,7 @@
       ]
     },
     "terms": {
-      "slug": "terms.html",
+      "slug": "terms/",
       "nav": "Terms of Use",
       "title": "Terms of Use",
       "description": "The terms that apply to using the Truwio website, including the nature of Truwio's services, limits of liability and governing law.",
@@ -178,7 +178,7 @@
       ]
     },
     "notice": {
-      "slug": "legal-notice.html",
+      "slug": "legal-notice/",
       "nav": "Legal notice",
       "title": "Legal notice",
       "description": "Business information about the operator of the Truwio website, as required by the Latvian Law on Information Society Services.",
@@ -202,7 +202,7 @@
       ]
     },
     "accessibility": {
-      "slug": "accessibility.html",
+      "slug": "accessibility/",
       "nav": "Accessibility",
       "title": "Accessibility statement",
       "description": "The current accessibility status of the Truwio website, known limitations and how to report a problem.",
@@ -236,7 +236,7 @@
       ]
     },
     "licences": {
-      "slug": "licences.html",
+      "slug": "licences/",
       "nav": "Third-party licences",
       "title": "Third-party licences",
       "description": "Open-source software, fonts and data used on the Truwio website, with their licences.",

@@ -19,7 +19,7 @@ build.mjs               Builds the site into docs/
 docs/                   Built site: deploy this folder
 ```
 
-The English pages are built at `/` and `/privacy.html`. The Latvian pages are built at `/lv/` and `/lv/privacy.html`. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
+The English pages are built at `/` and in folders such as `/privacy/`; the Latvian ones at `/lv/` and `/lv/privacy/`. A `404.html` page and `_redirects` (old `.html` addresses) are generated too. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
 
 ## Edit and rebuild
 

@@ -1,4 +1,4 @@
 Contact: mailto:Kristofers@truwio.com
-Expires: 2027-12-05T19:59:56Z
+Expires: 2027-12-05T21:18:27Z
 Preferred-Languages: en, lv
 Canonical: https://truwio.com/.well-known/security.txt

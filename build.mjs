@@ -52,7 +52,9 @@ const pages = [
   { tpl: 'index.html', out: { en: 'index.html', lv: 'lv/index.html' }, url: { en: '/', lv: '/lv/' } },
   ...LEGAL_DOCS.map((doc) => {
     const slug = legal[DEFAULT].docs[doc].slug;
-    return { tpl: 'legal.html', doc, out: { en: slug, lv: `lv/${slug}` }, url: { en: `/${slug}`, lv: `/lv/${slug}` } };
+    // Folder URLs (/privacy/) work the same on Cloudflare Pages, GitHub Pages and locally.
+    // (Cloudflare Pages redirects /x.html to /x, so .html URLs would make canonical links redirect.)
+    return { tpl: 'legal.html', doc, out: { en: `${slug}index.html`, lv: `lv/${slug}index.html` }, url: { en: `/${slug}`, lv: `/lv/${slug}` } };
   }),
 ];
 
@@ -191,6 +193,40 @@ writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${si
 const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl}${pg.url[l]}</loc>\n${LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${siteUrl}${pg.url[x]}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pg.url[DEFAULT]}"/>\n  </url>`));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, '.nojekyll'), '');
+// Old .html addresses -> folder addresses (Cloudflare Pages / Netlify read _redirects).
+writeFileSync(join(OUT, '_redirects'), LEGAL_DOCS.flatMap((d) => {
+  const slug = legal[DEFAULT].docs[d].slug, old = slug.replace(/\/$/, '.html');
+  return [`/${old} /${slug} 301`, `/lv/${old} /lv/${slug} 301`];
+}).join('\n') + '\n');
+// A real 404 page: without one, Cloudflare Pages answers unknown URLs with the home page and status 200.
+{
+  const e = dict.en, l = dict.lv;
+  writeFileSync(join(OUT, '404.html'), withCsp(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found - Truwio</title>
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="page-legal">
+  <main id="main" class="legal-main">
+    <article class="wrap prose">
+      <p class="kicker">404</p>
+      <h1>Page not found</h1>
+      <p class="lead">This page does not exist, or it has moved.</p>
+      <p><a class="btn btn-primary" href="/">${esc(e.ui.backHome)}</a></p>
+      <h2 lang="lv">Lapa nav atrasta</h2>
+      <p lang="lv">Šāda lapa neeksistē vai ir pārvietota.</p>
+      <p lang="lv"><a class="btn btn-ghost" href="/lv/">${esc(l.ui.backHome)}</a></p>
+    </article>
+  </main>
+</body>
+</html>
+`));
+}
 // Security headers for hosts that read a _headers file (Netlify, Cloudflare Pages). GitHub Pages ignores it.
 writeFileSync(join(OUT, '_headers'), `/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
