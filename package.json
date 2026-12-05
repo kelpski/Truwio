@@ -1,0 +1,14 @@
+{
+  "name": "truwio-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "globe": "node tools/gen-globe.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "three": "0.187.0",
+    "world-atlas": "2.0.2"
+  }
+}

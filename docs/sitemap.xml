@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://truwio.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/legal-notice.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/legal-notice.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/legal-notice.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/legal-notice.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/accessibility.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/accessibility.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/accessibility.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/accessibility.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/licences.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/licences.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/licences.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/licences.html"/>
+  </url>
+  <url>
+    <loc>https://truwio.com/lv/licences.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://truwio.com/licences.html"/>
+    <xhtml:link rel="alternate" hreflang="lv" href="https://truwio.com/lv/licences.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://truwio.com/licences.html"/>
+  </url>
+</urlset>

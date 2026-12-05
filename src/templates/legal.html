@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="{{p.lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>{{p.docTitle}} - Truwio</title>
+  <meta name="description" content="{{p.docDescription}}">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="{{p.canonical}}">
+  <link rel="alternate" hreflang="en" href="{{p.hrefEn}}">
+  <link rel="alternate" hreflang="lv" href="{{p.hrefLv}}">
+  <link rel="alternate" hreflang="x-default" href="{{p.hrefEn}}">
+  <meta name="theme-color" content="#060912">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Truwio">
+  <meta property="og:title" content="{{p.docTitle}} - Truwio">
+  <meta property="og:description" content="{{p.docDescription}}">
+  <meta property="og:url" content="{{p.canonical}}">
+  <meta property="og:image" content="{{p.ogImage}}">
+  <meta property="og:locale" content="{{a.meta.locale}}">
+  <link rel="icon" href="{{p.root}}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{p.root}}assets/img/apple-touch-icon.png">
+  <link rel="preload" href="{{p.root}}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{p.root}}assets/css/styles.css">
+  <script src="{{p.root}}assets/js/main.js" defer></script>
+</head>
+<body class="page-legal" data-lang="{{p.lang}}">
+  <a class="skip" href="#main">{{t.ui.skip}}</a>
+
+  <header class="site-header is-solid" data-header>
+    <div class="wrap header-inner">
+      <a class="brand" href="{{p.home}}" aria-label="{{a.ui.homeLabel}}">
+        <svg class="brand-icon" viewBox="0 0 44 28" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="arcGrad" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#2ee6ff"/></linearGradient></defs>
+          <path class="brand-arc" d="M7 21 Q22 -3 37 21" fill="none" stroke="url(#arcGrad)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="7" cy="21" r="3.6" fill="#ffb547"/><circle cx="37" cy="21" r="3.6" fill="#2ee6ff"/>
+        </svg>
+        <span class="brand-word">Truwio</span>
+      </a>
+      <a class="back-link" href="{{p.home}}"><span aria-hidden="true">←</span> {{p.legalBack}}</a>
+      <a class="lang-switch" href="{{p.alt}}" hreflang="{{p.otherLang}}" lang="{{p.otherLang}}">
+        <span class="sr-only">{{t.ui.langLabel}}: </span>{{t.ui.switchTo}}
+        <span class="lang-code" aria-hidden="true">{{p.otherLang}}</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="legal-main">
+    <article class="wrap prose legal-doc">
+      <p class="kicker">{{p.legalLabel}}</p>
+      <h1>{{p.docTitle}}</h1>
+      <p class="doc-meta">{{p.docMeta}}</p>
+      <p class="lead">{{p.docIntro}}</p>
+      {{p.docDraftNote}}
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="toc-title">{{p.legalToc}}</h2>
+        <ol>{{p.docToc}}</ol>
+      </nav>
+      {{p.docBody}}
+      <p class="doc-back"><a class="btn btn-ghost" href="{{p.home}}">{{p.legalBack}}</a></p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav class="legal-links" aria-label="{{p.legalLabel}}">{{p.legalLinksHtml}}</nav>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© {{c.year}} Truwio · {{t.footer.tradingAs}}</p>
+      <a href="{{p.home}}">{{p.legalBack}}</a>
+    </div>
+  </footer>
+</body>
+</html>

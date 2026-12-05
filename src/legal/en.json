@@ -1,0 +1,258 @@
+{
+  "ui": {
+    "toc": "Contents",
+    "effective": "Effective date",
+    "updated": "Last updated",
+    "version": "Version",
+    "back": "Back to the homepage",
+    "otherDocs": "Legal information",
+    "draftNote": "Items marked like this are still being confirmed and will be completed before launch."
+  },
+  "docs": {
+    "privacy": {
+      "slug": "privacy.html",
+      "nav": "Privacy Policy",
+      "title": "Privacy Policy",
+      "description": "How Truwio collects, uses and protects personal data, the legal bases it relies on, and the rights you have under the GDPR.",
+      "intro": "This policy explains what personal data Truwio processes, where it comes from, why it is used, who receives it and what rights you have. It covers this website, enquiries, and Truwio's business development work with suppliers and buyers. It is written to meet Articles 13 and 14 of the EU General Data Protection Regulation (GDPR).",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Who is responsible for your data",
+          "html": "<p>The data controller is <strong>{{c.legalName}}</strong>, an individual carrying out economic activity in Latvia under the trading name Truwio, {{c.address}}, Latvia. Contact for all privacy matters: {{c.emailHtml}}.</p><p>Truwio is a one-person business, so there is no data protection officer; the controller handles requests personally.</p>"
+        },
+        {
+          "id": "summary",
+          "title": "2. Summary",
+          "html": "<ul><li>The website itself places <strong>no cookies</strong>, uses no analytics and no tracking, and loads no third-party fonts or scripts.</li><li>When you send an enquiry, your message is delivered through Formspree to Truwio's email, and is used only to reply and, if you wish, to discuss working together.</li><li>To find potential buyers for suppliers, Truwio researches publicly available business contact details. People contacted this way are told where their details came from and can object at any time.</li><li>Personal data is never sold.</li></ul>"
+        },
+        {
+          "id": "data",
+          "title": "3. What data is processed and where it comes from",
+          "html": "<p><strong>a) Enquiries.</strong> When you use the contact form or write by email: your name, company (optional), email address, whether you are a supplier or a buyer, your message, the language of the page, and the date and time. Source: you.</p><p><strong>b) Business contacts for outreach.</strong> To find potential buyers for a supplier (or suppliers for a buyer), Truwio collects business contact details of people at relevant companies: name, job title, company, work email address, work phone number and the public source where they were found. Sources: company websites, public business registers, trade directories and trade-fair listings, professional networks such as LinkedIn (viewed manually, not scraped), and introductions by the person themselves or their colleagues.</p><p><strong>c) Clients and introduced parties.</strong> For suppliers and buyers Truwio works with: contact persons' names and business contact details, correspondence, records of introductions (who was introduced to whom, and when), and the information needed for agreements, invoicing and commission calculation. Sources: you, your company, and the other party to an introduction.</p><p><strong>d) Website visits.</strong> The website is hosted on GitHub Pages. When you visit it, the hosting provider GitHub may log technical data such as your IP address, browser and time of the request, to deliver the site and protect it. Truwio does not receive or analyse these logs. [[CONFIRM: update this paragraph if the website moves to another host]]</p><p>Please do not send special categories of data (such as health data) or confidential information through the contact form.</p>"
+        },
+        {
+          "id": "purposes",
+          "title": "4. Purposes and legal bases",
+          "html": "<ul><li><strong>Replying to enquiries and discussing a possible engagement</strong> - Art. 6(1)(b) GDPR (steps taken at your request before entering into an agreement) where you enquire about Truwio's services for your company; otherwise Art. 6(1)(f) (legitimate interest in answering business enquiries). Consent is not required for this, so the form does not ask for it.</li><li><strong>Researching and contacting potential business partners</strong> - Art. 6(1)(f), legitimate interest in developing business between companies (see section 5). Commercial emails to individuals are sent only where the Latvian Law on Information Society Services allows it (see section 6).</li><li><strong>Making introductions</strong> between a supplier and a potential buyer - Art. 6(1)(f); a person's details are passed on only after they or their company have shown interest in the introduction.</li><li><strong>Performing agreements</strong> with suppliers and buyers, including records of introductions and commission - Art. 6(1)(b), and Art. 6(1)(f) for contact persons of a client company.</li><li><strong>Accounting and tax records</strong> - Art. 6(1)(c), legal obligations under Latvian accounting and tax law.</li><li><strong>Establishing, exercising or defending legal claims</strong>, for example about commission owed - Art. 6(1)(f).</li><li><strong>Delivering and securing the website</strong> - Art. 6(1)(f), carried out by the hosting provider.</li></ul>"
+        },
+        {
+          "id": "interests",
+          "title": "5. Legitimate interests and your right to object",
+          "html": "<p>Where Truwio relies on legitimate interests, the interests are: running and growing a business development service; connecting suppliers with companies that may genuinely benefit from their products; answering business enquiries; and protecting Truwio's legal position. Truwio limits this to business contact details and business roles, keeps records only as long as needed, tells people where their details came from, and stops on request.</p><div class=\"callout-legal\"><p><strong>Your right to object.</strong> You can object at any time to processing based on legitimate interests, on grounds relating to your particular situation (Art. 21(1) GDPR). <strong>You can always object to direct marketing</strong>, without giving reasons, and Truwio will then stop contacting you for that purpose (Art. 21(2)-(3)). Just reply \"stop\" to any message, or write to {{c.emailHtml}}.</p></div>"
+        },
+        {
+          "id": "outreach",
+          "title": "6. Business outreach",
+          "html": "<p>If Truwio contacted you about a business opportunity, your details were found in one of the sources listed in section 3(b). Truwio will tell you in its first message who is contacting you and why, where your details came from, and how to opt out, and will link to this policy (Art. 14 GDPR).</p><p>Under Section 9 of the Latvian Law on Information Society Services, commercial emails to natural persons need their prior consent. Truwio therefore sends commercial emails without consent only to companies (for example generic company addresses), always with a free and simple way to opt out, and follows the rules that apply in the recipient's country. [[CONFIRM: outreach approach reviewed by a Latvian lawyer, including how named employee addresses are treated]]</p><p>When you opt out, Truwio keeps only your email address on a do-not-contact list so that you are not contacted again.</p>"
+        },
+        {
+          "id": "recipients",
+          "title": "7. Who receives your data",
+          "html": "<p>Personal data is shared only where needed:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., USA) receives contact form submissions and forwards them to Truwio's email. It acts as a processor for Truwio. [[CONFIRM: Formspree data processing terms accepted]]</li><li><strong>Google</strong> provides Truwio's email (Gmail). [[CONFIRM: Google Workspace (processor under Google's data processing terms) or a free Gmail account]]</li><li><strong>GitHub</strong> (GitHub, Inc., USA) hosts the website and stores the website's source code. Your personal data is not stored in the source code. [[CONFIRM: update if the host changes]]</li><li><strong>Suppliers and buyers</strong> taking part in an introduction receive the contact details needed for it; they then act as independent controllers of the data.</li><li><strong>Authorities and courts</strong>, where the law requires it.</li></ul><p>Truwio does not sell personal data and does not share it for others' marketing.</p>"
+        },
+        {
+          "id": "transfers",
+          "title": "8. Transfers outside the EU/EEA",
+          "html": "<p>Formspree, Google and GitHub are based in the United States, so your data may be processed outside the European Economic Area. Such transfers take place only with safeguards recognised by the GDPR - an adequacy decision (for example the EU-U.S. Data Privacy Framework for certified companies) or the European Commission's Standard Contractual Clauses. [[CONFIRM: each provider's current safeguard, checked against its data processing terms and the Data Privacy Framework list]] You can ask for information about the safeguards that apply at {{c.emailHtml}}.</p>"
+        },
+        {
+          "id": "retention",
+          "title": "9. How long data is kept",
+          "html": "<ul><li><strong>Enquiries and outreach contacts</strong> that do not lead to cooperation: up to 24 months after the last contact, then deleted - including copies held by Formspree and in email.</li><li><strong>Do-not-contact list:</strong> only the email address, for as long as needed to respect your objection.</li><li><strong>Clients, agreements and introduction records:</strong> for the duration of the agreement and afterwards until claims can no longer be brought (limitation periods under Latvian law), or longer where a dispute is pending.</li><li><strong>Accounting documents:</strong> as long as Latvian accounting and tax law requires.</li><li><strong>Website logs:</strong> as determined by the hosting provider.</li></ul>"
+        },
+        {
+          "id": "security",
+          "title": "10. How your data is protected",
+          "html": "<p>The website is served over an encrypted HTTPS connection, sets no cookies and loads no third-party scripts. Form submissions are sent directly to Formspree over HTTPS and are not stored on the website. Accounts used for Truwio's business are protected with strong passwords and two-factor authentication where available. No method of transmission or storage is completely secure, but Truwio takes reasonable measures appropriate to a small business and will act promptly on any incident, including notifying the supervisory authority and you where the GDPR requires it.</p>"
+        },
+        {
+          "id": "rights",
+          "title": "11. Your rights",
+          "html": "<p>You have the right to: access your personal data and receive a copy; have inaccurate data corrected; have data erased; restrict processing; receive data you provided in a portable format; object to processing (see section 5); and withdraw consent at any time where processing is based on consent, without affecting earlier processing.</p><p>To exercise a right, email {{c.emailHtml}}. Truwio will reply within one month (this can be extended by two months for complex requests, with notice) and may ask for information to confirm your identity.</p><p>You also have the right to lodge a complaint with a supervisory authority, in particular in the EU country where you live or work. In Latvia this is the Data State Inspectorate (Datu valsts inspekcija), <a href=\"https://www.dvi.gov.lv\" rel=\"noopener\" target=\"_blank\">www.dvi.gov.lv</a>. You are welcome to contact Truwio first so the issue can be resolved quickly.</p>"
+        },
+        {
+          "id": "required",
+          "title": "12. Is providing data required? Automated decisions",
+          "html": "<p>Providing your data is not a legal or contractual requirement. Without a name, email address and message, however, Truwio cannot reply to an enquiry. Truwio does not make decisions based solely on automated processing, including profiling, that produce legal or similarly significant effects.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "13. Cookies and similar technologies",
+          "html": "<p>This website does not place cookies and does not use local storage, session storage, analytics, advertising tags, tracking pixels or fingerprinting. Fonts, the 3D graphics library and all other files are served from this website itself, so visiting the site makes no requests to third parties. Formspree is contacted only when you choose to send the contact form.</p><p>Because nothing is stored on or read from your device, no consent is needed under Section 7.1 of the Latvian Law on Information Society Services, and the site has no cookie banner. If this ever changes, this section will be updated before any such technology is used, and consent will be requested where required.</p>"
+        },
+        {
+          "id": "children",
+          "title": "14. Children",
+          "html": "<p>Truwio's services are for businesses. The website is not directed at children, and Truwio does not knowingly collect children's data.</p>"
+        },
+        {
+          "id": "changes",
+          "title": "15. Changes to this policy",
+          "html": "<p>This policy is updated when Truwio's processing changes. The effective date and version are shown at the top. Significant changes will be highlighted on this page.</p>"
+        }
+      ]
+    },
+    "terms": {
+      "slug": "terms.html",
+      "nav": "Terms of Use",
+      "title": "Terms of Use",
+      "description": "The terms that apply to using the Truwio website, including the nature of Truwio's services, limits of liability and governing law.",
+      "intro": "These terms apply to your use of this website. They are not a service agreement: Truwio's business development work is always governed by a separate written agreement. Please read them together with the Privacy Policy.",
+      "sections": [
+        {
+          "id": "operator",
+          "title": "1. Who operates this website",
+          "html": "<p>This website is operated by <strong>{{c.legalName}}</strong>, an individual carrying out economic activity in Latvia under the trading name Truwio, {{c.address}}, Latvia, email {{c.emailHtml}} (\"Truwio\", \"I\"). Full business information is on the <a href=\"{{p.notice}}\">Legal notice</a> page.</p>"
+        },
+        {
+          "id": "purpose",
+          "title": "2. What this website is for",
+          "html": "<p>The website presents Truwio's independent business development, introduction and sales intermediation services, and lets businesses send enquiries. It is intended for businesses and people acting for their business (B2B). It is not an online shop or marketplace: no products are sold and no contracts are concluded through it.</p>"
+        },
+        {
+          "id": "enquiries",
+          "title": "3. Enquiries do not create an agreement",
+          "html": "<p>Sending an enquiry, or receiving a reply, does not create a service agreement, a commission or success-fee agreement, an exclusivity arrangement, or any other binding commercial relationship, and no fees become payable. Any engagement is agreed separately, in writing, signed by both parties, and that agreement then sets out the services, fees, commission and other terms. Information you share in an enquiry is handled with care and in line with the Privacy Policy, but please do not send confidential information until a confidentiality agreement is in place.</p>"
+        },
+        {
+          "id": "services",
+          "title": "4. Nature of Truwio's services",
+          "html": "<ul><li>Truwio provides independent business development and introduction services. Unless a written agreement expressly says otherwise, Truwio does not act as an agent with authority to bind either party, and does not conclude contracts on anyone's behalf.</li><li>Truwio is not a party to the purchase or supply agreements between suppliers and buyers. Their commercial terms (price, delivery, payment, quality and warranties) are agreed directly between them.</li><li>Truwio does not manufacture, hold stock, import, export, sell, ship or invoice goods in its own name, and gives no product warranties.</li><li>Suppliers and manufacturers remain responsible for their products and services, including quality, safety, labelling, certifications, compliance with applicable law, warranties and fulfilment.</li><li>Each party should carry out its own checks on any potential business partner before entering into a transaction.</li></ul>"
+        },
+        {
+          "id": "no-guarantee",
+          "title": "5. No guaranteed results",
+          "html": "<p>Truwio works carefully to find relevant contacts, but cannot guarantee that an introduction will lead to a deal, or any particular sales volume, revenue, profit or market entry. Outcomes depend on many factors outside Truwio's control, including the parties' own decisions. The graphics on this website (for example the galaxy, connection lines, globe and market routes) are illustrations; they do not show real clients, partners, deals or operations.</p>"
+        },
+        {
+          "id": "information",
+          "title": "6. Information on this website",
+          "html": "<p>The content of this website is general information about Truwio's services. It is not legal, tax, financial or investment advice, and should not be relied on as such. Truwio aims to keep it accurate and up to date, but it may change without notice.</p>"
+        },
+        {
+          "id": "use",
+          "title": "7. Acceptable use",
+          "html": "<p>You may use this website for its intended purpose. You must not:</p><ul><li>use it in breach of the law or of these terms;</li><li>submit false, misleading or third-party information without authorisation, or impersonate anyone;</li><li>send spam, advertising, malware or automated submissions through the contact form;</li><li>collect personal data or contact details from the website for unsolicited marketing;</li><li>attempt to gain unauthorised access to, overload, disrupt or test the vulnerability of the website or its hosting without permission;</li><li>copy or reuse the website's design, text, graphics or code except as allowed in section 8.</li></ul><p>Truwio may block or ignore submissions and restrict access to the website where these rules are breached.</p>"
+        },
+        {
+          "id": "ip",
+          "title": "8. Intellectual property",
+          "html": "<p>The website's text, design, graphics, logo, 3D scenes, animations and source code are protected by copyright and belong to {{c.legalName}} or are used under licence. Third-party components (such as fonts and the three.js library) are used under their own open-source licences, listed on the <a href=\"{{p.licences}}\">Third-party licences</a> page; nothing in these terms limits your rights under those licences.</p><p>\"Truwio\" and the Truwio logo are used as the trading name and brand of {{c.legalName}}. No trademark registration is claimed. You may link to the website and quote short extracts with attribution; any other reproduction or reuse needs prior written permission.</p>"
+        },
+        {
+          "id": "third-party",
+          "title": "9. Third-party websites and services",
+          "html": "<p>The website links to external websites (for example LinkedIn and the Data State Inspectorate) and uses Formspree to deliver form submissions. Truwio is not responsible for the content, availability or privacy practices of third-party websites; their own terms apply.</p>"
+        },
+        {
+          "id": "availability",
+          "title": "10. Availability and changes",
+          "html": "<p>The website is provided free of charge. Truwio aims to keep it available, but does not guarantee uninterrupted or error-free operation, and may change, suspend or discontinue it, in whole or in part, at any time.</p>"
+        },
+        {
+          "id": "liability",
+          "title": "11. Liability",
+          "html": "<p>The website is provided as it is, for general information. To the extent permitted by law, Truwio is not liable for loss or damage arising from the use of, or inability to use, the website or from reliance on its general information, in particular for indirect losses or loss of profit.</p><p>Nothing in these terms excludes or limits liability that cannot be excluded or limited under applicable law, including liability for damage caused intentionally or through gross negligence, for harm to life, body or health, or under mandatory consumer protection law. Liability under a separate service agreement is governed by that agreement.</p>"
+        },
+        {
+          "id": "force-majeure",
+          "title": "12. Force majeure",
+          "html": "<p>Truwio is not responsible for delays or failures caused by events beyond its reasonable control, such as outages of internet, hosting or email providers, cyberattacks, natural disasters, war, or acts of authorities.</p>"
+        },
+        {
+          "id": "law",
+          "title": "13. Governing law and disputes",
+          "html": "<p>These terms are governed by the laws of the Republic of Latvia. If you have a concern, please contact Truwio first at {{c.emailHtml}}; most issues can be resolved quickly. Disputes that cannot be resolved amicably are settled by the competent courts of the Republic of Latvia, unless mandatory law provides otherwise. These terms do not limit any right you have to submit a complaint to a supervisory authority or to bring a claim where mandatory law allows it.</p>"
+        },
+        {
+          "id": "general",
+          "title": "14. General",
+          "html": "<p>If any provision of these terms is found invalid or unenforceable, the remaining provisions remain in effect. These terms are published in English and Latvian; both versions are intended to have the same meaning. [[CONFIRM: language clause reviewed by a Latvian lawyer]] Truwio may update these terms; the version and effective date at the top of this page apply to your use from that date.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "15. Contact",
+          "html": "<p>Questions about these terms: {{c.emailHtml}}.</p>"
+        }
+      ]
+    },
+    "notice": {
+      "slug": "legal-notice.html",
+      "nav": "Legal notice",
+      "title": "Legal notice",
+      "description": "Business information about the operator of the Truwio website, as required by the Latvian Law on Information Society Services.",
+      "intro": "Information about the service provider, published in accordance with Section 4 of the Latvian Law on Information Society Services.",
+      "sections": [
+        {
+          "id": "provider",
+          "title": "Service provider",
+          "html": "<dl class=\"legal-dl\"><div><dt>Name</dt><dd>{{c.legalName}}</dd></div><div><dt>Trading name</dt><dd>Truwio</dd></div><div><dt>Legal form</dt><dd>Individual carrying out economic activity (self-employed), not entered in the Commercial Register. [[CONFIRM: registered with the State Revenue Service (VID) as a performer of economic activity]]</dd></div><div><dt>Declared address</dt><dd>{{c.address}}, Latvia</dd></div><div><dt>Country</dt><dd>Republic of Latvia</dd></div><div><dt>Email</dt><dd>{{c.emailHtml}}</dd></div><div><dt>VAT</dt><dd>{{c.vatText}}</dd></div></dl>"
+        },
+        {
+          "id": "activity",
+          "title": "Activity",
+          "html": "<p>Independent business development, introduction and sales intermediation services for businesses (B2B), paid mainly by commission or success fee under separate written agreements.</p><p>Truwio does not sell goods, hold stock or act as an online marketplace. No special permit (licence) or regulated professional qualification is held or claimed for this activity.</p>"
+        },
+        {
+          "id": "related",
+          "title": "Related documents",
+          "html": "<ul><li><a href=\"{{p.privacy}}\">Privacy Policy</a> (including cookies)</li><li><a href=\"{{p.terms}}\">Terms of Use</a></li><li><a href=\"{{p.accessibility}}\">Accessibility statement</a></li><li><a href=\"{{p.licences}}\">Third-party licences</a></li></ul>"
+        }
+      ]
+    },
+    "accessibility": {
+      "slug": "accessibility.html",
+      "nav": "Accessibility",
+      "title": "Accessibility statement",
+      "description": "The current accessibility status of the Truwio website, known limitations and how to report a problem.",
+      "intro": "Truwio wants this website to be usable by everyone. This is a voluntary statement: as a one-person business, Truwio is a microenterprise, and the accessibility requirements for services under the European Accessibility Act do not apply to microenterprises. [[CONFIRM: microenterprise exemption under the Latvian transposition checked by a lawyer]]",
+      "sections": [
+        {
+          "id": "status",
+          "title": "Current status",
+          "html": "<p>The website aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA and is <strong>partially conformant</strong>. This assessment is based on the operator's own testing (automated checks with axe-core, keyboard testing, reduced-motion and no-WebGL testing in Chromium on desktop and mobile emulation). It has not been audited by an independent accessibility expert or tested with screen readers by their users.</p>"
+        },
+        {
+          "id": "features",
+          "title": "What works",
+          "html": "<ul><li>All content and functions can be reached and used with a keyboard, with visible focus indicators and a skip link.</li><li>All text is real text, not part of the 3D graphics; the galaxy is decorative and hidden from assistive technology.</li><li>If your device asks for reduced motion, the camera movements and animations are replaced by still compositions.</li><li>If WebGL is unavailable, the full content is shown over a static background.</li><li>The contact form has labelled fields, clear error messages and announcements for screen readers.</li><li>The legal pages are plain, readable documents without animation.</li></ul>"
+        },
+        {
+          "id": "limitations",
+          "title": "Known limitations",
+          "html": "<ul><li>Text in each chapter fades out as you scroll on to the next one; scrolling back shows it again.</li><li>On small screens, parts of the 3D graphics can appear behind text during transitions.</li><li>The founder's photo is not yet available. [[CONFIRM: remove this line once the photo and its alternative text are added]]</li><li>The site has not yet been tested with screen readers (NVDA, VoiceOver, TalkBack).</li></ul>"
+        },
+        {
+          "id": "feedback",
+          "title": "Feedback and contact",
+          "html": "<p>If you have difficulty using any part of this website, or need information in another format, please write to {{c.emailHtml}}. Truwio aims to reply within 2 working days and to fix problems as soon as reasonably possible.</p>"
+        },
+        {
+          "id": "date",
+          "title": "Preparation of this statement",
+          "html": "<p>This statement was prepared on the effective date shown above, based on the testing described, and will be reviewed after significant changes to the website.</p>"
+        }
+      ]
+    },
+    "licences": {
+      "slug": "licences.html",
+      "nav": "Third-party licences",
+      "title": "Third-party licences",
+      "description": "Open-source software, fonts and data used on the Truwio website, with their licences.",
+      "intro": "This website uses the following third-party components. Each is used under its licence, and the licence texts are provided with the website. All other content - text, design, logo, 3D scenes, shaders and animations - was created for Truwio.",
+      "sections": [
+        {
+          "id": "components",
+          "title": "Components",
+          "html": "<div class=\"table-wrap\"><table class=\"legal-table\"><thead><tr><th>Component</th><th>Used for</th><th>Licence</th><th>Copyright</th></tr></thead><tbody><tr><td>Inter (variable font)</td><td>Body text</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-Inter.txt\">licence text</a></td><td>The Inter Project Authors</td></tr><tr><td>Space Grotesk (variable font)</td><td>Headings</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-SpaceGrotesk.txt\">licence text</a></td><td>The Space Grotesk Project Authors</td></tr><tr><td>three.js 0.187.0</td><td>3D galaxy</td><td>MIT License - <a href=\"{{p.root}}assets/licences/three.js-MIT.txt\">licence text</a></td><td>three.js authors</td></tr><tr><td>world-atlas 2.0.2</td><td>Land outlines used to build the globe dots</td><td>ISC License - <a href=\"{{p.root}}assets/licences/world-atlas-ISC.txt\">licence text</a></td><td>Michael Bostock</td></tr><tr><td>Natural Earth (1:110m land)</td><td>Underlying map data in world-atlas</td><td>Public domain</td><td>Natural Earth</td></tr></tbody></table></div><p>Fonts and libraries are self-hosted; no third-party servers are contacted when you browse the website.</p>"
+        },
+        {
+          "id": "tools",
+          "title": "Build tools",
+          "html": "<p>The site is built with esbuild (MIT License), which is used only during development and is not part of the published website.</p>"
+        }
+      ]
+    }
+  }
+}

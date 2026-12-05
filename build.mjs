@@ -1,0 +1,217 @@
+// Truwio static site builder. Usage: node build.mjs [--release]
+// Renders src/templates/*.html once per language into docs/ (EN at the root, LV in /lv/).
+// --release refuses to build while any [[placeholder]] would be published.
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = dirname(fileURLToPath(import.meta.url));
+const SRC = join(ROOT, 'src');
+const OUT = join(ROOT, 'docs');
+const LANGS = ['en', 'lv'];
+const DEFAULT = 'en';
+
+const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+const dict = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'i18n', `${l}.json`), 'utf8'))]));
+const legal = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'legal', `${l}.json`), 'utf8'))]));
+const RELEASE = process.argv.includes('--release');
+
+const PH = /\[\[([^\]]+)\]\]/g;
+const isPh = (v) => typeof v !== 'string' || v.trim() === '' || /\[\[/.test(v);
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const phHtml = (s) => String(s).replace(PH, (_, x) => `<mark class="ph" title="Placeholder">[${x}]</mark>`);
+const phAttr = (s) => String(s).replace(PH, (_, x) => `[${x}]`);
+const get = (obj, path, ctx) => {
+  const v = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  if (v === undefined) throw new Error(`Missing key "${path}" (${ctx})`);
+  return v;
+};
+
+// Cross-check that both languages have the same keys.
+const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
+const base = new Set(keys(dict[DEFAULT]));
+for (const l of LANGS) {
+  const ks = new Set(keys(dict[l]));
+  for (const k of base) if (!ks.has(k)) throw new Error(`${l}.json is missing "${k}"`);
+  for (const k of ks) if (!base.has(k)) console.warn(`warn: ${l}.json has extra key "${k}"`);
+}
+// Legal documents must have the same documents and the same sections in both languages.
+for (const [doc, d] of Object.entries(legal[DEFAULT].docs)) {
+  for (const l of LANGS) {
+    const o = legal[l].docs[doc];
+    if (!o) throw new Error(`legal/${l}.json is missing document "${doc}"`);
+    const a = d.sections.map((x) => x.id).join(','), b = o.sections.map((x) => x.id).join(',');
+    if (a !== b) throw new Error(`legal/${l}.json "${doc}" sections differ: ${b} vs ${a}`);
+  }
+}
+
+const siteUrl = isPh(cfg.siteUrl) ? phAttr(cfg.siteUrl) : cfg.siteUrl.replace(/\/$/, '');
+const LEGAL_DOCS = ['privacy', 'terms', 'notice', 'accessibility', 'licences'];
+const pages = [
+  { tpl: 'index.html', out: { en: 'index.html', lv: 'lv/index.html' }, url: { en: '/', lv: '/lv/' } },
+  ...LEGAL_DOCS.map((doc) => {
+    const slug = legal[DEFAULT].docs[doc].slug;
+    return { tpl: 'legal.html', doc, out: { en: slug, lv: `lv/${slug}` }, url: { en: `/${slug}`, lv: `/lv/${slug}` } };
+  }),
+];
+
+function configFor(lang) {
+  const c = {};
+  for (const [k, v] of Object.entries(cfg)) {
+    if (k.startsWith('_')) continue;
+    c[k] = v;
+  }
+  c.emailHtml = isPh(cfg.email) ? phHtml(cfg.email) : `<a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a>`;
+  c.emailHref = isPh(cfg.email) ? '#contact' : `mailto:${cfg.email}`;
+  c.emailReal = isPh(cfg.email) ? '' : cfg.email;
+  c.linkedinHtml = isPh(cfg.linkedin) ? phHtml(cfg.linkedin)
+    : `<a href="${esc(cfg.linkedin)}" rel="noopener me" target="_blank">${esc(decodeURIComponent(cfg.linkedin).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`;
+  c.vatRowHtml = isPh(cfg.vatNumber) ? '' : `<div><dt>${esc(dict[lang].footer.vat)}</dt><dd>${esc(cfg.vatNumber)}</dd></div>`;
+  c.vatText = isPh(cfg.vatNumber) ? dict[lang].footer.vatNone : esc(cfg.vatNumber);
+  c.endpoint = isPh(cfg.formEndpoint) ? '' : cfg.formEndpoint;
+  c.year = String(new Date().getFullYear());
+  return c;
+}
+
+// Legal dates are stored as YYYY-MM-DD and shown as "3 December 2026" (EN) / "03.12.2026." (LV).
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function fmtDate(iso, lang) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!m) return phHtml(esc(iso));
+  return lang === 'lv' ? `${m[3]}.${m[2]}.${m[1]}.` : `${+m[3]} ${MONTHS_EN[+m[2] - 1]} ${m[1]}`;
+}
+
+function render(tpl, lang, page) {
+  const t = dict[lang];
+  const depth = page.out[lang].split('/').length - 1;
+  const root = depth ? '../'.repeat(depth) : './';
+  const other = LANGS.find((l) => l !== lang);
+  const p = {
+    lang,
+    otherLang: other,
+    root,
+    home: lang === DEFAULT ? `${root}` : `${root}lv/`,
+    ...Object.fromEntries(LEGAL_DOCS.map((d) => [d, `${root}${lang === DEFAULT ? '' : 'lv/'}${legal[DEFAULT].docs[d].slug}`])),
+    alt: `${root}${page.out[other]}`.replace(/index\.html$/, ''),
+    canonical: `${siteUrl}${page.url[lang]}`,
+    hrefEn: `${siteUrl}${page.url.en}`,
+    hrefLv: `${siteUrl}${page.url.lv}`,
+    ogImage: `${siteUrl}/assets/img/og-image.png`,
+  };
+  if (p.home === './') p.home = './';
+  const L = legal[lang];
+  p.legalLabel = esc(dict[lang].footer.legalPages);
+  p.legalBack = esc(L.ui.back);
+  p.legalToc = esc(L.ui.toc);
+  p.legalLinksHtml = '<ul>' + LEGAL_DOCS.map((d) => `<li><a href="${p[d]}"${page.doc === d ? ' aria-current="page"' : ''}>${esc(L.docs[d].nav)}</a></li>`).join('') + '</ul>';
+  if (page.doc) {
+    const d = L.docs[page.doc];
+    p.docTitle = esc(d.title);
+    p.docDescription = esc(d.description);
+    p.docIntro = phHtml(d.intro);
+    const eff = fmtDate(cfg.legalEffectiveDate, lang), upd = fmtDate(cfg.legalUpdatedDate || cfg.legalEffectiveDate, lang), ver = esc(cfg.legalVersion);
+    p.docMeta = `${esc(L.ui.effective)}: ${eff} · ${esc(L.ui.updated)}: ${upd} · ${esc(L.ui.version)} ${ver}`;
+    p.docToc = d.sections.map((x) => `<li><a href="#${x.id}">${esc(x.title)}</a></li>`).join('');
+    p.docBody = d.sections.map((x) => `<section id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.title)}</h2>${phHtml(x.html)}</section>`).join('\n      ');
+    p.docDraftNote = /\[\[/.test(JSON.stringify(d)) || isPh(cfg.legalEffectiveDate) ? `<p class="draft-note"><mark class="ph">[ ]</mark> ${esc(L.ui.draftNote)}</p>` : '';
+  }
+  const c = configFor(lang);
+  const ctx = `${lang}/${page.tpl}`;
+  const sub = (s, depthLeft = 3) => s.replace(/\{\{\s*([a-z]+)\.([\w.]+)\s*\}\}/g, (m, ns, path) => {
+    let v;
+    switch (ns) {
+      case 't': v = phHtml(get(t, path, ctx)); break;            // HTML content
+      case 'a': v = esc(phAttr(get(t, path, ctx))); break;       // attribute-safe text
+      case 'c': v = get(c, path, ctx); v = path.endsWith('Html') ? v : phHtml(esc(v)); break;
+      case 'ca': v = esc(phAttr(get(c, path, ctx))); break;
+      case 'p': v = get(p, path, ctx); break;
+      default: throw new Error(`Unknown namespace in ${m} (${ctx})`);
+    }
+    return depthLeft > 0 && /\{\{/.test(v) ? sub(v, depthLeft - 1) : v;
+  });
+  const html = sub(tpl);
+  if (/\{\{/.test(html)) throw new Error(`Unrendered tag left in ${ctx}`);
+  return withCsp(html);
+}
+
+// Content-Security-Policy, per page: only this site's own files, plus Formspree for the contact form.
+// Inline scripts are allowed by their SHA-256 hash (computed here), so no 'unsafe-inline' is needed.
+function withCsp(html) {
+  const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)]
+    .map((m) => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  const csp = [
+    "default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self'", "img-src 'self' data: blob:",
+    "font-src 'self'", "connect-src 'self' https://formspree.io", "form-action 'self' https://formspree.io",
+    "base-uri 'self'", "object-src 'none'", "worker-src 'self' blob:", "manifest-src 'self'", 'upgrade-insecure-requests',
+  ].join('; ');
+  return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${csp}">`);
+}
+
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+cpSync(join(SRC, 'assets'), join(OUT, 'assets'), { recursive: true });
+
+const unfinished = [];
+for (const page of pages) {
+  const tpl = readFileSync(join(SRC, 'templates', page.tpl), 'utf8');
+  for (const lang of LANGS) {
+    const file = join(OUT, page.out[lang]);
+    mkdirSync(dirname(file), { recursive: true });
+    const html = render(tpl, lang, page);
+    if (/class="ph"/.test(html)) unfinished.push(page.out[lang]);
+    writeFileSync(file, html);
+  }
+}
+
+// Strings needed by JS (form messages), per language.
+for (const lang of LANGS) {
+  const c = dict[lang].contact;
+  const js = { ...c };
+  for (const k of Object.keys(js)) js[k] = phAttr(js[k]);
+  writeFileSync(join(OUT, 'assets', 'js', `strings.${lang}.json`), JSON.stringify(js));
+}
+
+// Bundle the 3D galaxy (three.js is tree-shaken into one file served from this site).
+try {
+  const { build } = await import('esbuild');
+  await build({
+    entryPoints: [join(SRC, 'scene', 'galaxy.js')], bundle: true, format: 'esm', minify: true,
+    target: ['es2020'], legalComments: 'eof', outfile: join(OUT, 'assets', 'js', 'galaxy.js'), logLevel: 'warning',
+  });
+} catch (err) {
+  if (err && err.code === 'ERR_MODULE_NOT_FOUND') {
+    console.error('esbuild is missing: run `npm install` once, then `node build.mjs` again.');
+    process.exit(1);
+  }
+  throw err;
+}
+
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl}${pg.url[l]}</loc>\n${LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${siteUrl}${pg.url[x]}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pg.url[DEFAULT]}"/>\n  </url>`));
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, '.nojekyll'), '');
+// Security headers for hosts that read a _headers file (Netlify, Cloudflare Pages). GitHub Pages ignores it.
+writeFileSync(join(OUT, '_headers'), `/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+`);
+if (!isPh(cfg.email)) {
+  mkdirSync(join(OUT, '.well-known'), { recursive: true });
+  const expires = new Date(Date.now() + 365 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: mailto:${cfg.email}\nExpires: ${expires}\nPreferred-Languages: en, lv\nCanonical: ${siteUrl}/.well-known/security.txt\n`);
+}
+
+const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint'].includes(k) && isPh(v)).map(([k]) => k);
+console.log(`Built ${pages.length * LANGS.length} pages into docs/.`);
+if (left.length) console.log(`Placeholders still in site.config.json: ${left.join(', ')}`);
+if (unfinished.length) {
+  const msg = `Pages with unfinished [[placeholders]]: ${unfinished.join(', ')}`;
+  if (RELEASE) { console.error(`Release build refused. ${msg}`); process.exit(1); }
+  console.log(`${msg}  (not ready for release)`);
+} else if (RELEASE) console.log('Release check passed: no placeholders.');
