@@ -16,36 +16,81 @@
       "description": "Kā Truwio vāc, izmanto un aizsargā personas datus, uz kādiem tiesiskajiem pamatiem tas notiek un kādas tiesības jums ir saskaņā ar VDAR.",
       "intro": "Šajā politikā skaidrots, kādus personas datus Truwio apstrādā, no kurienes tie iegūti, kāpēc tos izmanto, kas tos saņem un kādas ir jūsu tiesības. Tā attiecas uz šo vietni, saņemtajiem jautājumiem un Truwio biznesa attīstības darbu ar piegādātājiem un pircējiem. Politika sagatavota atbilstoši ES Vispārīgās datu aizsardzības regulas (VDAR) 13. un 14. pantam.",
       "sections": [
-        { "id": "controller", "title": "1. Kas atbild par jūsu datiem",
-          "html": "<p>Datu pārzinis ir <strong>{{c.legalName}}</strong> - fiziska persona, kas veic saimniecisko darbību Latvijā ar zīmolu Truwio, {{c.address}}, Latvija. Saziņai par privātuma jautājumiem: {{c.emailHtml}}.</p><p>Truwio ir viena cilvēka uzņēmums, tāpēc datu aizsardzības speciālists nav iecelts; pieprasījumus pārzinis izskata personiski.</p>" },
-        { "id": "summary", "title": "2. Īsumā",
-          "html": "<ul><li>Pati vietne <strong>neizmanto sīkdatnes</strong>, analītiku vai izsekošanu un neielādē trešo pušu fontus vai skriptus.</li><li>Kad nosūtāt jautājumu, ziņa caur Formspree tiek nogādāta Truwio e-pastā un tiek izmantota tikai, lai jums atbildētu un, ja vēlaties, pārrunātu sadarbību.</li><li>Lai atrastu pircējus piegādātājiem, Truwio izpēta publiski pieejamu uzņēmumu kontaktinformāciju. Šādi uzrunātie cilvēki tiek informēti, no kurienes iegūti viņu dati, un jebkurā laikā var iebilst.</li><li>Personas dati netiek pārdoti.</li></ul>" },
-        { "id": "data", "title": "3. Kādi dati tiek apstrādāti un no kurienes tie iegūti",
-          "html": "<p><strong>a) Jautājumi.</strong> Ja izmantojat kontaktformu vai rakstāt e-pastu: jūsu vārds, uzņēmums (pēc izvēles), e-pasta adrese, vai esat piegādātājs vai pircējs, ziņa, lapas valoda, datums un laiks. Avots: jūs.</p><p><strong>b) Biznesa kontakti uzrunāšanai.</strong> Lai atrastu potenciālos pircējus piegādātājam (vai piegādātājus pircējam), Truwio vāc atbilstošu uzņēmumu darbinieku biznesa kontaktinformāciju: vārdu, amatu, uzņēmumu, darba e-pastu, darba tālruni un publisko avotu, kurā tā atrasta. Avoti: uzņēmumu tīmekļa vietnes, publiskie komercreģistri, nozaru katalogi un izstāžu dalībnieku saraksti, profesionālie tīkli, piemēram, LinkedIn (skatīti manuāli, nevis automātiski vākti), kā arī pašu cilvēku vai viņu kolēģu ieteikumi.</p><p><strong>c) Klienti un iepazīstinātās puses.</strong> Par piegādātājiem un pircējiem, ar kuriem Truwio sadarbojas: kontaktpersonu vārdi un biznesa kontaktinformācija, sarakste, iepazīstināšanas ieraksti (kurš ar kuru un kad tika iepazīstināts) un informācija, kas vajadzīga līgumiem, rēķiniem un komisijas aprēķinam. Avoti: jūs, jūsu uzņēmums un otra iepazīstināšanas puse.</p><p><strong>d) Vietnes apmeklējumi.</strong> Vietne tiek mitināta GitHub Pages. Apmeklējuma laikā mitināšanas pakalpojuma sniedzējs GitHub var reģistrēt tehniskus datus, piemēram, IP adresi, pārlūku un pieprasījuma laiku, lai nodrošinātu un aizsargātu vietni. Truwio šos žurnālus nesaņem un neanalizē. [[APSTIPRINĀT: atjaunināt šo rindkopu, ja vietne tiek pārcelta pie cita mitinātāja]]</p><p>Lūdzu, nesūtiet ar kontaktformu īpašu kategoriju datus (piemēram, veselības datus) vai konfidenciālu informāciju.</p>" },
-        { "id": "purposes", "title": "4. Nolūki un tiesiskais pamats",
-          "html": "<ul><li><strong>Atbildes uz jautājumiem un iespējamās sadarbības pārrunāšana</strong> - VDAR 6. panta 1. punkta b) apakšpunkts (pasākumi pēc jūsu pieprasījuma pirms līguma noslēgšanas), ja jautājat par Truwio pakalpojumiem savam uzņēmumam; pārējos gadījumos 6. panta 1. punkta f) apakšpunkts (leģitīmās intereses atbildēt uz biznesa jautājumiem). Šim nolūkam piekrišana nav nepieciešama, tāpēc forma to neprasa.</li><li><strong>Potenciālo biznesa partneru izpēte un uzrunāšana</strong> - 6. panta 1. punkta f) apakšpunkts, leģitīmās intereses attīstīt uzņēmumu savstarpējo sadarbību (sk. 5. sadaļu). Komerciāli e-pasti fiziskām personām tiek sūtīti tikai tad, ja to pieļauj Informācijas sabiedrības pakalpojumu likums (sk. 6. sadaļu).</li><li><strong>Iepazīstināšana</strong> starp piegādātāju un potenciālo pircēju - 6. panta 1. punkta f) apakšpunkts; personas dati tiek nodoti tikai pēc tam, kad persona vai tās uzņēmums ir izrādījis interesi par iepazīstināšanu.</li><li><strong>Līgumu izpilde</strong> ar piegādātājiem un pircējiem, tostarp iepazīstināšanas un komisijas uzskaite - 6. panta 1. punkta b) apakšpunkts, un klienta uzņēmuma kontaktpersonām 6. panta 1. punkta f) apakšpunkts.</li><li><strong>Grāmatvedības un nodokļu uzskaite</strong> - 6. panta 1. punkta c) apakšpunkts, Latvijas grāmatvedības un nodokļu tiesību aktos noteiktie pienākumi.</li><li><strong>Likumīgu prasību celšana, īstenošana vai aizstāvēšana</strong>, piemēram, par neizmaksātu komisiju - 6. panta 1. punkta f) apakšpunkts.</li><li><strong>Vietnes nodrošināšana un aizsardzība</strong> - 6. panta 1. punkta f) apakšpunkts, ko veic mitināšanas pakalpojuma sniedzējs.</li></ul>" },
-        { "id": "interests", "title": "5. Leģitīmās intereses un jūsu tiesības iebilst",
-          "html": "<p>Ja Truwio balstās uz leģitīmajām interesēm, tās ir: biznesa attīstības pakalpojuma sniegšana un attīstīšana; piegādātāju savešana ar uzņēmumiem, kuriem viņu produkti var būt patiesi noderīgi; atbildes uz biznesa jautājumiem; un Truwio tiesisko interešu aizsardzība. Truwio izmanto tikai biznesa kontaktinformāciju un amatus, glabā datus tikai tik ilgi, cik nepieciešams, informē cilvēkus par datu avotu un pārtrauc apstrādi pēc pieprasījuma.</p><div class=\"callout-legal\"><p><strong>Jūsu tiesības iebilst.</strong> Jūs jebkurā laikā varat iebilst pret apstrādi, kas balstīta uz leģitīmajām interesēm, pamatojoties uz savu konkrēto situāciju (VDAR 21. panta 1. punkts). <strong>Pret tiešo tirgvedību jūs varat iebilst vienmēr</strong>, nenorādot iemeslu, un Truwio pārtrauks jūs šim nolūkam uzrunāt (21. panta 2. un 3. punkts). Pietiek atbildēt uz jebkuru ziņu ar vārdu \"stop\" vai rakstīt uz {{c.emailHtml}}.</p></div>" },
-        { "id": "outreach", "title": "6. Biznesa uzrunāšana",
-          "html": "<p>Ja Truwio ar jums sazinājās par biznesa iespēju, jūsu dati tika atrasti kādā no 3. sadaļas b) punktā minētajiem avotiem. Pirmajā ziņā Truwio norādīs, kas un kāpēc ar jums sazinās, no kurienes iegūti jūsu dati un kā atteikties no turpmākas saziņas, kā arī sniegs saiti uz šo politiku (VDAR 14. pants).</p><p>Saskaņā ar Informācijas sabiedrības pakalpojumu likuma 9. pantu komerciāliem e-pastiem fiziskām personām nepieciešama iepriekšēja piekrišana. Tāpēc bez piekrišanas Truwio komerciālus e-pastus sūta tikai uzņēmumiem (piemēram, uz uzņēmumu vispārīgajām adresēm), vienmēr ar bezmaksas un vienkāršu iespēju atteikties, un ievēro adresāta valstī piemērojamos noteikumus. [[APSTIPRINĀT: uzrunāšanas kārtību pārbaudījis Latvijas jurists, tostarp attiecībā uz darbinieku personīgajām darba adresēm]]</p><p>Ja atsakāties, Truwio saglabā tikai jūsu e-pasta adresi sarakstā \"nesazināties\", lai ar jums vairs nesazinātos.</p>" },
-        { "id": "recipients", "title": "7. Kas saņem jūsu datus",
-          "html": "<p>Personas dati tiek nodoti tikai tad, kad tas nepieciešams:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., ASV) saņem kontaktformas ziņas un pārsūta tās uz Truwio e-pastu. Tas darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: pieņemti Formspree datu apstrādes noteikumi]]</li><li><strong>Google</strong> nodrošina Truwio e-pastu (Gmail). [[APSTIPRINĀT: Google Workspace (apstrādātājs saskaņā ar Google datu apstrādes noteikumiem) vai bezmaksas Gmail konts]]</li><li><strong>GitHub</strong> (GitHub, Inc., ASV) mitina vietni un glabā tās pirmkodu. Jūsu personas dati pirmkodā netiek glabāti. [[APSTIPRINĀT: atjaunināt, ja mainās mitinātājs]]</li><li><strong>Piegādātāji un pircēji</strong>, kas piedalās iepazīstināšanā, saņem tai nepieciešamo kontaktinformāciju; turpmāk viņi šos datus apstrādā kā patstāvīgi pārziņi.</li><li><strong>Grāmatvedis</strong>, ja tāds tiek piesaistīts, saņem rēķinu datus. [[APSTIPRINĀT: norādīt vai svītrot]]</li><li><strong>Iestādes un tiesas</strong>, ja to prasa likums.</li></ul><p>Truwio nepārdod personas datus un nenodod tos citu tirgvedībai.</p>" },
-        { "id": "transfers", "title": "8. Nodošana ārpus ES/EEZ",
-          "html": "<p>Formspree, Google un GitHub atrodas Amerikas Savienotajās Valstīs, tāpēc jūsu dati var tikt apstrādāti ārpus Eiropas Ekonomikas zonas. Šāda nodošana notiek tikai ar VDAR atzītiem aizsardzības pasākumiem - lēmumu par aizsardzības līmeņa pietiekamību (piemēram, ES un ASV datu privātuma regulējums sertificētiem uzņēmumiem) vai Eiropas Komisijas standarta līguma klauzulām. [[APSTIPRINĀT: katra pakalpojumu sniedzēja pašreizējais aizsardzības pasākums, pārbaudīts tā datu apstrādes noteikumos un Datu privātuma regulējuma sarakstā]] Informāciju par piemērojamiem aizsardzības pasākumiem varat pieprasīt, rakstot uz {{c.emailHtml}}.</p>" },
-        { "id": "retention", "title": "9. Cik ilgi dati tiek glabāti",
-          "html": "<ul><li><strong>Jautājumi un uzrunāšanas kontakti</strong>, kas neizvēršas sadarbībā: līdz 24 mēnešiem pēc pēdējās saziņas, pēc tam tie tiek dzēsti - arī kopijas Formspree un e-pastā.</li><li><strong>Saraksts \"nesazināties\":</strong> tikai e-pasta adrese, tik ilgi, cik nepieciešams, lai ievērotu jūsu iebildumu.</li><li><strong>Klienti, līgumi un iepazīstināšanas ieraksti:</strong> līguma darbības laikā un pēc tam, līdz beidzas prasījumu noilguma termiņi saskaņā ar Latvijas tiesību aktiem, vai ilgāk, ja notiek strīds.</li><li><strong>Grāmatvedības dokumenti:</strong> tik ilgi, cik to nosaka Latvijas grāmatvedības un nodokļu tiesību akti.</li><li><strong>Vietnes žurnāli:</strong> saskaņā ar mitināšanas pakalpojuma sniedzēja noteikto.</li></ul>" },
-        { "id": "security", "title": "10. Kā jūsu dati tiek aizsargāti",
-          "html": "<p>Vietne tiek nodrošināta ar šifrētu HTTPS savienojumu, neizmanto sīkdatnes un neielādē trešo pušu skriptus. Formas dati tiek nosūtīti tieši uz Formspree ar HTTPS un vietnē netiek glabāti. Truwio darbam izmantotie konti ir aizsargāti ar drošām parolēm un divu faktoru autentifikāciju, kur tā pieejama. [[APSTIPRINĀT: divu faktoru autentifikācija ieslēgta e-pastam, Formspree un GitHub]] Neviens datu pārraides vai glabāšanas veids nav pilnīgi drošs, taču Truwio veic mazam uzņēmumam atbilstošus saprātīgus pasākumus un incidenta gadījumā rīkosies nekavējoties, tostarp, ja to prasa VDAR, informēs uzraudzības iestādi un jūs.</p>" },
-        { "id": "rights", "title": "11. Jūsu tiesības",
-          "html": "<p>Jums ir tiesības: piekļūt saviem personas datiem un saņemt to kopiju; labot neprecīzus datus; panākt datu dzēšanu; ierobežot apstrādi; saņemt sniegtos datus pārnesamā formātā; iebilst pret apstrādi (sk. 5. sadaļu); un jebkurā laikā atsaukt piekrišanu, ja apstrāde balstīta uz piekrišanu, neietekmējot iepriekšējās apstrādes likumīgumu.</p><p>Lai izmantotu savas tiesības, rakstiet uz {{c.emailHtml}}. Truwio atbildēs viena mēneša laikā (sarežģītos gadījumos šo termiņu var pagarināt vēl par diviem mēnešiem, par to paziņojot) un var lūgt informāciju jūsu identitātes apstiprināšanai.</p><p>Jums ir arī tiesības iesniegt sūdzību uzraudzības iestādē, jo īpaši ES valstī, kurā dzīvojat vai strādājat. Latvijā tā ir Datu valsts inspekcija, <a href=\"https://www.dvi.gov.lv\" rel=\"noopener\" target=\"_blank\">www.dvi.gov.lv</a>. Aicinām vispirms sazināties ar Truwio, lai jautājumu varētu ātri atrisināt.</p>" },
-        { "id": "required", "title": "12. Vai datu sniegšana ir obligāta? Automatizēti lēmumi",
-          "html": "<p>Datu sniegšana nav likumā vai līgumā noteikta prasība. Tomēr bez vārda, e-pasta adreses un ziņas Truwio nevar atbildēt uz jautājumu. Truwio nepieņem lēmumus, kas balstīti tikai uz automatizētu apstrādi, tostarp profilēšanu, un kas rada tiesiskas vai līdzīgi būtiskas sekas.</p>" },
-        { "id": "cookies", "title": "13. Sīkdatnes un līdzīgas tehnoloģijas",
-          "html": "<p>Šī vietne neizvieto sīkdatnes un neizmanto lokālo krātuvi, sesijas krātuvi, analītiku, reklāmas tagus, izsekošanas pikseļus vai ierīču atpazīšanu (fingerprinting). Fonti, 3D grafikas bibliotēka un visi pārējie faili tiek ielādēti no pašas vietnes, tāpēc vietnes apmeklējums neizraisa pieprasījumus trešajām pusēm. Ar Formspree sazināšanās notiek tikai tad, kad izvēlaties nosūtīt kontaktformu.</p><p>Tā kā jūsu ierīcē nekas netiek saglabāts un no tās netiek nolasīts, saskaņā ar Informācijas sabiedrības pakalpojumu likuma 7.1 pantu piekrišana nav nepieciešama, un vietnē nav sīkdatņu paziņojuma. Ja tas mainīsies, šī sadaļa tiks atjaunināta pirms jebkādas šādas tehnoloģijas izmantošanas, un, kur nepieciešams, tiks lūgta piekrišana.</p>" },
-        { "id": "children", "title": "14. Bērni",
-          "html": "<p>Truwio pakalpojumi ir paredzēti uzņēmumiem. Vietne nav vērsta uz bērniem, un Truwio apzināti nevāc bērnu datus.</p>" },
-        { "id": "changes", "title": "15. Izmaiņas šajā politikā",
-          "html": "<p>Šī politika tiek atjaunināta, kad mainās Truwio datu apstrāde. Spēkā stāšanās datums un versija norādīti lapas augšpusē. Par būtiskām izmaiņām tiks paziņots šajā lapā.</p>" }
+        {
+          "id": "controller",
+          "title": "1. Kas atbild par jūsu datiem",
+          "html": "<p>Datu pārzinis ir <strong>{{c.legalName}}</strong> - fiziska persona, kas veic saimniecisko darbību Latvijā ar zīmolu Truwio, {{c.address}}, Latvija. Saziņai par privātuma jautājumiem: {{c.emailHtml}}.</p><p>Truwio ir viena cilvēka uzņēmums, tāpēc datu aizsardzības speciālists nav iecelts; pieprasījumus pārzinis izskata personiski.</p>"
+        },
+        {
+          "id": "summary",
+          "title": "2. Īsumā",
+          "html": "<ul><li>Pati vietne <strong>neizmanto sīkdatnes</strong>, analītiku vai izsekošanu un neielādē trešo pušu fontus vai skriptus.</li><li>Kad nosūtāt jautājumu, ziņa caur Formspree tiek nogādāta Truwio e-pastā un tiek izmantota tikai, lai jums atbildētu un, ja vēlaties, pārrunātu sadarbību.</li><li>Lai atrastu pircējus piegādātājiem, Truwio izpēta publiski pieejamu uzņēmumu kontaktinformāciju. Šādi uzrunātie cilvēki tiek informēti, no kurienes iegūti viņu dati, un jebkurā laikā var iebilst.</li><li>Personas dati netiek pārdoti.</li></ul>"
+        },
+        {
+          "id": "data",
+          "title": "3. Kādi dati tiek apstrādāti un no kurienes tie iegūti",
+          "html": "<p><strong>a) Jautājumi.</strong> Ja izmantojat kontaktformu vai rakstāt e-pastu: jūsu vārds, uzņēmums (pēc izvēles), e-pasta adrese, vai esat piegādātājs vai pircējs, ziņa, lapas valoda, datums un laiks. Avots: jūs.</p><p><strong>b) Biznesa kontakti uzrunāšanai.</strong> Lai atrastu potenciālos pircējus piegādātājam (vai piegādātājus pircējam), Truwio vāc atbilstošu uzņēmumu darbinieku biznesa kontaktinformāciju: vārdu, amatu, uzņēmumu, darba e-pastu, darba tālruni un publisko avotu, kurā tā atrasta. Avoti: uzņēmumu tīmekļa vietnes, publiskie komercreģistri, nozaru katalogi un izstāžu dalībnieku saraksti, profesionālie tīkli, piemēram, LinkedIn (skatīti manuāli, nevis automātiski vākti), kā arī pašu cilvēku vai viņu kolēģu ieteikumi.</p><p><strong>c) Klienti un iepazīstinātās puses.</strong> Par piegādātājiem un pircējiem, ar kuriem Truwio sadarbojas: kontaktpersonu vārdi un biznesa kontaktinformācija, sarakste, iepazīstināšanas ieraksti (kurš ar kuru un kad tika iepazīstināts) un informācija, kas vajadzīga līgumiem, rēķiniem un komisijas aprēķinam. Avoti: jūs, jūsu uzņēmums un otra iepazīstināšanas puse.</p><p><strong>d) Vietnes apmeklējumi.</strong> Vietne tiek mitināta GitHub Pages. Apmeklējuma laikā mitināšanas pakalpojuma sniedzējs GitHub var reģistrēt tehniskus datus, piemēram, IP adresi, pārlūku un pieprasījuma laiku, lai nodrošinātu un aizsargātu vietni. Truwio šos žurnālus nesaņem un neanalizē. [[APSTIPRINĀT: atjaunināt šo rindkopu, ja vietne tiek pārcelta pie cita mitinātāja]]</p><p>Lūdzu, nesūtiet ar kontaktformu īpašu kategoriju datus (piemēram, veselības datus) vai konfidenciālu informāciju.</p>"
+        },
+        {
+          "id": "purposes",
+          "title": "4. Nolūki un tiesiskais pamats",
+          "html": "<ul><li><strong>Atbildes uz jautājumiem un iespējamās sadarbības pārrunāšana</strong> - VDAR 6. panta 1. punkta b) apakšpunkts (pasākumi pēc jūsu pieprasījuma pirms līguma noslēgšanas), ja jautājat par Truwio pakalpojumiem savam uzņēmumam; pārējos gadījumos 6. panta 1. punkta f) apakšpunkts (leģitīmās intereses atbildēt uz biznesa jautājumiem). Šim nolūkam piekrišana nav nepieciešama, tāpēc forma to neprasa.</li><li><strong>Potenciālo biznesa partneru izpēte un uzrunāšana</strong> - 6. panta 1. punkta f) apakšpunkts, leģitīmās intereses attīstīt uzņēmumu savstarpējo sadarbību (sk. 5. sadaļu). Komerciāli e-pasti fiziskām personām tiek sūtīti tikai tad, ja to pieļauj Informācijas sabiedrības pakalpojumu likums (sk. 6. sadaļu).</li><li><strong>Iepazīstināšana</strong> starp piegādātāju un potenciālo pircēju - 6. panta 1. punkta f) apakšpunkts; personas dati tiek nodoti tikai pēc tam, kad persona vai tās uzņēmums ir izrādījis interesi par iepazīstināšanu.</li><li><strong>Līgumu izpilde</strong> ar piegādātājiem un pircējiem, tostarp iepazīstināšanas un komisijas uzskaite - 6. panta 1. punkta b) apakšpunkts, un klienta uzņēmuma kontaktpersonām 6. panta 1. punkta f) apakšpunkts.</li><li><strong>Grāmatvedības un nodokļu uzskaite</strong> - 6. panta 1. punkta c) apakšpunkts, Latvijas grāmatvedības un nodokļu tiesību aktos noteiktie pienākumi.</li><li><strong>Likumīgu prasību celšana, īstenošana vai aizstāvēšana</strong>, piemēram, par neizmaksātu komisiju - 6. panta 1. punkta f) apakšpunkts.</li><li><strong>Vietnes nodrošināšana un aizsardzība</strong> - 6. panta 1. punkta f) apakšpunkts, ko veic mitināšanas pakalpojuma sniedzējs.</li></ul>"
+        },
+        {
+          "id": "interests",
+          "title": "5. Leģitīmās intereses un jūsu tiesības iebilst",
+          "html": "<p>Ja Truwio balstās uz leģitīmajām interesēm, tās ir: biznesa attīstības pakalpojuma sniegšana un attīstīšana; piegādātāju savešana ar uzņēmumiem, kuriem viņu produkti var būt patiesi noderīgi; atbildes uz biznesa jautājumiem; un Truwio tiesisko interešu aizsardzība. Truwio izmanto tikai biznesa kontaktinformāciju un amatus, glabā datus tikai tik ilgi, cik nepieciešams, informē cilvēkus par datu avotu un pārtrauc apstrādi pēc pieprasījuma.</p><div class=\"callout-legal\"><p><strong>Jūsu tiesības iebilst.</strong> Jūs jebkurā laikā varat iebilst pret apstrādi, kas balstīta uz leģitīmajām interesēm, pamatojoties uz savu konkrēto situāciju (VDAR 21. panta 1. punkts). <strong>Pret tiešo tirgvedību jūs varat iebilst vienmēr</strong>, nenorādot iemeslu, un Truwio pārtrauks jūs šim nolūkam uzrunāt (21. panta 2. un 3. punkts). Pietiek atbildēt uz jebkuru ziņu ar vārdu \"stop\" vai rakstīt uz {{c.emailHtml}}.</p></div>"
+        },
+        {
+          "id": "outreach",
+          "title": "6. Biznesa uzrunāšana",
+          "html": "<p>Ja Truwio ar jums sazinājās par biznesa iespēju, jūsu dati tika atrasti kādā no 3. sadaļas b) punktā minētajiem avotiem. Pirmajā ziņā Truwio norādīs, kas un kāpēc ar jums sazinās, no kurienes iegūti jūsu dati un kā atteikties no turpmākas saziņas, kā arī sniegs saiti uz šo politiku (VDAR 14. pants).</p><p>Saskaņā ar Informācijas sabiedrības pakalpojumu likuma 9. pantu komerciāliem e-pastiem fiziskām personām nepieciešama iepriekšēja piekrišana. Tāpēc bez piekrišanas Truwio komerciālus e-pastus sūta tikai uzņēmumiem (piemēram, uz uzņēmumu vispārīgajām adresēm), vienmēr ar bezmaksas un vienkāršu iespēju atteikties, un ievēro adresāta valstī piemērojamos noteikumus. [[APSTIPRINĀT: uzrunāšanas kārtību pārbaudījis Latvijas jurists, tostarp attiecībā uz darbinieku personīgajām darba adresēm]]</p><p>Ja atsakāties, Truwio saglabā tikai jūsu e-pasta adresi sarakstā \"nesazināties\", lai ar jums vairs nesazinātos.</p>"
+        },
+        {
+          "id": "recipients",
+          "title": "7. Kas saņem jūsu datus",
+          "html": "<p>Personas dati tiek nodoti tikai tad, kad tas nepieciešams:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., ASV) saņem kontaktformas ziņas un pārsūta tās uz Truwio e-pastu. Tas darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: pieņemti Formspree datu apstrādes noteikumi]]</li><li><strong>Google</strong> nodrošina Truwio e-pastu (Gmail). [[APSTIPRINĀT: Google Workspace (apstrādātājs saskaņā ar Google datu apstrādes noteikumiem) vai bezmaksas Gmail konts]]</li><li><strong>GitHub</strong> (GitHub, Inc., ASV) mitina vietni un glabā tās pirmkodu. Jūsu personas dati pirmkodā netiek glabāti. [[APSTIPRINĀT: atjaunināt, ja mainās mitinātājs]]</li><li><strong>Piegādātāji un pircēji</strong>, kas piedalās iepazīstināšanā, saņem tai nepieciešamo kontaktinformāciju; turpmāk viņi šos datus apstrādā kā patstāvīgi pārziņi.</li><li><strong>Iestādes un tiesas</strong>, ja to prasa likums.</li></ul><p>Truwio nepārdod personas datus un nenodod tos citu tirgvedībai.</p>"
+        },
+        {
+          "id": "transfers",
+          "title": "8. Nodošana ārpus ES/EEZ",
+          "html": "<p>Formspree, Google un GitHub atrodas Amerikas Savienotajās Valstīs, tāpēc jūsu dati var tikt apstrādāti ārpus Eiropas Ekonomikas zonas. Šāda nodošana notiek tikai ar VDAR atzītiem aizsardzības pasākumiem - lēmumu par aizsardzības līmeņa pietiekamību (piemēram, ES un ASV datu privātuma regulējums sertificētiem uzņēmumiem) vai Eiropas Komisijas standarta līguma klauzulām. [[APSTIPRINĀT: katra pakalpojumu sniedzēja pašreizējais aizsardzības pasākums, pārbaudīts tā datu apstrādes noteikumos un Datu privātuma regulējuma sarakstā]] Informāciju par piemērojamiem aizsardzības pasākumiem varat pieprasīt, rakstot uz {{c.emailHtml}}.</p>"
+        },
+        {
+          "id": "retention",
+          "title": "9. Cik ilgi dati tiek glabāti",
+          "html": "<ul><li><strong>Jautājumi un uzrunāšanas kontakti</strong>, kas neizvēršas sadarbībā: līdz 24 mēnešiem pēc pēdējās saziņas, pēc tam tie tiek dzēsti - arī kopijas Formspree un e-pastā.</li><li><strong>Saraksts \"nesazināties\":</strong> tikai e-pasta adrese, tik ilgi, cik nepieciešams, lai ievērotu jūsu iebildumu.</li><li><strong>Klienti, līgumi un iepazīstināšanas ieraksti:</strong> līguma darbības laikā un pēc tam, līdz beidzas prasījumu noilguma termiņi saskaņā ar Latvijas tiesību aktiem, vai ilgāk, ja notiek strīds.</li><li><strong>Grāmatvedības dokumenti:</strong> tik ilgi, cik to nosaka Latvijas grāmatvedības un nodokļu tiesību akti.</li><li><strong>Vietnes žurnāli:</strong> saskaņā ar mitināšanas pakalpojuma sniedzēja noteikto.</li></ul>"
+        },
+        {
+          "id": "security",
+          "title": "10. Kā jūsu dati tiek aizsargāti",
+          "html": "<p>Vietne tiek nodrošināta ar šifrētu HTTPS savienojumu, neizmanto sīkdatnes un neielādē trešo pušu skriptus. Formas dati tiek nosūtīti tieši uz Formspree ar HTTPS un vietnē netiek glabāti. Truwio darbam izmantotie konti ir aizsargāti ar drošām parolēm un divu faktoru autentifikāciju, kur tā pieejama. Neviens datu pārraides vai glabāšanas veids nav pilnīgi drošs, taču Truwio veic mazam uzņēmumam atbilstošus saprātīgus pasākumus un incidenta gadījumā rīkosies nekavējoties, tostarp, ja to prasa VDAR, informēs uzraudzības iestādi un jūs.</p>"
+        },
+        {
+          "id": "rights",
+          "title": "11. Jūsu tiesības",
+          "html": "<p>Jums ir tiesības: piekļūt saviem personas datiem un saņemt to kopiju; labot neprecīzus datus; panākt datu dzēšanu; ierobežot apstrādi; saņemt sniegtos datus pārnesamā formātā; iebilst pret apstrādi (sk. 5. sadaļu); un jebkurā laikā atsaukt piekrišanu, ja apstrāde balstīta uz piekrišanu, neietekmējot iepriekšējās apstrādes likumīgumu.</p><p>Lai izmantotu savas tiesības, rakstiet uz {{c.emailHtml}}. Truwio atbildēs viena mēneša laikā (sarežģītos gadījumos šo termiņu var pagarināt vēl par diviem mēnešiem, par to paziņojot) un var lūgt informāciju jūsu identitātes apstiprināšanai.</p><p>Jums ir arī tiesības iesniegt sūdzību uzraudzības iestādē, jo īpaši ES valstī, kurā dzīvojat vai strādājat. Latvijā tā ir Datu valsts inspekcija, <a href=\"https://www.dvi.gov.lv\" rel=\"noopener\" target=\"_blank\">www.dvi.gov.lv</a>. Aicinām vispirms sazināties ar Truwio, lai jautājumu varētu ātri atrisināt.</p>"
+        },
+        {
+          "id": "required",
+          "title": "12. Vai datu sniegšana ir obligāta? Automatizēti lēmumi",
+          "html": "<p>Datu sniegšana nav likumā vai līgumā noteikta prasība. Tomēr bez vārda, e-pasta adreses un ziņas Truwio nevar atbildēt uz jautājumu. Truwio nepieņem lēmumus, kas balstīti tikai uz automatizētu apstrādi, tostarp profilēšanu, un kas rada tiesiskas vai līdzīgi būtiskas sekas.</p>"
+        },
+        {
+          "id": "cookies",
+          "title": "13. Sīkdatnes un līdzīgas tehnoloģijas",
+          "html": "<p>Šī vietne neizvieto sīkdatnes un neizmanto lokālo krātuvi, sesijas krātuvi, analītiku, reklāmas tagus, izsekošanas pikseļus vai ierīču atpazīšanu (fingerprinting). Fonti, 3D grafikas bibliotēka un visi pārējie faili tiek ielādēti no pašas vietnes, tāpēc vietnes apmeklējums neizraisa pieprasījumus trešajām pusēm. Ar Formspree sazināšanās notiek tikai tad, kad izvēlaties nosūtīt kontaktformu.</p><p>Tā kā jūsu ierīcē nekas netiek saglabāts un no tās netiek nolasīts, saskaņā ar Informācijas sabiedrības pakalpojumu likuma 7.1 pantu piekrišana nav nepieciešama, un vietnē nav sīkdatņu paziņojuma. Ja tas mainīsies, šī sadaļa tiks atjaunināta pirms jebkādas šādas tehnoloģijas izmantošanas, un, kur nepieciešams, tiks lūgta piekrišana.</p>"
+        },
+        {
+          "id": "children",
+          "title": "14. Bērni",
+          "html": "<p>Truwio pakalpojumi ir paredzēti uzņēmumiem. Vietne nav vērsta uz bērniem, un Truwio apzināti nevāc bērnu datus.</p>"
+        },
+        {
+          "id": "changes",
+          "title": "15. Izmaiņas šajā politikā",
+          "html": "<p>Šī politika tiek atjaunināta, kad mainās Truwio datu apstrāde. Spēkā stāšanās datums un versija norādīti lapas augšpusē. Par būtiskām izmaiņām tiks paziņots šajā lapā.</p>"
+        }
       ]
     },
     "terms": {
@@ -55,36 +100,81 @@
       "description": "Noteikumi, kas attiecas uz Truwio vietnes lietošanu, tostarp Truwio pakalpojumu būtība, atbildības ierobežojumi un piemērojamie tiesību akti.",
       "intro": "Šie noteikumi attiecas uz šīs vietnes lietošanu. Tie nav pakalpojumu līgums: Truwio biznesa attīstības darbu vienmēr regulē atsevišķs rakstisks līgums. Lūdzu, lasiet tos kopā ar Privātuma politiku.",
       "sections": [
-        { "id": "operator", "title": "1. Kas uztur šo vietni",
-          "html": "<p>Šo vietni uztur <strong>{{c.legalName}}</strong> - fiziska persona, kas veic saimniecisko darbību Latvijā ar zīmolu Truwio, {{c.address}}, Latvija, e-pasts {{c.emailHtml}} (\"Truwio\", \"es\"). Pilna informācija par uzņēmumu atrodama lapā <a href=\"{{p.notice}}\">Rekvizīti</a>.</p>" },
-        { "id": "purpose", "title": "2. Vietnes nolūks",
-          "html": "<p>Vietnē sniegta informācija par Truwio neatkarīgajiem biznesa attīstības, iepazīstināšanas un pārdošanas starpniecības pakalpojumiem, un uzņēmumi var nosūtīt jautājumus. Vietne paredzēta uzņēmumiem un personām, kas rīkojas sava uzņēmuma vārdā (B2B). Tā nav interneta veikals vai tirdzniecības platforma: tajā netiek pārdoti produkti un netiek slēgti līgumi.</p>" },
-        { "id": "enquiries", "title": "3. Jautājums nerada līgumu",
-          "html": "<p>Jautājuma nosūtīšana vai atbildes saņemšana nerada pakalpojumu līgumu, komisijas vai veiksmes maksas līgumu, ekskluzivitāti vai citas saistošas komerciālas attiecības, un nekādi maksājumi nekļūst maksājami. Jebkura sadarbība tiek saskaņota atsevišķi, rakstiski un abu pušu parakstīta, un šis līgums nosaka pakalpojumus, maksu, komisiju un citus noteikumus. Jautājumā sniegtā informācija tiek apstrādāta rūpīgi un atbilstoši Privātuma politikai, tomēr, lūdzu, nesūtiet konfidenciālu informāciju, kamēr nav noslēgts konfidencialitātes līgums.</p>" },
-        { "id": "services", "title": "4. Truwio pakalpojumu būtība",
-          "html": "<ul><li>Truwio sniedz neatkarīgus biznesa attīstības un iepazīstināšanas pakalpojumus. Ja vien rakstiskā līgumā nav skaidri noteikts citādi, Truwio nedarbojas kā aģents ar tiesībām uzņemties saistības kādas puses vārdā un neslēdz līgumus citu vārdā.</li><li>Truwio nav puse pirkuma vai piegādes līgumos starp piegādātājiem un pircējiem. Komerciālos noteikumus (cenu, piegādi, apmaksu, kvalitāti un garantijas) viņi saskaņo tieši savā starpā.</li><li>Truwio neražo, neglabā krājumus, neimportē, neeksportē, nepārdod, nepiegādā un neizraksta rēķinus par precēm savā vārdā un nesniedz produktu garantijas.</li><li>Piegādātāji un ražotāji paliek atbildīgi par saviem produktiem un pakalpojumiem, tostarp kvalitāti, drošumu, marķējumu, sertifikātiem, atbilstību piemērojamiem tiesību aktiem, garantijām un izpildi.</li><li>Katrai pusei pirms darījuma jāveic sava potenciālā biznesa partnera pārbaude.</li></ul>" },
-        { "id": "no-guarantee", "title": "5. Rezultāti netiek garantēti",
-          "html": "<p>Truwio rūpīgi meklē atbilstošus kontaktus, taču nevar garantēt, ka iepazīstināšana novedīs pie darījuma, kā arī noteiktu pārdošanas apjomu, ieņēmumus, peļņu vai ienākšanu tirgū. Rezultāts ir atkarīgs no daudziem Truwio nekontrolējamiem faktoriem, tostarp pušu lēmumiem. Vietnes grafika (piemēram, galaktika, savienojumu līnijas, globuss un tirgu maršruti) ir ilustrācijas; tā neattēlo reālus klientus, partnerus, darījumus vai darbību.</p>" },
-        { "id": "information", "title": "6. Vietnē sniegtā informācija",
-          "html": "<p>Vietnes saturs ir vispārīga informācija par Truwio pakalpojumiem. Tas nav juridisks, nodokļu, finanšu vai ieguldījumu padoms, un uz to nevajadzētu paļauties kā uz šādu padomu. Truwio cenšas uzturēt informāciju precīzu un aktuālu, taču tā var mainīties bez iepriekšēja brīdinājuma.</p>" },
-        { "id": "use", "title": "7. Pieļaujamā lietošana",
-          "html": "<p>Vietni drīkst izmantot tās paredzētajam nolūkam. Aizliegts:</p><ul><li>izmantot vietni, pārkāpjot tiesību aktus vai šos noteikumus;</li><li>sniegt nepatiesu, maldinošu vai trešo personu informāciju bez atļaujas vai uzdoties par citu personu;</li><li>sūtīt ar kontaktformu nevēlamas ziņas, reklāmu, ļaunprogrammatūru vai automatizētus pieteikumus;</li><li>vākt no vietnes personas datus vai kontaktinformāciju nevēlamai tirgvedībai;</li><li>bez atļaujas mēģināt iegūt nesankcionētu piekļuvi vietnei vai tās mitināšanai, to pārslogot, traucēt vai pārbaudīt tās ievainojamību;</li><li>kopēt vai atkārtoti izmantot vietnes dizainu, tekstu, grafiku vai kodu, izņemot 8. sadaļā atļauto.</li></ul><p>Šo noteikumu pārkāpuma gadījumā Truwio var bloķēt vai neņemt vērā pieteikumus un ierobežot piekļuvi vietnei.</p>" },
-        { "id": "ip", "title": "8. Intelektuālais īpašums",
-          "html": "<p>Vietnes teksts, dizains, grafika, logotips, 3D ainas, animācijas un pirmkods ir aizsargāti ar autortiesībām un pieder {{c.legalName}} vai tiek izmantoti saskaņā ar licenci. Trešo pušu komponenti (piemēram, fonti un three.js bibliotēka) tiek izmantoti saskaņā ar to atvērtā koda licencēm, kas uzskaitītas lapā <a href=\"{{p.licences}}\">Trešo pušu licences</a>; šie noteikumi neierobežo jūsu tiesības saskaņā ar šīm licencēm.</p><p>\"Truwio\" un Truwio logotips tiek izmantoti kā {{c.legalName}} darbības nosaukums un zīmols. Preču zīmes reģistrācija netiek apgalvota. Jūs varat ievietot saiti uz vietni un citēt īsus fragmentus, norādot avotu; jebkurai citai reproducēšanai vai izmantošanai nepieciešama iepriekšēja rakstiska atļauja.</p>" },
-        { "id": "third-party", "title": "9. Trešo pušu vietnes un pakalpojumi",
-          "html": "<p>Vietnē ir saites uz ārējām vietnēm (piemēram, LinkedIn un Datu valsts inspekciju), un kontaktformas ziņu nogādāšanai tiek izmantots Formspree. Truwio neatbild par trešo pušu vietņu saturu, pieejamību vai privātuma praksi; uz tām attiecas to pašu noteikumi.</p>" },
-        { "id": "availability", "title": "10. Pieejamība un izmaiņas",
-          "html": "<p>Vietne tiek nodrošināta bez maksas. Truwio cenšas uzturēt to pieejamu, taču negarantē nepārtrauktu vai bezkļūdu darbību un var jebkurā laikā mainīt, apturēt vai pārtraukt vietnes darbību pilnībā vai daļēji.</p>" },
-        { "id": "liability", "title": "11. Atbildība",
-          "html": "<p>Vietne tiek nodrošināta tāda, kāda tā ir, vispārīgai informācijai. Ciktāl to pieļauj tiesību akti, Truwio neatbild par zaudējumiem, kas radušies, lietojot vai nespējot lietot vietni vai paļaujoties uz tajā sniegto vispārīgo informāciju, jo īpaši par netiešiem zaudējumiem vai negūto peļņu.</p><p>Nekas šajos noteikumos neizslēdz un neierobežo atbildību, ko saskaņā ar piemērojamiem tiesību aktiem nav iespējams izslēgt vai ierobežot, tostarp atbildību par ar nodomu vai rupjas neuzmanības dēļ nodarītu kaitējumu, par kaitējumu dzīvībai, ķermenim vai veselībai vai saskaņā ar obligātajiem patērētāju tiesību aizsardzības noteikumiem. Atbildību saskaņā ar atsevišķu pakalpojumu līgumu nosaka attiecīgais līgums.</p>" },
-        { "id": "force-majeure", "title": "12. Nepārvarama vara",
-          "html": "<p>Truwio neatbild par kavējumiem vai neizpildi, ko izraisījuši no Truwio saprātīgas kontroles neatkarīgi notikumi, piemēram, interneta, mitināšanas vai e-pasta pakalpojumu traucējumi, kiberuzbrukumi, dabas katastrofas, karš vai iestāžu rīcība.</p>" },
-        { "id": "law", "title": "13. Piemērojamie tiesību akti un strīdi",
-          "html": "<p>Šiem noteikumiem piemērojami Latvijas Republikas tiesību akti. Ja jums ir kādas bažas, lūdzu, vispirms sazinieties ar Truwio, rakstot uz {{c.emailHtml}}; lielāko daļu jautājumu var ātri atrisināt. Strīdus, kurus nav iespējams atrisināt savstarpēji vienojoties, izskata Latvijas Republikas kompetentās tiesas, ja vien obligātie tiesību akti nenosaka citādi. Šie noteikumi neierobežo jūsu tiesības iesniegt sūdzību uzraudzības iestādē vai celt prasību, ja to pieļauj obligātie tiesību akti.</p>" },
-        { "id": "general", "title": "14. Vispārīgie noteikumi",
-          "html": "<p>Ja kāds šo noteikumu punkts tiek atzīts par spēkā neesošu vai neizpildāmu, pārējie punkti paliek spēkā. Noteikumi publicēti angļu un latviešu valodā; abām versijām paredzēta vienāda nozīme. [[APSTIPRINĀT: valodu noteikumu pārbaudījis Latvijas jurists]] Truwio var atjaunināt šos noteikumus; uz vietnes lietošanu attiecas versija un spēkā stāšanās datums, kas norādīti lapas augšpusē.</p>" },
-        { "id": "contact", "title": "15. Saziņa",
-          "html": "<p>Jautājumi par šiem noteikumiem: {{c.emailHtml}}.</p>" }
+        {
+          "id": "operator",
+          "title": "1. Kas uztur šo vietni",
+          "html": "<p>Šo vietni uztur <strong>{{c.legalName}}</strong> - fiziska persona, kas veic saimniecisko darbību Latvijā ar zīmolu Truwio, {{c.address}}, Latvija, e-pasts {{c.emailHtml}} (\"Truwio\", \"es\"). Pilna informācija par uzņēmumu atrodama lapā <a href=\"{{p.notice}}\">Rekvizīti</a>.</p>"
+        },
+        {
+          "id": "purpose",
+          "title": "2. Vietnes nolūks",
+          "html": "<p>Vietnē sniegta informācija par Truwio neatkarīgajiem biznesa attīstības, iepazīstināšanas un pārdošanas starpniecības pakalpojumiem, un uzņēmumi var nosūtīt jautājumus. Vietne paredzēta uzņēmumiem un personām, kas rīkojas sava uzņēmuma vārdā (B2B). Tā nav interneta veikals vai tirdzniecības platforma: tajā netiek pārdoti produkti un netiek slēgti līgumi.</p>"
+        },
+        {
+          "id": "enquiries",
+          "title": "3. Jautājums nerada līgumu",
+          "html": "<p>Jautājuma nosūtīšana vai atbildes saņemšana nerada pakalpojumu līgumu, komisijas vai veiksmes maksas līgumu, ekskluzivitāti vai citas saistošas komerciālas attiecības, un nekādi maksājumi nekļūst maksājami. Jebkura sadarbība tiek saskaņota atsevišķi, rakstiski un abu pušu parakstīta, un šis līgums nosaka pakalpojumus, maksu, komisiju un citus noteikumus. Jautājumā sniegtā informācija tiek apstrādāta rūpīgi un atbilstoši Privātuma politikai, tomēr, lūdzu, nesūtiet konfidenciālu informāciju, kamēr nav noslēgts konfidencialitātes līgums.</p>"
+        },
+        {
+          "id": "services",
+          "title": "4. Truwio pakalpojumu būtība",
+          "html": "<ul><li>Truwio sniedz neatkarīgus biznesa attīstības un iepazīstināšanas pakalpojumus. Ja vien rakstiskā līgumā nav skaidri noteikts citādi, Truwio nedarbojas kā aģents ar tiesībām uzņemties saistības kādas puses vārdā un neslēdz līgumus citu vārdā.</li><li>Truwio nav puse pirkuma vai piegādes līgumos starp piegādātājiem un pircējiem. Komerciālos noteikumus (cenu, piegādi, apmaksu, kvalitāti un garantijas) viņi saskaņo tieši savā starpā.</li><li>Truwio neražo, neglabā krājumus, neimportē, neeksportē, nepārdod, nepiegādā un neizraksta rēķinus par precēm savā vārdā un nesniedz produktu garantijas.</li><li>Piegādātāji un ražotāji paliek atbildīgi par saviem produktiem un pakalpojumiem, tostarp kvalitāti, drošumu, marķējumu, sertifikātiem, atbilstību piemērojamiem tiesību aktiem, garantijām un izpildi.</li><li>Katrai pusei pirms darījuma jāveic sava potenciālā biznesa partnera pārbaude.</li></ul>"
+        },
+        {
+          "id": "no-guarantee",
+          "title": "5. Rezultāti netiek garantēti",
+          "html": "<p>Truwio rūpīgi meklē atbilstošus kontaktus, taču nevar garantēt, ka iepazīstināšana novedīs pie darījuma, kā arī noteiktu pārdošanas apjomu, ieņēmumus, peļņu vai ienākšanu tirgū. Rezultāts ir atkarīgs no daudziem Truwio nekontrolējamiem faktoriem, tostarp pušu lēmumiem. Vietnes grafika (piemēram, galaktika, savienojumu līnijas, globuss un tirgu maršruti) ir ilustrācijas; tā neattēlo reālus klientus, partnerus, darījumus vai darbību.</p>"
+        },
+        {
+          "id": "information",
+          "title": "6. Vietnē sniegtā informācija",
+          "html": "<p>Vietnes saturs ir vispārīga informācija par Truwio pakalpojumiem. Tas nav juridisks, nodokļu, finanšu vai ieguldījumu padoms, un uz to nevajadzētu paļauties kā uz šādu padomu. Truwio cenšas uzturēt informāciju precīzu un aktuālu, taču tā var mainīties bez iepriekšēja brīdinājuma.</p>"
+        },
+        {
+          "id": "use",
+          "title": "7. Pieļaujamā lietošana",
+          "html": "<p>Vietni drīkst izmantot tās paredzētajam nolūkam. Aizliegts:</p><ul><li>izmantot vietni, pārkāpjot tiesību aktus vai šos noteikumus;</li><li>sniegt nepatiesu, maldinošu vai trešo personu informāciju bez atļaujas vai uzdoties par citu personu;</li><li>sūtīt ar kontaktformu nevēlamas ziņas, reklāmu, ļaunprogrammatūru vai automatizētus pieteikumus;</li><li>vākt no vietnes personas datus vai kontaktinformāciju nevēlamai tirgvedībai;</li><li>bez atļaujas mēģināt iegūt nesankcionētu piekļuvi vietnei vai tās mitināšanai, to pārslogot, traucēt vai pārbaudīt tās ievainojamību;</li><li>kopēt vai atkārtoti izmantot vietnes dizainu, tekstu, grafiku vai kodu, izņemot 8. sadaļā atļauto.</li></ul><p>Šo noteikumu pārkāpuma gadījumā Truwio var bloķēt vai neņemt vērā pieteikumus un ierobežot piekļuvi vietnei.</p>"
+        },
+        {
+          "id": "ip",
+          "title": "8. Intelektuālais īpašums",
+          "html": "<p>Vietnes teksts, dizains, grafika, logotips, 3D ainas, animācijas un pirmkods ir aizsargāti ar autortiesībām un pieder {{c.legalName}} vai tiek izmantoti saskaņā ar licenci. Trešo pušu komponenti (piemēram, fonti un three.js bibliotēka) tiek izmantoti saskaņā ar to atvērtā koda licencēm, kas uzskaitītas lapā <a href=\"{{p.licences}}\">Trešo pušu licences</a>; šie noteikumi neierobežo jūsu tiesības saskaņā ar šīm licencēm.</p><p>\"Truwio\" un Truwio logotips tiek izmantoti kā {{c.legalName}} darbības nosaukums un zīmols. Preču zīmes reģistrācija netiek apgalvota. Jūs varat ievietot saiti uz vietni un citēt īsus fragmentus, norādot avotu; jebkurai citai reproducēšanai vai izmantošanai nepieciešama iepriekšēja rakstiska atļauja.</p>"
+        },
+        {
+          "id": "third-party",
+          "title": "9. Trešo pušu vietnes un pakalpojumi",
+          "html": "<p>Vietnē ir saites uz ārējām vietnēm (piemēram, LinkedIn un Datu valsts inspekciju), un kontaktformas ziņu nogādāšanai tiek izmantots Formspree. Truwio neatbild par trešo pušu vietņu saturu, pieejamību vai privātuma praksi; uz tām attiecas to pašu noteikumi.</p>"
+        },
+        {
+          "id": "availability",
+          "title": "10. Pieejamība un izmaiņas",
+          "html": "<p>Vietne tiek nodrošināta bez maksas. Truwio cenšas uzturēt to pieejamu, taču negarantē nepārtrauktu vai bezkļūdu darbību un var jebkurā laikā mainīt, apturēt vai pārtraukt vietnes darbību pilnībā vai daļēji.</p>"
+        },
+        {
+          "id": "liability",
+          "title": "11. Atbildība",
+          "html": "<p>Vietne tiek nodrošināta tāda, kāda tā ir, vispārīgai informācijai. Ciktāl to pieļauj tiesību akti, Truwio neatbild par zaudējumiem, kas radušies, lietojot vai nespējot lietot vietni vai paļaujoties uz tajā sniegto vispārīgo informāciju, jo īpaši par netiešiem zaudējumiem vai negūto peļņu.</p><p>Nekas šajos noteikumos neizslēdz un neierobežo atbildību, ko saskaņā ar piemērojamiem tiesību aktiem nav iespējams izslēgt vai ierobežot, tostarp atbildību par ar nodomu vai rupjas neuzmanības dēļ nodarītu kaitējumu, par kaitējumu dzīvībai, ķermenim vai veselībai vai saskaņā ar obligātajiem patērētāju tiesību aizsardzības noteikumiem. Atbildību saskaņā ar atsevišķu pakalpojumu līgumu nosaka attiecīgais līgums.</p>"
+        },
+        {
+          "id": "force-majeure",
+          "title": "12. Nepārvarama vara",
+          "html": "<p>Truwio neatbild par kavējumiem vai neizpildi, ko izraisījuši no Truwio saprātīgas kontroles neatkarīgi notikumi, piemēram, interneta, mitināšanas vai e-pasta pakalpojumu traucējumi, kiberuzbrukumi, dabas katastrofas, karš vai iestāžu rīcība.</p>"
+        },
+        {
+          "id": "law",
+          "title": "13. Piemērojamie tiesību akti un strīdi",
+          "html": "<p>Šiem noteikumiem piemērojami Latvijas Republikas tiesību akti. Ja jums ir kādas bažas, lūdzu, vispirms sazinieties ar Truwio, rakstot uz {{c.emailHtml}}; lielāko daļu jautājumu var ātri atrisināt. Strīdus, kurus nav iespējams atrisināt savstarpēji vienojoties, izskata Latvijas Republikas kompetentās tiesas, ja vien obligātie tiesību akti nenosaka citādi. Šie noteikumi neierobežo jūsu tiesības iesniegt sūdzību uzraudzības iestādē vai celt prasību, ja to pieļauj obligātie tiesību akti.</p>"
+        },
+        {
+          "id": "general",
+          "title": "14. Vispārīgie noteikumi",
+          "html": "<p>Ja kāds šo noteikumu punkts tiek atzīts par spēkā neesošu vai neizpildāmu, pārējie punkti paliek spēkā. Noteikumi publicēti angļu un latviešu valodā; abām versijām paredzēta vienāda nozīme. [[APSTIPRINĀT: valodu noteikumu pārbaudījis Latvijas jurists]] Truwio var atjaunināt šos noteikumus; uz vietnes lietošanu attiecas versija un spēkā stāšanās datums, kas norādīti lapas augšpusē.</p>"
+        },
+        {
+          "id": "contact",
+          "title": "15. Saziņa",
+          "html": "<p>Jautājumi par šiem noteikumiem: {{c.emailHtml}}.</p>"
+        }
       ]
     },
     "notice": {
@@ -94,12 +184,21 @@
       "description": "Informācija par Truwio vietnes uzturētāju, kas sniegta saskaņā ar Informācijas sabiedrības pakalpojumu likumu.",
       "intro": "Informācija par pakalpojuma sniedzēju, kas publicēta saskaņā ar Informācijas sabiedrības pakalpojumu likuma 4. pantu.",
       "sections": [
-        { "id": "provider", "title": "Pakalpojuma sniedzējs",
-          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Fiziska persona, kas veic saimniecisko darbību (pašnodarbinātais), nav reģistrēta Komercreģistrā. [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā kā saimnieciskās darbības veicējs]]</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>" },
-        { "id": "activity", "title": "Darbība",
-          "html": "<p>Neatkarīgi biznesa attīstības, iepazīstināšanas un pārdošanas starpniecības pakalpojumi uzņēmumiem (B2B), par kuriem samaksa galvenokārt ir komisija vai veiksmes maksa saskaņā ar atsevišķiem rakstiskiem līgumiem.</p><p>Truwio nepārdod preces, neglabā krājumus un nav tiešsaistes tirdzniecības platforma. Šai darbībai nav speciālas atļaujas (licences) vai reglamentētas profesionālās kvalifikācijas, un tāda netiek apgalvota.</p>" },
-        { "id": "related", "title": "Saistītie dokumenti",
-          "html": "<ul><li><a href=\"{{p.privacy}}\">Privātuma politika</a> (ieskaitot sīkdatnes)</li><li><a href=\"{{p.terms}}\">Lietošanas noteikumi</a></li><li><a href=\"{{p.accessibility}}\">Piekļūstamības paziņojums</a></li><li><a href=\"{{p.licences}}\">Trešo pušu licences</a></li></ul>" }
+        {
+          "id": "provider",
+          "title": "Pakalpojuma sniedzējs",
+          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Fiziska persona, kas veic saimniecisko darbību (pašnodarbinātais), nav reģistrēta Komercreģistrā. [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā kā saimnieciskās darbības veicējs]]</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>"
+        },
+        {
+          "id": "activity",
+          "title": "Darbība",
+          "html": "<p>Neatkarīgi biznesa attīstības, iepazīstināšanas un pārdošanas starpniecības pakalpojumi uzņēmumiem (B2B), par kuriem samaksa galvenokārt ir komisija vai veiksmes maksa saskaņā ar atsevišķiem rakstiskiem līgumiem.</p><p>Truwio nepārdod preces, neglabā krājumus un nav tiešsaistes tirdzniecības platforma. Šai darbībai nav speciālas atļaujas (licences) vai reglamentētas profesionālās kvalifikācijas, un tāda netiek apgalvota.</p>"
+        },
+        {
+          "id": "related",
+          "title": "Saistītie dokumenti",
+          "html": "<ul><li><a href=\"{{p.privacy}}\">Privātuma politika</a> (ieskaitot sīkdatnes)</li><li><a href=\"{{p.terms}}\">Lietošanas noteikumi</a></li><li><a href=\"{{p.accessibility}}\">Piekļūstamības paziņojums</a></li><li><a href=\"{{p.licences}}\">Trešo pušu licences</a></li></ul>"
+        }
       ]
     },
     "accessibility": {
@@ -109,16 +208,31 @@
       "description": "Truwio vietnes pašreizējā piekļūstamība, zināmie ierobežojumi un kā ziņot par problēmu.",
       "intro": "Truwio vēlas, lai šo vietni varētu lietot ikviens. Šis ir brīvprātīgs paziņojums: kā viena cilvēka uzņēmums Truwio ir mikrouzņēmums, un Eiropas Piekļūstamības akta prasības pakalpojumiem uz mikrouzņēmumiem neattiecas. [[APSTIPRINĀT: mikrouzņēmuma izņēmumu Latvijas tiesību aktos pārbaudījis jurists]]",
       "sections": [
-        { "id": "status", "title": "Pašreizējais statuss",
-          "html": "<p>Vietnes mērķis ir atbilst Tīmekļa satura piekļūstamības vadlīniju (WCAG) 2.2 AA līmenim, un tā <strong>daļēji atbilst</strong>. Novērtējums balstīts uz uzturētāja paša testēšanu (automatizētas pārbaudes ar axe-core, tastatūras testēšana, samazinātas kustības un bez WebGL režīma testēšana Chromium pārlūkā datorā un mobilo ierīču emulācijā). Vietni nav auditējis neatkarīgs piekļūstamības eksperts, un ekrāna lasītāju lietotāji to nav testējuši.</p>" },
-        { "id": "features", "title": "Kas darbojas",
-          "html": "<ul><li>Visam saturam un funkcijām var piekļūt un tās var izmantot ar tastatūru, ar redzamu fokusa indikatoru un saiti \"Pāriet uz saturu\".</li><li>Viss teksts ir īsts teksts, nevis daļa no 3D grafikas; galaktika ir dekoratīva un paslēpta no palīgtehnoloģijām.</li><li>Ja jūsu ierīcē iestatīta samazināta kustība, kameras kustības un animācijas tiek aizstātas ar nekustīgām kompozīcijām.</li><li>Ja WebGL nav pieejams, viss saturs tiek parādīts uz statiska fona.</li><li>Kontaktformai ir apzīmēti lauki, skaidri kļūdu ziņojumi un paziņojumi ekrāna lasītājiem.</li><li>Juridiskās lapas ir vienkārši, viegli lasāmi dokumenti bez animācijas.</li></ul>" },
-        { "id": "limitations", "title": "Zināmie ierobežojumi",
-          "html": "<ul><li>Katras nodaļas teksts pakāpeniski izzūd, ritinot uz nākamo; ritinot atpakaļ, tas parādās atkal.</li><li>Mazos ekrānos pārejās daļa 3D grafikas var būt redzama aiz teksta.</li><li>Dibinātāja fotoattēls vēl nav pieejams. [[APSTIPRINĀT: svītrot šo rindu, kad pievienots fotoattēls un tā alternatīvais teksts]]</li><li>Vietne vēl nav testēta ar ekrāna lasītājiem (NVDA, VoiceOver, TalkBack).</li></ul>" },
-        { "id": "feedback", "title": "Atsauksmes un saziņa",
-          "html": "<p>Ja jums ir grūtības izmantot kādu šīs vietnes daļu vai nepieciešama informācija citā formātā, lūdzu, rakstiet uz {{c.emailHtml}}. Truwio cenšas atbildēt 2 darba dienu laikā un novērst problēmas, cik ātri vien saprātīgi iespējams.</p>" },
-        { "id": "date", "title": "Paziņojuma sagatavošana",
-          "html": "<p>Šis paziņojums sagatavots augstāk norādītajā spēkā stāšanās datumā, pamatojoties uz aprakstīto testēšanu, un tiks pārskatīts pēc būtiskām izmaiņām vietnē.</p>" }
+        {
+          "id": "status",
+          "title": "Pašreizējais statuss",
+          "html": "<p>Vietnes mērķis ir atbilst Tīmekļa satura piekļūstamības vadlīniju (WCAG) 2.2 AA līmenim, un tā <strong>daļēji atbilst</strong>. Novērtējums balstīts uz uzturētāja paša testēšanu (automatizētas pārbaudes ar axe-core, tastatūras testēšana, samazinātas kustības un bez WebGL režīma testēšana Chromium pārlūkā datorā un mobilo ierīču emulācijā). Vietni nav auditējis neatkarīgs piekļūstamības eksperts, un ekrāna lasītāju lietotāji to nav testējuši.</p>"
+        },
+        {
+          "id": "features",
+          "title": "Kas darbojas",
+          "html": "<ul><li>Visam saturam un funkcijām var piekļūt un tās var izmantot ar tastatūru, ar redzamu fokusa indikatoru un saiti \"Pāriet uz saturu\".</li><li>Viss teksts ir īsts teksts, nevis daļa no 3D grafikas; galaktika ir dekoratīva un paslēpta no palīgtehnoloģijām.</li><li>Ja jūsu ierīcē iestatīta samazināta kustība, kameras kustības un animācijas tiek aizstātas ar nekustīgām kompozīcijām.</li><li>Ja WebGL nav pieejams, viss saturs tiek parādīts uz statiska fona.</li><li>Kontaktformai ir apzīmēti lauki, skaidri kļūdu ziņojumi un paziņojumi ekrāna lasītājiem.</li><li>Juridiskās lapas ir vienkārši, viegli lasāmi dokumenti bez animācijas.</li></ul>"
+        },
+        {
+          "id": "limitations",
+          "title": "Zināmie ierobežojumi",
+          "html": "<ul><li>Katras nodaļas teksts pakāpeniski izzūd, ritinot uz nākamo; ritinot atpakaļ, tas parādās atkal.</li><li>Mazos ekrānos pārejās daļa 3D grafikas var būt redzama aiz teksta.</li><li>Dibinātāja fotoattēls vēl nav pieejams. [[APSTIPRINĀT: svītrot šo rindu, kad pievienots fotoattēls un tā alternatīvais teksts]]</li><li>Vietne vēl nav testēta ar ekrāna lasītājiem (NVDA, VoiceOver, TalkBack).</li></ul>"
+        },
+        {
+          "id": "feedback",
+          "title": "Atsauksmes un saziņa",
+          "html": "<p>Ja jums ir grūtības izmantot kādu šīs vietnes daļu vai nepieciešama informācija citā formātā, lūdzu, rakstiet uz {{c.emailHtml}}. Truwio cenšas atbildēt 2 darba dienu laikā un novērst problēmas, cik ātri vien saprātīgi iespējams.</p>"
+        },
+        {
+          "id": "date",
+          "title": "Paziņojuma sagatavošana",
+          "html": "<p>Šis paziņojums sagatavots augstāk norādītajā spēkā stāšanās datumā, pamatojoties uz aprakstīto testēšanu, un tiks pārskatīts pēc būtiskām izmaiņām vietnē.</p>"
+        }
       ]
     },
     "licences": {
@@ -128,10 +242,16 @@
       "description": "Truwio vietnē izmantotā atvērtā koda programmatūra, fonti un dati un to licences.",
       "intro": "Šajā vietnē izmantoti tālāk norādītie trešo pušu komponenti. Katrs no tiem tiek izmantots saskaņā ar savu licenci, un licenču teksti ir pieejami vietnē. Viss pārējais saturs - teksts, dizains, logotips, 3D ainas, ēnotāji un animācijas - ir radīts Truwio vajadzībām.",
       "sections": [
-        { "id": "components", "title": "Komponenti",
-          "html": "<div class=\"table-wrap\"><table class=\"legal-table\"><thead><tr><th>Komponents</th><th>Izmantojums</th><th>Licence</th><th>Autortiesības</th></tr></thead><tbody><tr><td>Inter (mainīgais fonts)</td><td>Pamatteksts</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-Inter.txt\">licences teksts</a></td><td>The Inter Project Authors</td></tr><tr><td>Space Grotesk (mainīgais fonts)</td><td>Virsraksti</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-SpaceGrotesk.txt\">licences teksts</a></td><td>The Space Grotesk Project Authors</td></tr><tr><td>three.js 0.187.0</td><td>3D galaktika</td><td>MIT License - <a href=\"{{p.root}}assets/licences/three.js-MIT.txt\">licences teksts</a></td><td>three.js authors</td></tr><tr><td>world-atlas 2.0.2</td><td>Sauszemes kontūras globusa punktu izveidei</td><td>ISC License - <a href=\"{{p.root}}assets/licences/world-atlas-ISC.txt\">licences teksts</a></td><td>Michael Bostock</td></tr><tr><td>Natural Earth (1:110m sauszeme)</td><td>Kartes pamatdati world-atlas pakotnē</td><td>Publiskais īpašums</td><td>Natural Earth</td></tr></tbody></table></div><p>Fonti un bibliotēkas tiek mitināti pašā vietnē; pārlūkojot vietni, trešo pušu serveri netiek izmantoti.</p>" },
-        { "id": "tools", "title": "Izstrādes rīki",
-          "html": "<p>Vietne tiek veidota ar esbuild (MIT licence), ko izmanto tikai izstrādes laikā un kas nav publicētās vietnes daļa.</p>" }
+        {
+          "id": "components",
+          "title": "Komponenti",
+          "html": "<div class=\"table-wrap\"><table class=\"legal-table\"><thead><tr><th>Komponents</th><th>Izmantojums</th><th>Licence</th><th>Autortiesības</th></tr></thead><tbody><tr><td>Inter (mainīgais fonts)</td><td>Pamatteksts</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-Inter.txt\">licences teksts</a></td><td>The Inter Project Authors</td></tr><tr><td>Space Grotesk (mainīgais fonts)</td><td>Virsraksti</td><td>SIL Open Font License 1.1 - <a href=\"{{p.root}}assets/fonts/OFL-SpaceGrotesk.txt\">licences teksts</a></td><td>The Space Grotesk Project Authors</td></tr><tr><td>three.js 0.187.0</td><td>3D galaktika</td><td>MIT License - <a href=\"{{p.root}}assets/licences/three.js-MIT.txt\">licences teksts</a></td><td>three.js authors</td></tr><tr><td>world-atlas 2.0.2</td><td>Sauszemes kontūras globusa punktu izveidei</td><td>ISC License - <a href=\"{{p.root}}assets/licences/world-atlas-ISC.txt\">licences teksts</a></td><td>Michael Bostock</td></tr><tr><td>Natural Earth (1:110m sauszeme)</td><td>Kartes pamatdati world-atlas pakotnē</td><td>Publiskais īpašums</td><td>Natural Earth</td></tr></tbody></table></div><p>Fonti un bibliotēkas tiek mitināti pašā vietnē; pārlūkojot vietni, trešo pušu serveri netiek izmantoti.</p>"
+        },
+        {
+          "id": "tools",
+          "title": "Izstrādes rīki",
+          "html": "<p>Vietne tiek veidota ar esbuild (MIT licence), ko izmanto tikai izstrādes laikā un kas nav publicētās vietnes daļa.</p>"
+        }
       ]
     }
   }

@@ -429,8 +429,15 @@
       submit.disabled = true;
       submit.textContent = S.sending || '…';
       try {
+        // Formspree's AJAX protocol: POST the form data, ask for JSON back.
+        data.set('_subject', `New Truwio enquiry (${data.get('role') || 'website'})`);
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (!res.ok) throw new Error(String(res.status));
+        if (!res.ok) {
+          // Formspree explains rejections as { errors: [{ field, code, message }] }: mark our own fields.
+          const body = await res.json().catch(() => ({}));
+          (body.errors || []).forEach((er) => { if (er.field && fields[er.field]) setErr(er.field, true); });
+          throw new Error(String(res.status));
+        }
         form.reset();
         Object.keys(fields).forEach((k) => fields[k].el.removeAttribute('aria-invalid'));
         status.textContent = S.success || 'OK';

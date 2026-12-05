@@ -141,13 +141,26 @@ So no consent banner is legally required. Re-test after any change that adds a s
 2. **Formspree:** accept or verify its data processing terms; confirm its transfer safeguard; confirm the form; switch on spam filtering; test real delivery.
 3. **Email:** confirm whether you use Google Workspace or consumer Gmail; set up the truwio.com mailbox; add SPF, DKIM and DMARC records.
 4. **Transfer safeguards** for Google and GitHub (or the replacement host) checked, and the Privacy Policy placeholders removed.
-5. **Two-factor authentication** switched on for email, Formspree, GitHub, the domain registrar and the host.
+5. ~~Two-factor authentication~~: confirmed on 5 Dec 2026.
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
 8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
 9. **Photo** added (or the About section adjusted), and the Latvian legal text proofread.
 
 ## 11. Owner confirmations needed
+
+**Answers received on 5 Dec 2026:**
+- **VID:** not registered yet. This remains a **blocker**; do not trade or launch commercially before registering.
+- **truwio.com mailbox:** not working yet. This remains a **blocker**, and Formspree must deliver to a working inbox in the meantime.
+- **Formspree:** the form is created (endpoint `xbgonwvk`, already in `site.config.json`). DPA acceptance and spam settings are not yet confirmed.
+- **Partner:** has no role in the business, so "one-person service" is accurate. They still hold the domain.
+- **Accountant:** none yet. Add one to the Privacy Policy before engaging one.
+- **Two-factor authentication:** on for all accounts.
+- **Bio:** keep as is (the owner accepts the wording).
+- **Reply within 2 working days:** confirmed realistic.
+- **Photo:** later.
+
+**Still open:**
 
 See the questionnaire in the hand-over message. It is repeated here in short:
 - VID registration date
@@ -176,6 +189,7 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 |---|---|---|
 | 0.x | Before 3 Dec 2026 | A basic Privacy Policy only |
 | 1.0 | 3 Dec 2026 | Full Privacy Policy, Terms of Use, Legal notice, Accessibility statement and Third-party licences in EN/LV; form notice; security policy. Effective and last-updated date: 3 December 2026 (set at the owner's request). Items marked `[[CONFIRM]]` are still open |
+| 1.1 | 5 Dec 2026 | Owner answers applied: no accountant (recipient removed from Privacy Policy), two-factor authentication confirmed (placeholder removed). Effective and last-updated date: 5 December 2026 |
 
 ## 14. Maintenance schedule
 
