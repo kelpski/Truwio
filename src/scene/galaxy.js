@@ -612,11 +612,17 @@ export async function start({ canvas, state, globeUrl }) {
   })();
 
   /* ---------- Resize ---------- */
-  let Wpx = 0, Hpx = 0, mobile = false;
+  let Wpx = 0, Hpx = 0, mobile = false, layoutW = 0;
   const resize = () => {
     Wpx = window.innerWidth; Hpx = window.innerHeight;
-    mobile = Wpx <= 900;
-    const dpr = Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale);
+    // Portrait screens up to tablet size: 3D above the text (same rule as the CSS "stacked" layout).
+    mobile = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 1200px)').matches;
+    // Scenes scale with the screen height (vertical field of view), so the sideways offset does too:
+    // on ultrawide screens it is measured as if the screen were 16:9, keeping each scene beside its text.
+    layoutW = Math.min(Wpx, Hpx * 16 / 9);
+    // Pixel budget: very large canvases (4K, 5K) render at a lower internal resolution.
+    const budget = Math.sqrt(4.5e6 / (Wpx * Hpx));
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale, budget));
     renderer.setPixelRatio(dpr);
     renderer.setSize(Wpx, Hpx, false);
     camera.aspect = Wpx / Hpx;
@@ -694,7 +700,7 @@ export async function start({ canvas, state, globeUrl }) {
     camera.rotateZ(roll);
     // Composition: shift the frame so the chapter's visual sits beside the text.
     const side = sideAt(kp) * (mobile ? 0.12 : 1) * ipos;
-    camera.setViewOffset(Wpx, Hpx, -side * 0.2 * Wpx, mobile ? 0.16 * Hpx * ipos : 0, Wpx, Hpx);
+    camera.setViewOffset(Wpx, Hpx, -side * 0.2 * layoutW, mobile ? 0.16 * Hpx * ipos : 0, Wpx, Hpx);
 
     // --- Global atmosphere ---
     const trustW = weightNear(k, 10.5, 1.6), clarityW = weightNear(k, 12.5, 1.4);

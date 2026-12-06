@@ -15,6 +15,11 @@
   const smooth = (t) => t * t * (3 - 2 * t);
 
   /* ---------- Shared state read by the galaxy every frame ---------- */
+  // Layout classes shared with the CSS and the galaxy: "stacked" = portrait screens up to tablet size
+  // (3D above, text below); "short" = phones in landscape. Both stack chapter 02's scenes.
+  const STACKED_MQ = window.matchMedia('(max-aspect-ratio: 1/1) and (max-width: 1200px)');
+  const SHORT_MQ = window.matchMedia('(max-height: 520px) and (min-aspect-ratio: 1/1)');
+  const isStacked = () => STACKED_MQ.matches || SHORT_MQ.matches;
   const state = (window.truwioJourney = {
     k: 0,               // camera key: chapter i spans 2i (arrive) → 2i+1 (leave) → 2i+2 (next arrive)
     chapter: 0,
@@ -25,7 +30,7 @@
     jump: null,         // set when navigation jumps far; the galaxy glides into the destination
     success: 0,         // timestamp of a delivered contact message
     intro: false,
-    mobile: window.matchMedia('(max-width: 900px)').matches,
+    mobile: isStacked(),
   });
   reduceMQ.addEventListener('change', (e) => { state.reduced = e.matches; });
 
@@ -144,7 +149,7 @@
     let M = []; // { top, readEnd, next }
     const measure = () => {
       vh = window.innerHeight;
-      state.mobile = window.innerWidth <= 900;
+      state.mobile = isStacked();
       M = chapters.map((ch) => {
         const stage = ch.querySelector('.stage');
         const dwell = parseFloat(ch.dataset.dwell || '0') * vh * (state.mobile ? 0.7 : 1);
