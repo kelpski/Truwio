@@ -93,15 +93,17 @@ function render(tpl, lang, page) {
     lang,
     otherLang: other,
     root,
-    home: lang === DEFAULT ? `${root}` : `${root}lv/`,
-    ...Object.fromEntries(LEGAL_DOCS.map((d) => [d, `${root}${lang === DEFAULT ? '' : 'lv/'}${legal[DEFAULT].docs[d].slug}`])),
-    alt: `${root}${page.out[other]}`.replace(/index\.html$/, ''),
+    // Internal links name the actual file (".../index.html") so they work on every host and preview,
+    // including ones that do not serve a folder's index.html (raw.githack, opening files from disk).
+    // Canonical, hreflang and sitemap URLs below stay clean ("/privacy/").
+    home: lang === DEFAULT ? `${root}index.html` : `${root}lv/index.html`,
+    ...Object.fromEntries(LEGAL_DOCS.map((d) => [d, `${root}${lang === DEFAULT ? '' : 'lv/'}${legal[DEFAULT].docs[d].slug}index.html`])),
+    alt: `${root}${page.out[other]}`,
     canonical: `${siteUrl}${page.url[lang]}`,
     hrefEn: `${siteUrl}${page.url.en}`,
     hrefLv: `${siteUrl}${page.url.lv}`,
     ogImage: `${siteUrl}/assets/img/og-image.png`,
   };
-  if (p.home === './') p.home = './';
   const L = legal[lang];
   p.legalLabel = esc(dict[lang].footer.legalPages);
   p.legalBack = esc(L.ui.back);
