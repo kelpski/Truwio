@@ -450,7 +450,7 @@
         status.textContent = S.success || 'OK';
         status.classList.add('ok');
         // Only a delivered message completes the connection in the galaxy.
-        state.success = performance.now();
+        state.success = performance.now(); if (state.wake) state.wake();
         window.dispatchEvent(new CustomEvent('truwio:connected'));
       } catch (_) {
         status.textContent = S.error || 'Error';

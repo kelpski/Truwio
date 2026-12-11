@@ -641,6 +641,9 @@ export async function start({ canvas, state, globeUrl }) {
   let last = performance.now(), t0 = last, running = true, raf = 0;
   let roll = 0, vel = 0, par = { x: 0, y: 0 };
   let successAt = 0, frames = 0, slowAcc = 0, slowN = 0;
+  // Pause after 3 minutes without input (1 minute with reduced motion, where nothing animates anyway).
+  const IDLE_MS = state.reduced ? 60e3 : 180e3;
+  let lastInput = performance.now(), idleSince = 0;
   // Play the logo intro only if the page has just opened (otherwise show the finished state).
   const introStart = state.intro && performance.now() < 2600 ? performance.now() : -1e9;
   const tmp = V(0, 0, 0), fwd = V(0, 0, 0), right = V(0, 0, 0), upv = V(0, 1, 0);
@@ -858,12 +861,26 @@ export async function start({ canvas, state, globeUrl }) {
         else if (avg > 0.024) stars.geometry.setDrawRange(0, Math.floor(stars.geometry.attributes.position.count * 0.6));
       }
     }
+    // Idle pause: after a few minutes with no input and the camera at rest, stop drawing
+    // (saves battery and CPU). Any input brings it back; the picture is unchanged meanwhile.
+    if (now - lastInput > IDLE_MS && kS === kT && (!successAt || (now - successAt) / 1000 > 6)) {
+      idleSince = now; return;
+    }
     if (running) raf = requestAnimationFrame(frame);
   };
 
+  const wake = () => {
+    lastInput = performance.now();
+    if (idleSince) { t0 += lastInput - idleSince; idleSince = 0; }
+    if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  };
+  for (const ev of ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'resize', 'focusin', 'hashchange'])
+    window.addEventListener(ev, wake, { passive: true, capture: true });
+  state.wake = wake;
+
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
-    if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    if (running) wake();
   });
   if (globeUrl && (state.k > 3.5 || location.hash === '#markets')) loadGlobe();
   else setTimeout(loadGlobe, 3500);
