@@ -36,7 +36,10 @@
     "ctaContact": "Get in touch",
     "note": "A one-person service with a personal approach - you deal directly with the person doing the work.",
     "scroll": "Scroll to learn more",
-    "explore": "Explore the journey"
+    "explore": "Explore the journey",
+    "skip": "Skip the journey:",
+    "skipLabel": "Skip the journey",
+    "skipContact": "Contact"
   },
   "how": {
     "kicker": "Process",

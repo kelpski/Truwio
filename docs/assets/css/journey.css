@@ -179,6 +179,9 @@
 .hero-sub { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); max-width: 38ch; color: var(--text-2); margin-bottom: 1.8em; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 26px; }
 .hero-note { font-size: 0.93rem; color: var(--muted); max-width: 50ch; margin: 0; }
+.hero-skip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 14px; font-size: 0.88rem; color: var(--muted); }
+.hero-skip a { color: var(--text-2); text-decoration: underline; text-decoration-color: rgba(98, 224, 255, 0.4); text-underline-offset: 4px; padding: 6px 0; }
+.hero-skip a:hover { color: var(--text); text-decoration-color: var(--cyan); }
 .explore {
   position: absolute; left: 50%; bottom: 28px; translate: -50% 0;
   display: grid; justify-items: center; gap: 12px;

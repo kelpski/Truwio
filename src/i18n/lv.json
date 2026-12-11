@@ -36,7 +36,10 @@
     "ctaContact": "Sazināties",
     "note": "Viena cilvēka pakalpojums ar personisku pieeju - jūs sadarbojaties tieši ar to, kurš dara darbu.",
     "scroll": "Ritiniet, lai uzzinātu vairāk",
-    "explore": "Izpētiet ceļu"
+    "explore": "Izpētiet ceļu",
+    "skip": "Izlaist ceļu:",
+    "skipLabel": "Izlaist ceļu",
+    "skipContact": "Kontakti"
   },
   "how": {
     "kicker": "Process",
