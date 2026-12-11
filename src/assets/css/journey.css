@@ -408,6 +408,20 @@
   .beat-suppliers, .beat-buyers, .beat-results { max-width: none; justify-self: stretch; text-align: left; }
   .beat-results p, .beat-results .disclaimer { margin-inline: 0; }
   .services, .beat-buyers .points { grid-template-columns: 1fr; }
+
+  /* Readable transitions on phones and portrait tablets:
+     a dark backdrop behind the whole text area (it belongs to the chapter, so it stays solid while
+     the text fades), and a short, flat fade instead of the 3D zoom used on desktop. */
+  .stage { isolation: isolate; }
+  .stage::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 20svh; z-index: -1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.86) 12svh, rgba(5, 7, 15, 0.9));
+    opacity: calc(1 - var(--exit, 0) * 0.85);
+  }
+  .chapter-origin .stage::before { top: 16svh; }
+  #faq .stage::before, .chapter-contact .stage::before { top: 0; background: linear-gradient(to bottom, rgba(5, 7, 15, 0.55), rgba(5, 7, 15, 0.9) 30svh); }
+  .content { opacity: calc(1 - var(--exit, 0) * 1.6); transform: translateY(calc(var(--exit, 0) * -24px)); }
+  .content::before { display: none; }
 }
 
 /* ---------- Reduced motion: stable compositions ---------- */

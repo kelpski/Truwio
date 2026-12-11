@@ -201,7 +201,9 @@
         state.local[j] = clamp((s - c.top) / Math.max(1, c.readEnd - c.top));
         const exit = j === N - 1 ? 0 : clamp((s - c.readEnd) / (0.5 * vh));
         const content = c.stage.firstElementChild;
-        if (content) content.style.setProperty('--exit', state.reduced ? Math.min(exit * 2, 1) : exit);
+        const ex = state.reduced ? Math.min(exit * 2, 1) : exit;
+        if (content) content.style.setProperty('--exit', ex);
+        c.stage.style.setProperty('--exit', ex); // the phone backdrop fades with it
         const active = s >= c.top - 0.62 * vh && s <= c.next - 0.15 * vh;
         c.el.classList.toggle('is-active', active);
       });
