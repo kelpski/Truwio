@@ -8,9 +8,7 @@
   <meta name="description" content="{{p.docDescription}}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="{{p.canonical}}">
-  <link rel="alternate" hreflang="en" href="{{p.hrefEn}}">
-  <link rel="alternate" hreflang="lv" href="{{p.hrefLv}}">
-  <link rel="alternate" hreflang="x-default" href="{{p.hrefEn}}">
+  {{p.hreflangHtml}}
   <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="article">
@@ -40,10 +38,7 @@
         <span class="brand-word">Truwio</span>
       </a>
       <a class="back-link" href="{{p.home}}"><span aria-hidden="true">←</span> {{p.legalBack}}</a>
-      <a class="lang-switch" href="{{p.alt}}" hreflang="{{p.otherLang}}" lang="{{p.otherLang}}">
-        <span class="sr-only">{{t.ui.langLabel}}: </span>{{t.ui.switchTo}}
-        <span class="lang-code" aria-hidden="true">{{p.otherLang}}</span>
-      </a>
+      {{p.langSwitchHtml}}
     </div>
   </header>
 

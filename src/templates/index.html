@@ -26,9 +26,7 @@
   <meta name="description" content="{{a.meta.description}}">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="{{p.canonical}}">
-  <link rel="alternate" hreflang="en" href="{{p.hrefEn}}">
-  <link rel="alternate" hreflang="lv" href="{{p.hrefLv}}">
-  <link rel="alternate" hreflang="x-default" href="{{p.hrefEn}}">
+  {{p.hreflangHtml}}
   <meta name="theme-color" content="#05070f">
   <meta name="color-scheme" content="dark">
 
@@ -117,11 +115,7 @@
           <li class="nav-cta-li"><a class="btn btn-sm btn-primary" href="#contact">{{t.nav.contact}}</a></li>
         </ul>
       </nav>
-
-      <a class="lang-switch" href="{{p.alt}}" hreflang="{{p.otherLang}}" lang="{{p.otherLang}}" data-lang-switch>
-        <span class="sr-only">{{t.ui.langLabel}}: </span>{{t.ui.switchTo}}
-        <span class="lang-code" aria-hidden="true">{{p.otherLang}}</span>
-      </a>
+      {{p.langSwitchHtml}}
     </div>
   </header>
 
@@ -370,7 +364,6 @@
               <p class="fine">{{t.contact.noticeHint}}</p>
             </div>
 
-            <input type="hidden" name="language" value="{{p.lang}}">
             <div class="form-foot field-full">
               <p class="req-note"><span aria-hidden="true">*</span> {{t.contact.required}}</p>
               <button class="btn btn-primary btn-glow" type="submit" data-submit data-magnetic>{{t.contact.submit}}</button>
@@ -409,7 +402,7 @@
     </div>
     <div class="wrap footer-bottom">
       <p>© {{c.year}} Truwio. {{t.footer.rights}}</p>
-      <a href="{{p.alt}}" hreflang="{{p.otherLang}}" lang="{{p.otherLang}}" data-lang-switch>{{t.ui.switchTo}}</a>
+      {{p.langSwitchFooterHtml}}
     </div>
   </footer>
 </body>

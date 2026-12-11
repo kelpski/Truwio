@@ -483,3 +483,6 @@
   .content-contact { padding-top: 3.5rem; }
   .chapter-rail .rail-label { display: none; }
 }
+
+/* Header without a language switch (single-language site): keep the menu button on the right */
+@media (max-width: 1080px) { .header-bar:not(:has(.lang-switch)) .nav { margin-left: auto; } }

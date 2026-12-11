@@ -9,13 +9,16 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
 const OUT = join(ROOT, 'docs');
-const LANGS = ['en', 'lv'];
+const SOURCE_LANGS = ['en', 'lv']; // text files kept in src/ (checked against each other)
 const DEFAULT = 'en';
 
 const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
-const dict = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'i18n', `${l}.json`), 'utf8'))]));
-const legal = Object.fromEntries(LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'legal', `${l}.json`), 'utf8'))]));
+const dict = Object.fromEntries(SOURCE_LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'i18n', `${l}.json`), 'utf8'))]));
+const legal = Object.fromEntries(SOURCE_LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'legal', `${l}.json`), 'utf8'))]));
 const RELEASE = process.argv.includes('--release');
+// Published languages: "languages" in site.config.json (e.g. ["en"] or ["en", "lv"]).
+const LANGS = (cfg.languages || ['en']).filter((l) => SOURCE_LANGS.includes(l));
+const MULTI = LANGS.length > 1;
 
 const PH = /\[\[([^\]]+)\]\]/g;
 const isPh = (v) => typeof v !== 'string' || v.trim() === '' || /\[\[/.test(v);
@@ -31,14 +34,14 @@ const get = (obj, path, ctx) => {
 // Cross-check that both languages have the same keys.
 const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
 const base = new Set(keys(dict[DEFAULT]));
-for (const l of LANGS) {
+for (const l of SOURCE_LANGS) {
   const ks = new Set(keys(dict[l]));
   for (const k of base) if (!ks.has(k)) throw new Error(`${l}.json is missing "${k}"`);
   for (const k of ks) if (!base.has(k)) console.warn(`warn: ${l}.json has extra key "${k}"`);
 }
 // Legal documents must have the same documents and the same sections in both languages.
 for (const [doc, d] of Object.entries(legal[DEFAULT].docs)) {
-  for (const l of LANGS) {
+  for (const l of SOURCE_LANGS) {
     const o = legal[l].docs[doc];
     if (!o) throw new Error(`legal/${l}.json is missing document "${doc}"`);
     const a = d.sections.map((x) => x.id).join(','), b = o.sections.map((x) => x.id).join(',');
@@ -98,10 +101,11 @@ function render(tpl, lang, page) {
     // Canonical, hreflang and sitemap URLs below stay clean ("/privacy/").
     home: lang === DEFAULT ? `${root}index.html` : `${root}lv/index.html`,
     ...Object.fromEntries(LEGAL_DOCS.map((d) => [d, `${root}${lang === DEFAULT ? '' : 'lv/'}${legal[DEFAULT].docs[d].slug}index.html`])),
-    alt: `${root}${page.out[other]}`,
+    alt: other ? `${root}${page.out[other]}` : '',
     canonical: `${siteUrl}${page.url[lang]}`,
     hrefEn: `${siteUrl}${page.url.en}`,
     hrefLv: `${siteUrl}${page.url.lv}`,
+    hreflangHtml: MULTI ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${siteUrl}${page.url[l]}">`).concat(`<link rel="alternate" hreflang="x-default" href="${siteUrl}${page.url[DEFAULT]}">`).join('\n  ') : '',
     ogImage: `${siteUrl}/assets/img/og-image.png`,
   };
   const L = legal[lang];
@@ -120,6 +124,9 @@ function render(tpl, lang, page) {
     p.docBody = d.sections.map((x) => `<section id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.title)}</h2>${phHtml(x.html)}</section>`).join('\n      ');
     p.docDraftNote = /\[\[/.test(JSON.stringify(d)) || isPh(cfg.legalEffectiveDate) ? `<p class="draft-note"><mark class="ph">[ ]</mark> ${esc(L.ui.draftNote)}</p>` : '';
   }
+  const t0 = dict[lang];
+  p.langSwitchHtml = other ? `<a class="lang-switch" href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch><span class="sr-only">${esc(t0.ui.langLabel)}: </span>${esc(t0.ui.switchTo)} <span class="lang-code" aria-hidden="true">${other}</span></a>` : '';
+  p.langSwitchFooterHtml = other ? `<a href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch>${esc(t0.ui.switchTo)}</a>` : '';
   const c = configFor(lang);
   const ctx = `${lang}/${page.tpl}`;
   const sub = (s, depthLeft = 3) => s.replace(/\{\{\s*([a-z]+)\.([\w.]+)\s*\}\}/g, (m, ns, path) => {
@@ -192,13 +199,13 @@ try {
 }
 
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl}${pg.url[l]}</loc>\n${LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${siteUrl}${pg.url[x]}"/>`).join('\n')}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pg.url[DEFAULT]}"/>\n  </url>`));
+const urls = pages.flatMap((pg) => LANGS.map((l) => `  <url>\n    <loc>${siteUrl}${pg.url[l]}</loc>\n${MULTI ? LANGS.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${siteUrl}${pg.url[x]}"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${pg.url[DEFAULT]}"/>\n` : ''}  </url>`));
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, '.nojekyll'), '');
 // Old .html addresses -> folder addresses (Cloudflare Pages / Netlify read _redirects).
 writeFileSync(join(OUT, '_redirects'), LEGAL_DOCS.flatMap((d) => {
   const slug = legal[DEFAULT].docs[d].slug, old = slug.replace(/\/$/, '.html');
-  return [`/${old} /${slug} 301`, `/lv/${old} /lv/${slug} 301`];
+  return [`/${old} /${slug} 301`, ...(LANGS.includes('lv') ? [`/lv/${old} /lv/${slug} 301`] : [])];
 }).join('\n') + '\n');
 // A real 404 page: without one, Cloudflare Pages answers unknown URLs with the home page and status 200.
 {
@@ -220,9 +227,9 @@ writeFileSync(join(OUT, '_redirects'), LEGAL_DOCS.flatMap((d) => {
       <h1>Page not found</h1>
       <p class="lead">This page does not exist, or it has moved.</p>
       <p><a class="btn btn-primary" href="/">${esc(e.ui.backHome)}</a></p>
-      <h2 lang="lv">Lapa nav atrasta</h2>
+${LANGS.includes('lv') ? `      <h2 lang="lv">Lapa nav atrasta</h2>
       <p lang="lv">Šāda lapa neeksistē vai ir pārvietota.</p>
-      <p lang="lv"><a class="btn btn-ghost" href="/lv/">${esc(l.ui.backHome)}</a></p>
+      <p lang="lv"><a class="btn btn-ghost" href="/lv/">${esc(l.ui.backHome)}</a></p>` : ''}
     </article>
   </main>
 </body>
@@ -245,7 +252,7 @@ if (!isPh(cfg.email)) {
   writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: mailto:${cfg.email}\nExpires: ${expires}\nPreferred-Languages: en, lv\nCanonical: ${siteUrl}/.well-known/security.txt\n`);
 }
 
-const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint'].includes(k) && isPh(v)).map(([k]) => k);
+const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint', 'bookingUrl'].includes(k) && typeof v === 'string' && isPh(v)).map(([k]) => k);
 console.log(`Built ${pages.length * LANGS.length} pages into docs/.`);
 if (left.length) console.log(`Placeholders still in site.config.json: ${left.join(', ')}`);
 if (unfinished.length) {
