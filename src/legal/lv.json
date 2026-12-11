@@ -187,7 +187,7 @@
         {
           "id": "provider",
           "title": "Pakalpojuma sniedzējs",
-          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Fiziska persona, kas veic saimniecisko darbību (pašnodarbinātais), nav reģistrēta Komercreģistrā. [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā kā saimnieciskās darbības veicējs]]</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>"
+          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Privātpersona (fiziska persona), nav reģistrēta Komercreģistrā.</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>"
         },
         {
           "id": "activity",

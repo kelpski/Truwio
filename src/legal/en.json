@@ -187,7 +187,7 @@
         {
           "id": "provider",
           "title": "Service provider",
-          "html": "<dl class=\"legal-dl\"><div><dt>Name</dt><dd>{{c.legalName}}</dd></div><div><dt>Trading name</dt><dd>Truwio</dd></div><div><dt>Legal form</dt><dd>Individual carrying out economic activity (self-employed), not entered in the Commercial Register. [[CONFIRM: registered with the State Revenue Service (VID) as a performer of economic activity]]</dd></div><div><dt>Declared address</dt><dd>{{c.address}}, Latvia</dd></div><div><dt>Country</dt><dd>Republic of Latvia</dd></div><div><dt>Email</dt><dd>{{c.emailHtml}}</dd></div><div><dt>VAT</dt><dd>{{c.vatText}}</dd></div></dl>"
+          "html": "<dl class=\"legal-dl\"><div><dt>Name</dt><dd>{{c.legalName}}</dd></div><div><dt>Trading name</dt><dd>Truwio</dd></div><div><dt>Legal form</dt><dd>Private individual (natural person), not entered in the Commercial Register.</dd></div><div><dt>Declared address</dt><dd>{{c.address}}, Latvia</dd></div><div><dt>Country</dt><dd>Republic of Latvia</dd></div><div><dt>Email</dt><dd>{{c.emailHtml}}</dd></div><div><dt>VAT</dt><dd>{{c.vatText}}</dd></div></dl>"
         },
         {
           "id": "activity",

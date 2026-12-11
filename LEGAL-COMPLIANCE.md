@@ -137,7 +137,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 
 ## 10. Launch blockers (CRITICAL)
 
-1. **VID registration confirmed** as a performer of economic activity. Until then, the legal notice and footer show a placeholder.
+1. **VID registration** as a performer of economic activity. **Still required before trading or invoicing.** The status line was removed from the website on 11 Dec 2026 at the owner's request; once registered, add it back (footer and Legal notice) if wanted.
 2. **Formspree:** accept or verify its data processing terms; confirm its transfer safeguard; confirm the form; switch on spam filtering; test real delivery.
 3. **Email:** confirm whether you use Google Workspace or consumer Gmail; set up the truwio.com mailbox; add SPF, DKIM and DMARC records.
 4. **Transfer safeguards** for Google and GitHub (or the replacement host) checked, and the Privacy Policy placeholders removed.
@@ -190,6 +190,7 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 | 0.x | Before 3 Dec 2026 | A basic Privacy Policy only |
 | 1.0 | 3 Dec 2026 | Full Privacy Policy, Terms of Use, Legal notice, Accessibility statement and Third-party licences in EN/LV; form notice; security policy. Effective and last-updated date: 3 December 2026 (set at the owner's request). Items marked `[[CONFIRM]]` are still open |
 | 1.1 | 5 Dec 2026 | Owner answers applied: no accountant (recipient removed from Privacy Policy), two-factor authentication confirmed (placeholder removed). Effective and last-updated date: 5 December 2026 |
+| 1.2 | 11 Dec 2026 | At the owner's request, the VID / self-employed status was removed from the website (footer status line and Legal notice "Legal form"). The Legal notice now says only: private individual, not in the Commercial Register. Effective and last-updated date: 11 December 2026 |
 
 ## 14. Maintenance schedule
 
