@@ -70,7 +70,9 @@
     "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenoved pie darījuma, komisija nav jāmaksā - jūs maksājat tikai ikmēneša maksu, ja par to iepriekš vienojāmies.",
     "cta": "Pārrunāt jūsu produktu",
     "disclaimer": "Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.",
-    "servicesLabel": "Ko saņem piegādātāji"
+    "servicesLabel": "Ko saņem piegādātāji",
+    "pdf": "Lejupielādēt vienas lapas pārskatu",
+    "pdfMeta": "PDF, 185 KB"
   },
   "buyers": {
     "kicker": "Pircējiem",
@@ -180,7 +182,9 @@
     "bookingLabel": "Zvans",
     "bookingLink": "Pieteikt 20 minūšu sarunu",
     "bookingNewTab": "(atveras jaunā cilnē)",
-    "bookingPrivacy": "<li><strong>{{provider}}</strong> apstrādā sarunu pieteikumus, kas veikti ar pieteikšanās saiti. Piesakoties tas saņem jūsu tur ievadītos datus un darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: rezervēšanas pakalpojuma sniedzējs, tā atrašanās vieta un datu apstrādes noteikumi]]</li>"
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> apstrādā sarunu pieteikumus, kas veikti ar pieteikšanās saiti. Piesakoties tas saņem jūsu tur ievadītos datus un darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: rezervēšanas pakalpojuma sniedzējs, tā atrašanās vieta un datu apstrādes noteikumi]]</li>",
+    "pdfLabel": "Pārskats",
+    "pdfLink": "Vienas lapas pārskats piegādātājiem"
   },
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",

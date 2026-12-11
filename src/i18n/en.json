@@ -70,7 +70,9 @@
     "resultsText": "Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no deal comes from the work, no commission is due - you pay only a retainer, if one was agreed in advance.",
     "cta": "Discuss your product",
     "disclaimer": "The visualisation is illustrative. It does not show real clients, deals or partners.",
-    "servicesLabel": "What suppliers get"
+    "servicesLabel": "What suppliers get",
+    "pdf": "Download the one-page overview",
+    "pdfMeta": "PDF, 185 KB"
   },
   "buyers": {
     "kicker": "For buyers",
@@ -180,7 +182,9 @@
     "bookingLabel": "Call",
     "bookingLink": "Book a 20-minute call",
     "bookingNewTab": "(opens in a new tab)",
-    "bookingPrivacy": "<li><strong>{{provider}}</strong> handles call bookings made through the booking link. When you book, it receives the details you enter there and acts as a processor for Truwio. [[CONFIRM: booking provider, its location and data processing terms]]</li>"
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> handles call bookings made through the booking link. When you book, it receives the details you enter there and acts as a processor for Truwio. [[CONFIRM: booking provider, its location and data processing terms]]</li>",
+    "pdfLabel": "Overview",
+    "pdfLink": "One-page overview for suppliers"
   },
   "footer": {
     "tagline": "Trusted introductions to new markets",

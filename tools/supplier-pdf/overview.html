@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Truwio - Overview for suppliers</title>
+<style>
+  @font-face { font-family: "Inter"; src: url("../../src/assets/fonts/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Inter"; src: url("../../src/assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Space Grotesk"; src: url("../../src/assets/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 300 700; unicode-range: U+0100-02AF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Space Grotesk"; src: url("../../src/assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @page { size: A4; margin: 0; }
+  :root { --navy: #0b1426; --ink: #1b2436; --muted: #5b667a; --line: #dfe5ee; --cyan: #0aa6c7; --cyan-soft: #e6f8fc; --amber: #e8961a; --amber-soft: #fff4e2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 210mm; min-height: 297mm; font: 9.6pt/1.45 "Inter", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; display: flex; flex-direction: column; }
+  h1, h2, h3 { font-family: "Space Grotesk", sans-serif; color: var(--navy); margin: 0; }
+  p { margin: 0; }
+  header { flex-shrink: 0; background: var(--navy); color: #eef3fb; padding: 11mm 16mm 9mm; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.2mm; background: linear-gradient(90deg, #ffb547, #2ee6ff); }
+  .brand { display: flex; align-items: center; gap: 3mm; font: 600 15pt "Space Grotesk", sans-serif; margin-bottom: 5mm; }
+  .brand svg { width: 13mm; height: 8.3mm; }
+  .brand small { margin-left: auto; font: 500 8.5pt "Inter", sans-serif; color: #9fb0c8; letter-spacing: 0.04em; text-transform: uppercase; }
+  header h1 { color: #fff; font-size: 21pt; line-height: 1.12; font-weight: 600; max-width: 150mm; }
+  header h1 span { color: #5fe9ff; }
+  header p { margin-top: 3mm; color: #c3cee0; font-size: 10pt; max-width: 160mm; }
+  main { padding: 8mm 16mm 0; flex: 1; display: grid; gap: 8mm; align-content: start; }
+  h2 { font-size: 12.5pt; font-weight: 600; margin-bottom: 3.2mm; display: flex; align-items: center; gap: 2.5mm; }
+  h2::before { content: ""; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--cyan); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; counter-reset: s; }
+  .steps li { list-style: none; border-top: 0.6mm solid var(--cyan); padding-top: 2.6mm; }
+  .steps li:last-child { border-color: var(--amber); }
+  .steps h3 { font-size: 10pt; font-weight: 600; margin-bottom: 1.4mm; }
+  .steps h3::before { counter-increment: s; content: "0" counter(s) "  "; color: var(--cyan); }
+  .steps li:last-child h3::before { color: var(--amber); }
+  .steps p, .get p, .pay p, .pay li { color: var(--muted); font-size: 8.9pt; }
+  ul, ol { margin: 0; padding: 0; }
+  .get { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 8mm; }
+  .get h3 { font-size: 10pt; font-weight: 600; margin-bottom: 0.8mm; }
+  .cols { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8mm; }
+  .pay .box { background: var(--cyan-soft); border-radius: 3mm; padding: 3mm 4mm; margin-bottom: 2.5mm; }
+  .pay .box h3 { font-size: 10pt; font-weight: 600; margin-bottom: 1mm; }
+  .pay .box + .box { background: #f3f5f9; }
+  .pay ul li { list-style: none; padding-left: 4mm; position: relative; margin-top: 1.4mm; }
+  .pay ul li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.4mm; height: 1.4mm; border-radius: 50%; border: 0.35mm solid var(--cyan); }
+  .pay strong, .get strong { color: var(--ink); font-weight: 600; }
+  .markets li { list-style: none; display: grid; grid-template-columns: 4.5mm 1fr; margin-bottom: 2.4mm; font-size: 8.9pt; color: var(--muted); }
+  .markets li::before { content: ""; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--cyan); margin-top: 1.2mm; }
+  .markets li.from::before { background: var(--amber); }
+  .markets b { display: block; color: var(--ink); font-weight: 600; font-size: 9.6pt; }
+  .note { background: var(--amber-soft); border-left: 0.8mm solid var(--amber); border-radius: 0 2mm 2mm 0; padding: 3mm 4mm; font-size: 8.4pt; color: #5a4a2c; margin-top: 3mm; }
+  footer { flex-shrink: 0; margin-top: 4mm; padding: 5mm 16mm 8mm; border-top: 0.3mm solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr; gap: 6mm; align-items: end; }
+  footer h2 { margin-bottom: 1.6mm; }
+  footer .cta { font-size: 9.2pt; color: var(--muted); max-width: 95mm; }
+  footer dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1mm 4mm; font-size: 9pt; }
+  footer dt { color: var(--muted); }
+  footer dd { margin: 0; font-weight: 600; }
+  footer a { color: var(--navy); text-decoration: none; }
+  .legal { grid-column: 1 / -1; font-size: 7.2pt; color: #8a94a6; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 28" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#2ee6ff"/></linearGradient></defs><path d="M7 21 Q22 -3 37 21" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="21" r="3.4" fill="#ffb547"/><circle cx="37" cy="21" r="3.4" fill="#2ee6ff"/></svg>
+    Truwio <small>Overview for suppliers</small>
+  </div>
+  <h1>You make a good product. <span>Truwio finds the buyers.</span></h1>
+  <p>Independent business development, based in Latvia. Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe - and is paid mainly on results.</p>
+</header>
+
+<main>
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Research</h3><p>I study your product, pricing and the target market to understand who is most likely to buy - and why.</p></li>
+      <li><h3>Outreach</h3><p>I contact stores, e-stores, restaurants, distributors, dealers and companies personally, and check real interest, volumes and fit.</p></li>
+      <li><h3>Introduction</h3><p>When a buyer is genuinely interested, I introduce you to the person who decides. Not cold lists, not mass emails.</p></li>
+      <li><h3>Deal support</h3><p>I stay involved through samples, quotes, questions and follow-ups until the deal is done.</p></li>
+    </ol>
+  </section>
+
+  <div class="cols">
+    <section class="pay">
+      <h2>How Truwio is paid</h2>
+      <div class="box"><h3>Commission or success fee</h3><p>A percentage of sales, or a fixed fee, on deals that come from Truwio's introductions. If no deal comes from the work, no commission is due.</p></div>
+      <div class="box"><h3>Optional small retainer</h3><p>Sometimes a modest monthly retainer covers research and outreach time - only if discussed openly and agreed upfront.</p></div>
+      <p><strong>Everything is agreed in writing before any outreach begins:</strong></p>
+      <ul>
+        <li><strong>The rate</strong> - commission or success fee, and any retainer</li>
+        <li><strong>When commission is earned</strong> - clearly defined, no surprises</li>
+        <li><strong>A tail period</strong> - how repeat orders from introduced buyers are treated, and for how long</li>
+        <li><strong>Excluded customers</strong> - your existing customers are listed and excluded</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Markets</h2>
+      <ul class="markets">
+        <li><span><b>Latvia</b>Home market. Local knowledge, local language and in-person meetings.</span></li>
+        <li><span><b>The Baltics</b>Latvia, Lithuania and Estonia - a natural next step once a product works locally.</span></li>
+        <li><span><b>Wider Europe</b>Further European markets, as your product and capacity allow.</span></li>
+        <li class="from"><span><b>Where suppliers come from</b>Manufacturers and suppliers from Europe and Asia.</span></li>
+      </ul>
+      <p class="note">Truwio is a one-person service run by Kristofers Ķelpis - you deal with the person doing the work. Truwio does not hold stock, import goods or sell in its own name; contracts, delivery and invoicing are directly between supplier and buyer. Results cannot be guaranteed.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div>
+    <h2>Let's talk about your product</h2>
+    <p class="cta">Tell me what you make and where you would like to sell it. I will reply personally.</p>
+  </div>
+  <dl>
+    <dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd>
+    <dt>Website</dt><dd><a href="{{siteUrl}}">{{siteHost}}</a></dd>
+    <dt>LinkedIn</dt><dd><a href="{{linkedin}}">{{linkedinShort}}</a></dd>
+  </dl>
+  <p class="legal">Truwio - {{legalName}}, {{address}}. Information as of {{month}}. Fees and terms are set in a written agreement with each supplier.</p>
+</footer>
+</body>
+</html>

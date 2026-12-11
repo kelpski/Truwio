@@ -242,6 +242,12 @@
 .beat-results h3 { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); margin-bottom: 0.4em; }
 .beat-results p { margin-inline: auto; max-width: 54ch; }
 .beat-results .disclaimer { margin: 16px auto 0; }
+.beat-results .pdf-link { margin: 14px auto 0; font-size: 0.92rem; }
+.pdf-link a { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); text-decoration: underline; text-decoration-color: rgba(98, 224, 255, 0.4); text-underline-offset: 4px; padding: 6px 0; }
+.pdf-link a:hover { color: var(--text); text-decoration-color: var(--cyan); }
+.pdf-link svg { width: 1em; height: 1em; color: var(--cyan); flex: none; }
+.pdf-link span { color: var(--muted); }
+.direct .meta { color: var(--muted); font-size: 0.85em; }
 .services { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
 /* JS: the three scenes share one place and take turns as you scroll */
 /* Hidden scenes stay in the page for screen readers and keyboard users; focusing one scrolls to it. */

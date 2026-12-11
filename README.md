@@ -99,3 +99,7 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 
 - **GitHub Pages:** Settings → Pages → Branch `main`, folder `/docs`.
 - **Netlify / Cloudflare Pages:** build command `npm install && node build.mjs`, output directory `docs`.
+
+## Supplier overview PDF
+
+`src/assets/docs/truwio-supplier-overview.pdf` is the one-page A4 overview linked from the Suppliers chapter and the contact section. Its text lives in `tools/supplier-pdf/overview.html`; contact details come from `site.config.json`. After changing either, regenerate it with `node tools/make-supplier-pdf.mjs` (needs Playwright with Chromium). The script refuses to write the file if the content no longer fits on one page. If the file size changes noticeably, update `suppliers.pdfMeta` in `src/i18n/*.json`.
