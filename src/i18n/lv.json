@@ -176,7 +176,11 @@
     "headline": "Jūsu nākamais tirgus sākas ar vienu savienojumu.",
     "connected": "Savienojums izveidots.",
     "notice": "Šos datus izmantoju tikai, lai atbildētu uz jūsu jautājumu un, ja vēlaties, pārrunātu sadarbību. Jūsu ziņa tiek nogādāta manā e-pastā ar Formspree (ASV) starpniecību. Nav jaunumu vēstuļu un nav izsekošanas. Sīkāk: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privātuma politika</a> (atveras jaunā cilnē).",
-    "noticeHint": "Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju."
+    "noticeHint": "Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju.",
+    "bookingLabel": "Zvans",
+    "bookingLink": "Pieteikt 20 minūšu sarunu",
+    "bookingNewTab": "(atveras jaunā cilnē)",
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> apstrādā sarunu pieteikumus, kas veikti ar pieteikšanās saiti. Piesakoties tas saņem jūsu tur ievadītos datus un darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: rezervēšanas pakalpojuma sniedzējs, tā atrašanās vieta un datu apstrādes noteikumi]]</li>"
   },
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",

@@ -75,6 +75,11 @@ function configFor(lang) {
   c.vatRowHtml = isPh(cfg.vatNumber) ? '' : `<div><dt>${esc(dict[lang].footer.vat)}</dt><dd>${esc(cfg.vatNumber)}</dd></div>`;
   c.vatText = isPh(cfg.vatNumber) ? dict[lang].footer.vatNone : esc(cfg.vatNumber);
   c.endpoint = isPh(cfg.formEndpoint) ? '' : cfg.formEndpoint;
+  // Optional "Book a call" link (site.config.json: bookingUrl, bookingProvider). Hidden while empty.
+  const booking = typeof cfg.bookingUrl === 'string' && /^https:\/\//.test(cfg.bookingUrl) ? cfg.bookingUrl : '';
+  const bt = dict[lang].contact;
+  c.bookingRowHtml = booking ? `<div><dt>${esc(bt.bookingLabel)}</dt><dd><a href="${esc(booking)}" target="_blank" rel="noopener">${esc(bt.bookingLink)}<span class="sr-only"> ${esc(bt.bookingNewTab)}</span></a></dd></div>` : '';
+  c.bookingPrivacyHtml = booking ? bt.bookingPrivacy.replace('{{provider}}', esc(cfg.bookingProvider || '[[CONFIRM: booking provider name]]')) : '';
   c.year = String(new Date().getFullYear());
   return c;
 }
@@ -252,7 +257,7 @@ if (!isPh(cfg.email)) {
   writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: mailto:${cfg.email}\nExpires: ${expires}\nPreferred-Languages: en, lv\nCanonical: ${siteUrl}/.well-known/security.txt\n`);
 }
 
-const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint', 'bookingUrl'].includes(k) && typeof v === 'string' && isPh(v)).map(([k]) => k);
+const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint', 'bookingUrl', 'bookingProvider'].includes(k) && typeof v === 'string' && isPh(v)).map(([k]) => k);
 console.log(`Built ${pages.length * LANGS.length} pages into docs/.`);
 if (left.length) console.log(`Placeholders still in site.config.json: ${left.join(', ')}`);
 if (unfinished.length) {

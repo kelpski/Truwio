@@ -176,7 +176,11 @@
     "headline": "Your next market starts with a connection.",
     "connected": "Connection made.",
     "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",
-    "noticeHint": "Please do not include confidential or sensitive personal information."
+    "noticeHint": "Please do not include confidential or sensitive personal information.",
+    "bookingLabel": "Call",
+    "bookingLink": "Book a 20-minute call",
+    "bookingNewTab": "(opens in a new tab)",
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> handles call bookings made through the booking link. When you book, it receives the details you enter there and acts as a processor for Truwio. [[CONFIRM: booking provider, its location and data processing terms]]</li>"
   },
   "footer": {
     "tagline": "Trusted introductions to new markets",

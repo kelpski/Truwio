@@ -7,6 +7,8 @@
   "address": "Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052",
   "vatNumber": "",
   "formEndpoint": "https://formspree.io/f/xbgonwvk",
+  "bookingUrl": "",
+  "bookingProvider": "",
   "legalEffectiveDate": "2026-12-11",
   "legalVersion": "1.3",
   "legalUpdatedDate": "2026-12-11",

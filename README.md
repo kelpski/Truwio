@@ -69,6 +69,7 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 - `email`, `linkedin`
 - `legalName`, `regNumber`, `address`
 - `formEndpoint`: the URL that receives the contact form (a form service such as Formspree or Basin, or your own endpoint). The form sends a normal POST request with the header `Accept: application/json`. Until you set it, the form opens the visitor's email app addressed to `email`.
+- `bookingUrl` and `bookingProvider`: optional "Book a call" link (for example a Cal.com or Calendly page; must start with `https://`). While `bookingUrl` is empty, nothing is shown. Once set, a "Book a 20-minute call" link appears under "Or contact directly", opening in a new tab, and the Privacy Policy's recipients list gains a line naming `bookingProvider`. That is a change to the Privacy Policy, so also update `legalUpdatedDate`, raise `legalVersion`, add a row to the version history in `LEGAL-COMPLIANCE.md`, and replace the `[[CONFIRM]]` note after checking the provider's data processing terms.
 
 **Text (en.json and lv.json)**
 - `buyers.p4`, `faq.a1`: confirm that buyers pay nothing, then remove the marker.
