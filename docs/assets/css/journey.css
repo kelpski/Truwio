@@ -109,7 +109,7 @@
   .chapter-rail { right: 6px; }
   .chapter-rail ol { gap: 0; }
   .chapter-rail a { padding: 0 4px; min-height: 26px; min-width: 30px; justify-content: center; } /* 24px+ tap targets */
-  .chapter-rail .rail-label { display: none; }
+  .chapter-rail .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hidden on screen, still read out */
 }
 
 /* ---------- Chapters ---------- */
@@ -506,7 +506,7 @@
   .beat-results p, .beat-results .disclaimer { margin-inline: 0; }
   .services, .beat-buyers .points { grid-template-columns: 1fr; }
   .content-contact { padding-top: 3.5rem; }
-  .chapter-rail .rail-label { display: none; }
+  .chapter-rail .rail-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hidden on screen, still read out */
 }
 
 /* Header without a language switch (single-language site): keep the menu button on the right */
