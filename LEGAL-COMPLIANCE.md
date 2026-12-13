@@ -146,7 +146,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
 8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
-9. **Photo** added (or the About section adjusted), and the Latvian legal text proofread.
+9. **Photo** added (or the About section adjusted). The Latvian legal text only needs proofreading if Latvian is published again (the site is English only since 11 Dec 2026).
 
 ## 11. Owner confirmations needed
 
@@ -157,7 +157,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 - **Partner:** has no role in the business, so "one-person service" is accurate. They still hold the domain.
 - **Accountant:** none yet. Add one to the Privacy Policy before engaging one.
 - **Two-factor authentication:** on for all accounts.
-- **Bio:** keep as is (the owner accepts the wording).
+- **Bio:** rewritten on 13 Dec 2026 at the owner's request: the school is no longer mentioned. The new text states only what the owner confirmed (based in Riga, one-person service, languages English and Latvian).
 - **Reply within 2 working days:** confirmed realistic.
 - **Photo:** later.
 
