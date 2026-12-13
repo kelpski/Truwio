@@ -18,6 +18,8 @@
 
 /* ---------- Galaxy layers ---------- */
 .galaxy, .galaxy-fallback, .galaxy-veil, .warp-flash { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* The 3D canvas keeps the full screen height (address bar hidden), so it is never stretched or redrawn when the bar moves. */
+.galaxy { bottom: auto; height: 100vh; height: 100lvh; }
 .galaxy { z-index: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
 .galaxy.is-ready { opacity: 1; }
 .galaxy-fallback {
@@ -243,9 +245,9 @@
 .beat-results p { margin-inline: auto; max-width: 54ch; }
 .beat-results .disclaimer { margin: 16px auto 0; }
 .beat-results .pdf-link { margin: 14px auto 0; font-size: 0.92rem; }
-.pdf-link a { display: inline-flex; align-items: center; gap: 8px; color: var(--text-2); text-decoration: underline; text-decoration-color: rgba(98, 224, 255, 0.4); text-underline-offset: 4px; padding: 6px 0; }
+.pdf-link a { display: inline; color: var(--text-2); text-decoration: underline; text-decoration-color: rgba(98, 224, 255, 0.4); text-underline-offset: 4px; padding: 6px 0; }
 .pdf-link a:hover { color: var(--text); text-decoration-color: var(--cyan); }
-.pdf-link svg { width: 1em; height: 1em; color: var(--cyan); flex: none; }
+.pdf-link svg { display: inline-block; width: 1em; height: 1em; margin-right: 8px; vertical-align: -0.12em; color: var(--cyan); }
 .pdf-link span { color: var(--muted); }
 .direct .meta { color: var(--muted); font-size: 0.85em; }
 .services { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
@@ -412,8 +414,7 @@
   .content::before { inset: -8% -10%; background: linear-gradient(to bottom, transparent, rgba(5, 7, 15, 0.78) 18%, rgba(5, 7, 15, 0.78) 85%, transparent); }
   .chapter:not(.chapter-origin):not(#faq):not(.chapter-contact) .stage { padding-top: 34svh; }
   .chapter-origin .stage { justify-content: flex-end; padding-bottom: 110px; padding-top: 30svh; }
-  .content-beats { min-height: 0; gap: 40px; }
-  .js .content-beats .beat { grid-area: auto; opacity: 1; pointer-events: auto; transform: none; }
+  .content-beats { min-height: 0; align-items: end; }
   .beat-suppliers, .beat-buyers, .beat-results { max-width: none; justify-self: stretch; text-align: left; }
   .beat-results p, .beat-results .disclaimer { margin-inline: 0; }
   .services, .beat-buyers .points { grid-template-columns: 1fr; }
@@ -429,13 +430,14 @@
   }
   .chapter-origin .stage::before { top: 16svh; }
   #faq .stage::before, .chapter-contact .stage::before { top: 0; background: linear-gradient(to bottom, rgba(5, 7, 15, 0.55), rgba(5, 7, 15, 0.9) 30svh); }
-  .content { opacity: calc(1 - var(--exit, 0) * 1.6); transform: translateY(calc(var(--exit, 0) * -24px)); }
+  /* Only a fade: any script-driven movement trails the finger by a frame and reads as lag */
+  .content { opacity: calc(1 - var(--exit, 0) * 1.6); transform: none; will-change: opacity; }
   .content::before { display: none; }
 }
 
 /* ---------- Reduced motion: stable compositions ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .js .content-beats .beat { transform: none; transition: none; }
+  .js .content-beats .beat, .js .phases > .phase { transform: none; transition: none; }
   .js .chapter .wi, .js .chapter [data-rise] { transform: none !important; opacity: 1 !important; transition: none !important; }
   .content { transform: none !important; }
   .intro-play .site-header { animation: none; }
@@ -509,3 +511,130 @@
 
 /* Header without a language switch (single-language site): keep the menu button on the right */
 @media (max-width: 1080px) { .header-bar:not(:has(.lang-switch)) .nav { margin-left: auto; } }
+
+/* ==========================================================================
+   Phones (portrait): every chapter fits one screen.
+   The text sits at the bottom of a pinned screen and stays still while the camera moves;
+   it only moves when the chapter changes. Sizes are in em of .content, which scales with
+   the screen height, so short phones get slightly smaller type instead of overflowing.
+   ========================================================================== */
+@media (max-aspect-ratio: 1/1) and (max-width: 700px) {
+  .journey { --travel: 60svh; }
+  .stage, .chapter:not(.chapter-origin):not(#faq):not(.chapter-contact) .stage, .chapter-origin .stage {
+    padding: 5.2rem 2.4rem 1.1rem 1.1rem; align-items: flex-end;
+  }
+  .chapter-origin .stage { padding-bottom: 3.6rem; }
+  .stage::before { display: none; }
+  .content { font-size: clamp(13px, 2.3svh, 16px); line-height: 1.5; }
+  /* Dark backdrop that belongs to the text: the 3D stays visible above it */
+  .content::before {
+    display: block; inset: -5.5rem -2.6rem -1.2rem -1.2rem;
+    background: linear-gradient(to bottom, rgba(5, 7, 15, 0) 0, rgba(5, 7, 15, 0.82) 5.5rem, rgba(5, 7, 15, 0.9));
+  }
+  .content-beats .beat::before { display: none; }
+  .content p, .content li { font-size: 1em; }
+  .overline { font-size: 0.85em; margin-bottom: 0.7em; }
+  .journey h2 { font-size: 1.9em; margin-bottom: 0.35em; }
+  .journey h3 { font-size: 1.02em; margin-bottom: 0.15em; }
+  .journey .lead { font-size: 1em; margin-bottom: 0.9em; color: var(--text-2); }
+  .disclaimer, .fine { font-size: 0.8em; margin-top: 0.7em; }
+
+  /* 00 */
+  .hero-title { font-size: 2.85em; }
+  .eyebrow { font-size: 0.85em; margin-bottom: 1em; }
+  .hero-sub { font-size: 1.08em; margin-bottom: 1.1em; }
+  .hero-ctas { gap: 10px; margin-bottom: 1em; }
+  .hero-note { display: none; } /* said again in About; keeps the 3D logo visible above the text */
+  .hero-skip { font-size: 0.85em; margin-top: 0.5em; }
+  .explore { bottom: 0.6rem; gap: 6px; font-size: 0.8rem; }
+  .explore-line { height: 1.6rem; }
+
+  /* 01 */
+  .step { grid-template-columns: 2.1em 1fr; gap: 0.8em; padding: 0.3em 0; }
+  .step-num { width: 2.1em; height: 2.1em; font-size: 0.85em; }
+  .steps::before, .steps::after { left: calc(4px + 1.05em * 0.85 / 0.85); top: 1em; bottom: 1em; }
+  .step p { font-size: 0.92em; line-height: 1.45; color: var(--text-2); }
+
+  /* 02 */
+  .content-beats { gap: 0; }
+  .beat-suppliers .overline, .beat-suppliers .side-label { display: inline-block; margin-bottom: 0.6em; }
+  .beat-suppliers .side-label { margin-left: 0.8em; font-size: 0.85em; }
+  .beat-suppliers h2 { font-size: 1.75em; }
+  .beat-suppliers .lead { margin-bottom: 0.6em; }
+  .beat-suppliers .services li { padding-block: 0.25em; }
+  .beat-suppliers .services p { line-height: 1.4; }
+  .services, .points { gap: 0; margin-bottom: 0.9em; }
+  .services li, .points li { padding: 0.35em 0.6em 0.35em 1.3em; }
+  .services li::before, .points li::before { top: 0.75em; bottom: 0.75em; }
+  .services h3 { font-size: 1em; }
+  .services p { font-size: 0.9em; line-height: 1.45; }
+  .points li { font-size: 0.95em; padding-block: 0.45em; }
+  .beat-results h3 { font-size: 1.45em; }
+  .beat-buyers h2 { font-size: 1.75em; }
+  .beat-buyers .lead { margin-bottom: 0.5em; }
+  .beat-buyers .points li { padding-block: 0.3em; line-height: 1.4; }
+  .beat-results .pdf-link { margin-top: 0.6em; font-size: 0.9em; }
+
+  /* 03: two scenes on phones - the fees, then what the written agreement covers */
+  .js .phases { display: grid; align-items: end; }
+  .js .phases > .phase { grid-area: 1 / 1; opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity 0.45s var(--ease), transform 0.45s var(--ease); }
+  .js .phases > .phase.is-shown { opacity: 1; pointer-events: auto; transform: none; transition-delay: 0.1s; }
+  /* 03 */
+  .terms { gap: 0.6em; margin-bottom: 0.9em; }
+  .term { grid-template-columns: 2.3em 1fr; gap: 0.8em; }
+  .term-mark { width: 2.3em; height: 2.3em; font-size: 0.95em; }
+  .term p, .agreement li { font-size: 0.92em; line-height: 1.45; }
+  .agreement h3 { margin-bottom: 0.45em; }
+  .agreement ul { gap: 0.35em; padding-left: 1.4em; margin-bottom: 0.7em; }
+  .agreement li::before { left: -1.4em; }
+  .fine { color: var(--muted); }
+
+  /* 04 */
+  .markets { gap: 0; }
+  .markets li { grid-template-columns: 1.2em 1fr; gap: 0.8em; padding: 0.3em 0; }
+  .markets p { font-size: 0.92em; line-height: 1.45; color: var(--text-2); }
+
+  /* 05: photo as a small round portrait beside the name */
+  .content-person { display: block; }
+  .portrait { float: right; width: 4.6em; margin: 0.2em 0 0.4em 0.9em; }
+  .portrait-ph, .portrait img, .portrait-light { border-radius: 50%; aspect-ratio: 1; }
+  .portrait-ph svg { width: 60%; }
+  .portrait-ph span { display: none; }
+  .statement { font-size: 2em !important; }
+  .person-name { font-size: 1.1em !important; margin: 0.2em 0 0.5em; }
+  .person-text p { font-size: 0.95em; line-height: 1.5; margin-bottom: 0.7em; }
+  .facts { grid-template-columns: repeat(3, auto); gap: 0.3em 1.2em; margin-top: 0.6em; font-size: 0.88em; }
+  .facts dt { font-size: 0.85em; margin-bottom: 0.1em; }
+
+  /* 06 */
+  .faq { margin-top: 0.4em; }
+  .faq summary { padding: 0.8em 2.4em 0.8em 1.6em; font-size: 0.98em; }
+  .faq summary::after { right: 0.6em; }
+  .faq-body { padding: 0 0.8em 0.9em 1.6em; }
+  .faq-body p { font-size: 0.92em; }
+
+  /* 07 */
+  .content-contact { padding-top: 0.5rem; gap: 1.6em; }
+  .contact-intro h2 { font-size: 1.9em; }
+  .journey .direct { margin-top: 0.9em; padding-top: 0.8em; }
+  .journey .direct dl { gap: 0.35em; }
+  .journey .direct div { grid-template-columns: 5.5em 1fr; }
+  .journey .form { gap: 0.9em 1em; }
+
+  /* Reveals: shorter, so text is readable as soon as the chapter arrives */
+  .js .chapter .wi { transition-duration: 0.55s; transition-delay: calc(var(--i, 0) * 25ms); }
+  .js .chapter [data-rise] { transition-duration: 0.5s; transition-delay: calc(var(--r, 0) * 50ms + 120ms); }
+}
+/* Narrow phones (360-380px wide): headings one step smaller so lines do not wrap into an extra row */
+@media (max-aspect-ratio: 1/1) and (max-width: 380px) {
+  .hero-title { font-size: 2.5em; }
+  .journey h2, .beat-suppliers h2, .beat-buyers h2 { font-size: 1.65em; }
+  .chapter-origin .stage { padding-bottom: 3rem; }
+}
+/* Portrait tablets: photo beside the text, and a slightly smaller 3D area, so each chapter fits */
+@media (max-aspect-ratio: 1/1) and (min-width: 701px) and (max-width: 1200px) {
+  .chapter:not(.chapter-origin):not(#faq):not(.chapter-contact) .stage { padding-top: 28svh; }
+  .content-person { grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .portrait { max-width: none; }
+  .facts { grid-template-columns: repeat(3, auto); }
+}

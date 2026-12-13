@@ -31,6 +31,7 @@
     success: 0,         // timestamp of a delivered contact message
     intro: false,
     mobile: isStacked(),
+    stackBeats: SHORT_MQ.matches, // phones in landscape show chapter 02's scenes one below another
   });
   reduceMQ.addEventListener('change', (e) => { state.reduced = e.matches; });
 
@@ -110,7 +111,16 @@
       return Math.min(n - 1, j + (f > 0.5 ? 1 : 0));
     };
     const beatHome = (j, n) => j * beatInfo(n).L + HOLD / 2;
-    const beatChapters = chapters.map((ch) => (ch.dataset.beats ? { n: +ch.dataset.beats, beats: [...ch.querySelectorAll('[data-beat]')] } : null));
+    // Phones also split a few long chapters into scenes (data-phone-beats) so each scene fits the screen.
+    const PHONE_MQ = window.matchMedia('(max-aspect-ratio: 1/1) and (max-width: 700px)');
+    let beatChapters = [];
+    const computeBeats = () => {
+      beatChapters = chapters.map((ch) => {
+        const n = +(ch.dataset.beats || (PHONE_MQ.matches && ch.dataset.phoneBeats) || 0);
+        return n ? { n, beats: [...ch.querySelectorAll('[data-beat]')] } : null;
+      });
+    };
+    computeBeats();
     const flash = document.querySelector('.warp-flash');
     state.local = new Array(N).fill(0);
 
@@ -145,14 +155,25 @@
     chapters.forEach((ch) => ch.querySelectorAll('[data-rise]').forEach((el, i) => el.style.setProperty('--r', i)));
 
     /* ---------- Measuring ---------- */
-    let vh = window.innerHeight;
+    // Screen height without the phone's address bar (100svh). Mobile browsers resize the window
+    // every time the address bar slides in or out while scrolling; measuring with this stable
+    // height keeps chapters from jumping, and those resizes are ignored below.
+    const vhProbe = document.createElement('div');
+    vhProbe.setAttribute('aria-hidden', 'true');
+    vhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+    body.appendChild(vhProbe);
+    const viewH = () => vhProbe.offsetHeight || window.innerHeight;
+    let vh = viewH(), lastW = window.innerWidth;
     let M = []; // { top, readEnd, next }
     const measure = () => {
-      vh = window.innerHeight;
+      vh = viewH(); lastW = window.innerWidth;
       state.mobile = isStacked();
+      state.stackBeats = SHORT_MQ.matches;
+      computeBeats();
       M = chapters.map((ch) => {
         const stage = ch.querySelector('.stage');
-        const dwell = parseFloat(ch.dataset.dwell || '0') * vh * (state.mobile ? 0.7 : 1);
+        const phoneDwell = PHONE_MQ.matches && ch.dataset.phoneDwell;
+        const dwell = (phoneDwell ? parseFloat(phoneDwell) : parseFloat(ch.dataset.dwell || '0') * (state.mobile && !ch.dataset.beats ? 0.7 : 1)) * vh;
         ch.style.setProperty('--dwell', `${dwell}px`);
         const overflow = Math.max(0, stage.offsetHeight - vh);
         stage.style.setProperty('--stick', `${-overflow}px`);
@@ -167,7 +188,7 @@
     };
 
     /* ---------- Scroll → camera and choreography ---------- */
-    let lastChapter = -1, lastNav = null;
+    let lastChapter = -1, lastNav = null, lastSteps = -1, lastMarkets = -1;
     // Which top-menu item is active. Usually the chapter's own id, but a chapter made of scenes
     // (02: suppliers, buyers, results) shares one cinematic chapter between two menu items, so each
     // scene names its menu item in data-nav: the scene on screen (or, on phones where the scenes
@@ -176,7 +197,7 @@
       const b = beatChapters[ci];
       if (!b) return chapters[ci].id;
       let beat = b.beats[beatAt(state.local[ci], b.n)];
-      if (state.mobile) b.beats.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.5) beat = el; });
+      if (state.stackBeats) b.beats.forEach((el) => { if (el.getBoundingClientRect().top < vh * 0.5) beat = el; });
       return (beat && beat.dataset.nav) || chapters[ci].id;
     };
     const update = () => {
@@ -200,24 +221,34 @@
       M.forEach((c, j) => {
         state.local[j] = clamp((s - c.top) / Math.max(1, c.readEnd - c.top));
         const exit = j === N - 1 ? 0 : clamp((s - c.readEnd) / (0.5 * vh));
-        const content = c.stage.firstElementChild;
-        const ex = state.reduced ? Math.min(exit * 2, 1) : exit;
-        if (content) content.style.setProperty('--exit', ex);
-        c.stage.style.setProperty('--exit', ex); // the phone backdrop fades with it
+        // Only touch the page when a value changes: most frames change nothing, and writing
+        // styles on every scroll frame is what makes text stutter on phones.
+        const ex = Math.round((state.reduced ? Math.min(exit * 2, 1) : exit) * 1000) / 1000;
+        if (ex !== c.ex) {
+          c.ex = ex;
+          const content = c.stage.firstElementChild;
+          if (content) content.style.setProperty('--exit', ex);
+          c.stage.style.setProperty('--exit', ex);
+        }
         const active = s >= c.top - 0.62 * vh && s <= c.next - 0.15 * vh;
-        c.el.classList.toggle('is-active', active);
+        if (active !== c.active) { c.active = active; c.el.classList.toggle('is-active', active); }
       });
 
       // Discovery steps and market rings unfold with reading progress.
       const on = (p) => [0.02, 0.27, 0.52, 0.77].filter((t) => p >= t).length;
       const sOn = state.reduced ? 4 : on(state.local[1]);
-      steps.forEach((el, j) => el.classList.toggle('is-on', j < sOn));
-      if (stepsList) stepsList.style.setProperty('--steps', Math.max(0, (sOn - 1) / 3));
+      if (sOn !== lastSteps) {
+        lastSteps = sOn;
+        steps.forEach((el, j) => el.classList.toggle('is-on', j < sOn));
+        if (stepsList) stepsList.style.setProperty('--steps', Math.max(0, (sOn - 1) / 3));
+      }
       const mOn = state.reduced ? 4 : on(state.local[4]);
-      markets.forEach((el, j) => el.classList.toggle('is-on', j < mOn));
+      if (mOn !== lastMarkets) { lastMarkets = mOn; markets.forEach((el, j) => el.classList.toggle('is-on', j < mOn)); }
       beatChapters.forEach((b, j) => {
         if (!b) return;
         const shown = beatAt(state.local[j], b.n);
+        if (shown === b.shown) return;
+        b.shown = shown;
         b.beats.forEach((el, i) => el.classList.toggle('is-shown', i === shown));
       });
 
@@ -244,7 +275,10 @@
       if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
     }, { passive: true });
     let rt;
-    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastW && viewH() === vh) return; // address bar only: nothing moved
+      clearTimeout(rt); rt = setTimeout(measure, 120);
+    });
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(measure, 60); });
       chapters.forEach((ch) => ro.observe(ch.querySelector('.stage')));
@@ -261,7 +295,7 @@
       if (el === m.el) return { top: m.top, ci };
       // An element inside a chapter: place it under the header while the stage is pinned.
       const beat = el.closest('[data-beat]');
-      if (beat && beatChapters[ci] && !state.mobile) {
+      if (beat && beatChapters[ci] && !state.stackBeats) {
         return { top: m.top + beatHome(+beat.dataset.beat, beatChapters[ci].n) * (m.readEnd - m.top), ci };
       }
       const inStage = el.getBoundingClientRect().top - m.stage.getBoundingClientRect().top;
@@ -301,11 +335,12 @@
     }
 
     /* ---------- Keyboard focus inside a resting scene brings that scene forward ---------- */
-    beatChapters.forEach((b, ci) => {
-      if (!b) return;
-      chapters[ci].addEventListener('focusin', (e) => {
+    chapters.forEach((ch, ci) => {
+      if (!ch.querySelector('[data-beat]')) return;
+      ch.addEventListener('focusin', (e) => {
+        const b = beatChapters[ci];
         const beat = e.target.closest('[data-beat]');
-        if (!beat || beat.classList.contains('is-shown') || state.mobile) return;
+        if (!b || !beat || beat.classList.contains('is-shown') || state.stackBeats) return;
         const m = M[ci];
         window.scrollTo({ top: m.top + beatHome(+beat.dataset.beat, b.n) * (m.readEnd - m.top), behavior: 'instant' });
       });

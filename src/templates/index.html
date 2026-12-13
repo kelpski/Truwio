@@ -217,9 +217,10 @@
     </section>
 
     <!-- 03 - Alignment -->
-    <section class="chapter" id="pricing" data-chapter="3" data-dwell="0.7" aria-labelledby="pay-title">
+    <section class="chapter" id="pricing" data-chapter="3" data-dwell="0.7" data-phone-beats="2" data-phone-dwell="1.3" aria-labelledby="pay-title">
       <div class="stage">
-        <div class="content side-right">
+        <div class="content side-right phases">
+          <div class="phase" data-beat="0">
           <p class="overline" data-rise><span class="ov-num">03</span> - {{t.chapters.c3}}</p>
           <h2 id="pay-title" data-split tabindex="-1">{{t.pricing.title}}</h2>
           <p class="lead" data-rise>{{t.pricing.lead}}</p>
@@ -227,6 +228,8 @@
             <div class="term"><span class="term-mark" aria-hidden="true">%</span><div><h3>{{t.pricing.c1t}}</h3><p>{{t.pricing.c1d}}</p></div></div>
             <div class="term"><span class="term-mark amber" aria-hidden="true">+</span><div><h3>{{t.pricing.c2t}}</h3><p>{{t.pricing.c2d}}</p></div></div>
           </div>
+          </div>
+          <div class="phase" data-beat="1">
           <div class="agreement" data-rise>
             <h3>{{t.pricing.agreementTitle}}</h3>
             <ul>
@@ -237,6 +240,7 @@
             </ul>
           </div>
           <p class="fine" data-rise>{{t.pricing.note}}</p>
+          </div>
         </div>
       </div>
     </section>

@@ -613,8 +613,18 @@ export async function start({ canvas, state, globeUrl }) {
 
   /* ---------- Resize ---------- */
   let Wpx = 0, Hpx = 0, mobile = false, layoutW = 0;
-  const resize = () => {
-    Wpx = window.innerWidth; Hpx = window.innerHeight;
+  // The canvas is sized to the screen height with the address bar hidden (100lvh), so phones
+  // do not resize it - which clears the picture - every time the address bar moves.
+  const lvhProbe = document.createElement('div');
+  lvhProbe.setAttribute('aria-hidden', 'true');
+  lvhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(lvhProbe);
+  let lastSize = '';
+  const resize = (force) => {
+    const w = window.innerWidth, h = Math.max(window.innerHeight, lvhProbe.offsetHeight || 0);
+    if (force !== true && w + 'x' + h === lastSize) return;
+    lastSize = w + 'x' + h;
+    Wpx = w; Hpx = h;
     // Portrait screens up to tablet size: 3D above the text (same rule as the CSS "stacked" layout).
     mobile = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 1200px)').matches;
     // Scenes scale with the screen height (vertical field of view), so the sideways offset does too:
@@ -633,7 +643,7 @@ export async function start({ canvas, state, globeUrl }) {
     shared.uAspect.value = Wpx / Hpx;
   };
   let dprScale = 1;
-  resize();
+  resize(true);
   window.addEventListener('resize', resize);
 
   /* ---------- Frame loop ---------- */
@@ -857,7 +867,7 @@ export async function start({ canvas, state, globeUrl }) {
       slowAcc += dt; slowN++;
       if (slowN >= 90) {
         const avg = slowAcc / slowN; slowAcc = 0; slowN = 0;
-        if (avg > 0.024 && dprScale > 0.6) { dprScale *= 0.8; resize(); }
+        if (avg > 0.024 && dprScale > 0.6) { dprScale *= 0.8; resize(true); }
         else if (avg > 0.024) stars.geometry.setDrawRange(0, Math.floor(stars.geometry.attributes.position.count * 0.6));
       }
     }
