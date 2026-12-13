@@ -270,10 +270,9 @@
       }
     };
 
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); }
-    }, { passive: true });
+    // Browsers fire scroll once per frame, just before drawing, so updating here (rather than in a
+    // later animation frame) gives the 3D scene this frame's position instead of the last one.
+    window.addEventListener('scroll', update, { passive: true });
     let rt;
     window.addEventListener('resize', () => {
       if (window.innerWidth === lastW && viewH() === vh) return; // address bar only: nothing moved
