@@ -498,6 +498,7 @@ export async function start({ canvas, state, globeUrl }) {
   })();
 
   /* ---------- 04 Expansion: the globe (data loads lazily) ---------- */
+  globeGroup.visible = false; // shown once built and compiled
   scene.add(globeGroup);
   const globe = { ready: false, assemble: 0 };
   const loadGlobe = () => {
@@ -553,7 +554,10 @@ export async function start({ canvas, state, globeUrl }) {
         europe: europe.map((c, i) => ({ arc: arcBetween(RIGA, c, new Color('#9cefff'), 0.04), node: mk(...c, new Color('#9cefff'), 0.42), delay: (i % 5) * 0.06 })),
         asia: asia.map((c, i) => ({ arc: arcBetween(c, RIGA, AMBER, 0.12), node: mk(...c, AMBER, 0.6), delay: i * 0.08 })),
       };
-      Object.assign(globe, { ready: true, dots, body, rim, riga, rings, routes });
+      // Prepare the globe's graphics code in the background (no stall on the frame it first
+      // appears), and only then show it.
+      const done = () => { globeGroup.visible = true; Object.assign(globe, { ready: true, dots, body, rim, riga, rings, routes }); };
+      if (renderer.compileAsync) renderer.compileAsync(globeGroup, camera, scene).then(done, done); else done();
     }).catch(() => { globe.failed = true; });
   };
 
@@ -590,6 +594,21 @@ export async function start({ canvas, state, globeUrl }) {
     return { streamL, streamR, halfL, halfR, na, nb, flare, ring };
   })();
 
+  /* ---------- Skip drawing chapters that are faded out ----------
+     Every object stays in the scene, but a chapter whose fade is at zero is not drawn at all:
+     phones were drawing all chapters (thousands of points) on every frame. */
+  const cull = {
+    disc: [disc.research, disc.researchCore, disc.hub, ...disc.rays.map((r) => r.group), ...disc.ends, ...disc.pairs.flatMap((p) => [p.na, p.nb, p.arc.group]), disc.ring],
+    conn: [conn.sup.p, conn.sup.core, conn.buy.p, conn.buy.core, conn.main.group, ...conn.strands.map((t) => t.group)],
+    align: [align.pa.group, align.pb.group, align.pm.group, align.knot, ...align.markers],
+    trust: [trust.light, trust.core, trust.motes],
+    finale: [finale.streamL.group, finale.streamR.group, finale.halfL.group, finale.halfR.group, finale.na, finale.nb, finale.flare, finale.ring],
+  };
+  // Prepare every chapter's graphics code now, while the page loads, so hidden chapters do not
+  // stall the frame on which they first appear.
+  renderer.compile(scene, camera);
+  const show = (list, v) => { const on = v > 0.001; if (list.on === on) return; list.on = on; list.forEach((o) => { o.visible = on; }); };
+
   /* ---------- Light streaks during fast travel ---------- */
   const streaks = (() => {
     const n = tier.streaks, pos = [], end = [];
@@ -612,11 +631,27 @@ export async function start({ canvas, state, globeUrl }) {
   })();
 
   /* ---------- Resize ---------- */
-  let Wpx = 0, Hpx = 0, mobile = false;
-  const resize = () => {
-    Wpx = window.innerWidth; Hpx = window.innerHeight;
-    mobile = Wpx <= 900;
-    const dpr = Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale);
+  let Wpx = 0, Hpx = 0, mobile = false, layoutW = 0;
+  // The canvas is sized to the screen height with the address bar hidden (100lvh), so phones
+  // do not resize it - which clears the picture - every time the address bar moves.
+  const lvhProbe = document.createElement('div');
+  lvhProbe.setAttribute('aria-hidden', 'true');
+  lvhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(lvhProbe);
+  let lastSize = '';
+  const resize = (force) => {
+    const w = window.innerWidth, h = Math.max(window.innerHeight, lvhProbe.offsetHeight || 0);
+    if (force !== true && w + 'x' + h === lastSize) return;
+    lastSize = w + 'x' + h;
+    Wpx = w; Hpx = h;
+    // Portrait screens up to tablet size: 3D above the text (same rule as the CSS "stacked" layout).
+    mobile = matchMedia('(max-aspect-ratio: 1/1) and (max-width: 1200px)').matches;
+    // Scenes scale with the screen height (vertical field of view), so the sideways offset does too:
+    // on ultrawide screens it is measured as if the screen were 16:9, keeping each scene beside its text.
+    layoutW = Math.min(Wpx, Hpx * 16 / 9);
+    // Pixel budget: very large canvases (4K, 5K) render at a lower internal resolution.
+    const budget = Math.sqrt(4.5e6 / (Wpx * Hpx));
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale, budget));
     renderer.setPixelRatio(dpr);
     renderer.setSize(Wpx, Hpx, false);
     camera.aspect = Wpx / Hpx;
@@ -627,7 +662,7 @@ export async function start({ canvas, state, globeUrl }) {
     shared.uAspect.value = Wpx / Hpx;
   };
   let dprScale = 1;
-  resize();
+  resize(true);
   window.addEventListener('resize', resize);
 
   /* ---------- Frame loop ---------- */
@@ -635,6 +670,9 @@ export async function start({ canvas, state, globeUrl }) {
   let last = performance.now(), t0 = last, running = true, raf = 0;
   let roll = 0, vel = 0, par = { x: 0, y: 0 };
   let successAt = 0, frames = 0, slowAcc = 0, slowN = 0;
+  // Pause after 3 minutes without input (1 minute with reduced motion, where nothing animates anyway).
+  const IDLE_MS = state.reduced ? 60e3 : 180e3;
+  let lastInput = performance.now(), idleSince = 0;
   // Play the logo intro only if the page has just opened (otherwise show the finished state).
   const introStart = state.intro && performance.now() < 2600 ? performance.now() : -1e9;
   const tmp = V(0, 0, 0), fwd = V(0, 0, 0), right = V(0, 0, 0), upv = V(0, 1, 0);
@@ -694,7 +732,7 @@ export async function start({ canvas, state, globeUrl }) {
     camera.rotateZ(roll);
     // Composition: shift the frame so the chapter's visual sits beside the text.
     const side = sideAt(kp) * (mobile ? 0.12 : 1) * ipos;
-    camera.setViewOffset(Wpx, Hpx, -side * 0.2 * Wpx, mobile ? 0.16 * Hpx * ipos : 0, Wpx, Hpx);
+    camera.setViewOffset(Wpx, Hpx, -side * 0.2 * layoutW, mobile ? 0.16 * Hpx * ipos : 0, Wpx, Hpx);
 
     // --- Global atmosphere ---
     const trustW = weightNear(k, 10.5, 1.6), clarityW = weightNear(k, 12.5, 1.4);
@@ -731,6 +769,7 @@ export async function start({ canvas, state, globeUrl }) {
     {
       const L = state.local[1] || 0;
       const vis = clamp((k - 0.8) / 0.8) * (1 - clamp((k - 4.5) / 1));
+      show(cull.disc, vis);
       const st = [0.02, 0.27, 0.52, 0.77].map((t) => (reduced ? (k >= 2 ? 1 : 0) : ramp(L, t, t + 0.16)));
       disc.research.material.uniforms.uMix.value = Math.max(st[0], reduced ? 1 : 0);
       disc.research.material.uniforms.uAlpha.value = vis;
@@ -752,6 +791,7 @@ export async function start({ canvas, state, globeUrl }) {
     // --- 02 Connection ---
     {
       const vis = clamp((k - 2.6) / 0.9) * (1 - clamp((k - 6.6) / 1));
+      show(cull.conn, vis);
       const form = reduced ? (k >= 4 ? 1 : 0) : clamp((k - 3.5) / 1.4);
       const B = conn.boost;
       ['research', 'buyers', 'intro', 'support'].forEach((key) => { B[key] = MathUtils.lerp(B[key], state.focus === key ? 1 : 0, 0.08); });
@@ -774,6 +814,7 @@ export async function start({ canvas, state, globeUrl }) {
     // --- 03 Alignment ---
     {
       const vis = clamp((k - 4.8) / 1) * (1 - clamp((k - 8.2) / 1));
+      show(cull.align, vis);
       const f = reduced ? (k >= 6 ? 1 : 0) : clamp((k - 5.5) / 1.2);
       const L = reduced ? 1 : (state.local[3] || 0);
       align.pa.u.uDraw.value = align.pb.u.uDraw.value = smooth(f);
@@ -787,6 +828,7 @@ export async function start({ canvas, state, globeUrl }) {
     if (!globe.loading && k > 3.5) loadGlobe();
     if (globe.ready) {
       const vis = clamp((k - 6.4) / 1) * (1 - clamp((k - 10.4) / 1.2));
+      globeGroup.visible = vis > 0.001;
       const a = reduced ? (k >= 8 ? 1 : 0) : clamp((k - 6.6) / 1.4);
       const L = reduced ? 1 : (state.local[4] || 0);
       globe.dots.material.uniforms.uMix.value = a;
@@ -813,6 +855,7 @@ export async function start({ canvas, state, globeUrl }) {
     // --- 05 Trust ---
     {
       const w = weightNear(k, 10.4, 1.8);
+      show(cull.trust, w);
       trust.light.material.opacity = 0.55 * w;
       trust.core.material.opacity = 0.8 * w;
       trust.motes.material.uniforms.uAlpha.value = w;
@@ -822,6 +865,7 @@ export async function start({ canvas, state, globeUrl }) {
     {
       const f = reduced ? (k >= 14 ? 1 : 0) : clamp((k - 12.4) / 1.45);
       const vis = clamp((k - 11.8) / 1);
+      show(cull.finale, vis);
       finale.streamL.u.uDraw.value = finale.streamR.u.uDraw.value = smooth(f);
       [finale.streamL, finale.streamR].forEach((t) => { t.u.uIntensity.value = vis; });
       const form = smooth((f - 0.7) / 0.3);
@@ -848,19 +892,42 @@ export async function start({ canvas, state, globeUrl }) {
       slowAcc += dt; slowN++;
       if (slowN >= 90) {
         const avg = slowAcc / slowN; slowAcc = 0; slowN = 0;
-        if (avg > 0.024 && dprScale > 0.6) { dprScale *= 0.8; resize(); }
+        if (avg > 0.024 && dprScale > 0.6) { dprScale *= 0.8; resize(true); }
         else if (avg > 0.024) stars.geometry.setDrawRange(0, Math.floor(stars.geometry.attributes.position.count * 0.6));
       }
+    }
+    // Idle pause: after a few minutes with no input and the camera at rest, stop drawing
+    // (saves battery and CPU). Any input brings it back; the picture is unchanged meanwhile.
+    if (now - lastInput > IDLE_MS && kS === kT && (!successAt || (now - successAt) / 1000 > 6)) {
+      idleSince = now; return;
     }
     if (running) raf = requestAnimationFrame(frame);
   };
 
+  const wake = () => {
+    lastInput = performance.now();
+    if (idleSince) { t0 += lastInput - idleSince; idleSince = 0; }
+    if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  };
+  for (const ev of ['scroll', 'wheel', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'resize', 'focusin', 'hashchange'])
+    window.addEventListener(ev, wake, { passive: true, capture: true });
+  state.wake = wake;
+
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
-    if (running && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    if (running) wake();
   });
+  // Load the globe early, but only while nobody is scrolling or touching the page, so the work
+  // never lands in the middle of a scroll (it used to start at 3.5 s, right when most visitors
+  // scroll from the hero to chapter 01, and showed as a hitch).
+  const loadWhenIdle = () => {
+    if (globe.loading) return;
+    if (performance.now() - lastInput < 900) { setTimeout(loadWhenIdle, 600); return; }
+    if (window.requestIdleCallback) requestIdleCallback(() => { if (performance.now() - lastInput < 900) loadWhenIdle(); else loadGlobe(); }, { timeout: 1500 });
+    else loadGlobe();
+  };
   if (globeUrl && (state.k > 3.5 || location.hash === '#markets')) loadGlobe();
-  else setTimeout(loadGlobe, 3500);
+  else if (globeUrl) setTimeout(loadWhenIdle, 3500);
 
   await new Promise((resolve) => { raf = requestAnimationFrame((n) => { frame(n); resolve(); }); });
 }

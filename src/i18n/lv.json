@@ -36,7 +36,10 @@
     "ctaContact": "Sazināties",
     "note": "Viena cilvēka pakalpojums ar personisku pieeju - jūs sadarbojaties tieši ar to, kurš dara darbu.",
     "scroll": "Ritiniet, lai uzzinātu vairāk",
-    "explore": "Izpētiet ceļu"
+    "explore": "Izpētiet ceļu",
+    "skip": "Izlaist ceļu:",
+    "skipLabel": "Izlaist ceļu",
+    "skipContact": "Kontakti"
   },
   "how": {
     "kicker": "Process",
@@ -67,7 +70,9 @@
     "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenoved pie darījuma, komisija nav jāmaksā - jūs maksājat tikai ikmēneša maksu, ja par to iepriekš vienojāmies.",
     "cta": "Pārrunāt jūsu produktu",
     "disclaimer": "Vizualizācija ir ilustratīva. Tā neattēlo reālus klientus, darījumus vai partnerus.",
-    "servicesLabel": "Ko saņem piegādātāji"
+    "servicesLabel": "Ko saņem piegādātāji",
+    "pdf": "Lejupielādēt vienas lapas pārskatu",
+    "pdfMeta": "PDF, 185 KB"
   },
   "buyers": {
     "kicker": "Pircējiem",
@@ -112,8 +117,8 @@
   "about": {
     "kicker": "Par mani",
     "title": "Truwio vada Kristofers Ķelpis",
-    "bio": "Kristofers dzīvo Rīgā un mācās Ogres Valsts ģimnāzijā inženierzinātņu virzienā. Viņš izveidoja Truwio, jo daudzi labi produkti tā arī nenonāk līdz veikaliem, restorāniem un uzņēmumiem, kuriem tie noderētu - vienkārši tāpēc, ka neviens tos neiepazīstina. Truwio ir viņa veids, kā būt šim savienojošajam posmam: rūpīga izpēte, godīga saziņa un darbs līdz darījuma noslēgšanai.",
-    "personal": "Truwio ir viena cilvēka pakalpojums. Jūs sadarbojaties tieši ar mani - no pirmās sarunas līdz noslēgtam darījumam, bez starpniekiem un klientu menedžeriem.",
+    "bio": "Truwio izveidoju, jo daudzi labi produkti nekad nenonāk līdz veikaliem, restorāniem un uzņēmumiem, kuriem tie noderētu - nevis tāpēc, ka produkts būtu slikts, bet tāpēc, ka neviens nav uzņēmies iepazīstināšanu. Truwio ir šī saikne: es izpētu jūsu tirgu, pats runāju ar pircējiem un esmu ar abām pusēm līdz darījuma noslēgšanai.",
+    "personal": "Tas ir viena cilvēka pakalpojums - apzināti. Jūs sadarbojaties tieši ar mani no pirmās sarunas līdz parakstītam pasūtījumam - bez starpniekiem, bez kontu vadītājiem un bez solījumiem, kurus nevaru izpildīt.",
     "photoAlt": "Kristofera Ķelpja fotoattēls",
     "photoPh": "[[FOTO]]",
     "f1k": "Atrašanās vieta",
@@ -173,7 +178,13 @@
     "headline": "Jūsu nākamais tirgus sākas ar vienu savienojumu.",
     "connected": "Savienojums izveidots.",
     "notice": "Šos datus izmantoju tikai, lai atbildētu uz jūsu jautājumu un, ja vēlaties, pārrunātu sadarbību. Jūsu ziņa tiek nogādāta manā e-pastā ar Formspree (ASV) starpniecību. Nav jaunumu vēstuļu un nav izsekošanas. Sīkāk: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privātuma politika</a> (atveras jaunā cilnē).",
-    "noticeHint": "Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju."
+    "noticeHint": "Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju.",
+    "bookingLabel": "Zvans",
+    "bookingLink": "Pieteikt 20 minūšu sarunu",
+    "bookingNewTab": "(atveras jaunā cilnē)",
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> apstrādā sarunu pieteikumus, kas veikti ar pieteikšanās saiti. Piesakoties tas saņem jūsu tur ievadītos datus un darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: rezervēšanas pakalpojuma sniedzējs, tā atrašanās vieta un datu apstrādes noteikumi]]</li>",
+    "pdfLabel": "Pārskats",
+    "pdfLink": "Vienas lapas pārskats piegādātājiem"
   },
   "footer": {
     "tagline": "Uzticami kontakti jauniem tirgiem",
@@ -184,8 +195,6 @@
     "privacy": "Privātuma politika",
     "cookies": "Nav sīkdatņu vai izsekošanas. Fonti un visi pārējie faili tiek ielādēti no šīs vietnes.",
     "rights": "Visas tiesības aizsargātas.",
-    "status": "Statuss",
-    "statusValue": "Pašnodarbinātais [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā (VID)]]",
     "vat": "PVN reģ. nr.",
     "tradingAs": "Truwio ir zīmols, ar kuru darbojas {{c.legalName}}.",
     "legalPages": "Juridiskā informācija",

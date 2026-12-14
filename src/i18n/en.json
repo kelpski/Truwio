@@ -36,7 +36,10 @@
     "ctaContact": "Get in touch",
     "note": "A one-person service with a personal approach - you deal directly with the person doing the work.",
     "scroll": "Scroll to learn more",
-    "explore": "Explore the journey"
+    "explore": "Explore the journey",
+    "skip": "Skip the journey:",
+    "skipLabel": "Skip the journey",
+    "skipContact": "Contact"
   },
   "how": {
     "kicker": "Process",
@@ -67,7 +70,9 @@
     "resultsText": "Truwio earns mainly through commission or a success fee on deals that come from its introductions. If no deal comes from the work, no commission is due - you pay only a retainer, if one was agreed in advance.",
     "cta": "Discuss your product",
     "disclaimer": "The visualisation is illustrative. It does not show real clients, deals or partners.",
-    "servicesLabel": "What suppliers get"
+    "servicesLabel": "What suppliers get",
+    "pdf": "Download the one-page overview",
+    "pdfMeta": "PDF, 185 KB"
   },
   "buyers": {
     "kicker": "For buyers",
@@ -112,8 +117,8 @@
   "about": {
     "kicker": "About",
     "title": "Truwio is run by Kristofers Ķelpis",
-    "bio": "Kristofers is based in Riga and studies engineering at Ogres Valsts ģimnāzija. He started Truwio because many good products never reach the shops, restaurants and companies that would want them - simply because nobody makes the introduction. Truwio is his way of being that link: careful research, honest communication and follow-through until the deal is done.",
-    "personal": "Truwio is a one-person service. You deal with me directly, from the first call to the closed deal - no hand-offs, no account managers.",
+    "bio": "I started Truwio because many good products never reach the shops, restaurants and companies that would want them - not because the product is wrong, but because nobody makes the introduction. Truwio is that link: I research your market, talk to buyers myself and stay with both sides until the deal is done.",
+    "personal": "It is a one-person service, on purpose. You deal with me directly, from the first call to the signed order - no hand-offs, no account managers, and no promises I cannot keep.",
     "photoAlt": "Photo of Kristofers Ķelpis",
     "photoPh": "[[PHOTO]]",
     "f1k": "Based in",
@@ -173,7 +178,13 @@
     "headline": "Your next market starts with a connection.",
     "connected": "Connection made.",
     "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",
-    "noticeHint": "Please do not include confidential or sensitive personal information."
+    "noticeHint": "Please do not include confidential or sensitive personal information.",
+    "bookingLabel": "Call",
+    "bookingLink": "Book a 20-minute call",
+    "bookingNewTab": "(opens in a new tab)",
+    "bookingPrivacy": "<li><strong>{{provider}}</strong> handles call bookings made through the booking link. When you book, it receives the details you enter there and acts as a processor for Truwio. [[CONFIRM: booking provider, its location and data processing terms]]</li>",
+    "pdfLabel": "Overview",
+    "pdfLink": "One-page overview for suppliers"
   },
   "footer": {
     "tagline": "Trusted introductions to new markets",
@@ -184,8 +195,6 @@
     "privacy": "Privacy Policy",
     "cookies": "No cookies or tracking. Fonts and all other files are served from this website.",
     "rights": "All rights reserved.",
-    "status": "Status",
-    "statusValue": "Self-employed [[CONFIRM: registered with the State Revenue Service (VID)]]",
     "vat": "VAT no.",
     "tradingAs": "Truwio is the trading name of {{c.legalName}}.",
     "legalPages": "Legal information",

@@ -10,7 +10,7 @@
   },
   "docs": {
     "privacy": {
-      "slug": "privacy.html",
+      "slug": "privacy/",
       "nav": "Privātuma politika",
       "title": "Privātuma politika",
       "description": "Kā Truwio vāc, izmanto un aizsargā personas datus, uz kādiem tiesiskajiem pamatiem tas notiek un kādas tiesības jums ir saskaņā ar VDAR.",
@@ -29,7 +29,7 @@
         {
           "id": "data",
           "title": "3. Kādi dati tiek apstrādāti un no kurienes tie iegūti",
-          "html": "<p><strong>a) Jautājumi.</strong> Ja izmantojat kontaktformu vai rakstāt e-pastu: jūsu vārds, uzņēmums (pēc izvēles), e-pasta adrese, vai esat piegādātājs vai pircējs, ziņa, lapas valoda, datums un laiks. Avots: jūs.</p><p><strong>b) Biznesa kontakti uzrunāšanai.</strong> Lai atrastu potenciālos pircējus piegādātājam (vai piegādātājus pircējam), Truwio vāc atbilstošu uzņēmumu darbinieku biznesa kontaktinformāciju: vārdu, amatu, uzņēmumu, darba e-pastu, darba tālruni un publisko avotu, kurā tā atrasta. Avoti: uzņēmumu tīmekļa vietnes, publiskie komercreģistri, nozaru katalogi un izstāžu dalībnieku saraksti, profesionālie tīkli, piemēram, LinkedIn (skatīti manuāli, nevis automātiski vākti), kā arī pašu cilvēku vai viņu kolēģu ieteikumi.</p><p><strong>c) Klienti un iepazīstinātās puses.</strong> Par piegādātājiem un pircējiem, ar kuriem Truwio sadarbojas: kontaktpersonu vārdi un biznesa kontaktinformācija, sarakste, iepazīstināšanas ieraksti (kurš ar kuru un kad tika iepazīstināts) un informācija, kas vajadzīga līgumiem, rēķiniem un komisijas aprēķinam. Avoti: jūs, jūsu uzņēmums un otra iepazīstināšanas puse.</p><p><strong>d) Vietnes apmeklējumi.</strong> Vietne tiek mitināta GitHub Pages. Apmeklējuma laikā mitināšanas pakalpojuma sniedzējs GitHub var reģistrēt tehniskus datus, piemēram, IP adresi, pārlūku un pieprasījuma laiku, lai nodrošinātu un aizsargātu vietni. Truwio šos žurnālus nesaņem un neanalizē. [[APSTIPRINĀT: atjaunināt šo rindkopu, ja vietne tiek pārcelta pie cita mitinātāja]]</p><p>Lūdzu, nesūtiet ar kontaktformu īpašu kategoriju datus (piemēram, veselības datus) vai konfidenciālu informāciju.</p>"
+          "html": "<p><strong>a) Jautājumi.</strong> Ja izmantojat kontaktformu vai rakstāt e-pastu: jūsu vārds, uzņēmums (pēc izvēles), e-pasta adrese, vai esat piegādātājs vai pircējs, ziņa, datums un laiks. Avots: jūs.</p><p><strong>b) Biznesa kontakti uzrunāšanai.</strong> Lai atrastu potenciālos pircējus piegādātājam (vai piegādātājus pircējam), Truwio vāc atbilstošu uzņēmumu darbinieku biznesa kontaktinformāciju: vārdu, amatu, uzņēmumu, darba e-pastu, darba tālruni un publisko avotu, kurā tā atrasta. Avoti: uzņēmumu tīmekļa vietnes, publiskie komercreģistri, nozaru katalogi un izstāžu dalībnieku saraksti, profesionālie tīkli, piemēram, LinkedIn (skatīti manuāli, nevis automātiski vākti), kā arī pašu cilvēku vai viņu kolēģu ieteikumi.</p><p><strong>c) Klienti un iepazīstinātās puses.</strong> Par piegādātājiem un pircējiem, ar kuriem Truwio sadarbojas: kontaktpersonu vārdi un biznesa kontaktinformācija, sarakste, iepazīstināšanas ieraksti (kurš ar kuru un kad tika iepazīstināts) un informācija, kas vajadzīga līgumiem, rēķiniem un komisijas aprēķinam. Avoti: jūs, jūsu uzņēmums un otra iepazīstināšanas puse.</p><p><strong>d) Vietnes apmeklējumi.</strong> Vietne tiek mitināta GitHub Pages. Apmeklējuma laikā mitināšanas pakalpojuma sniedzējs GitHub var reģistrēt tehniskus datus, piemēram, IP adresi, pārlūku un pieprasījuma laiku, lai nodrošinātu un aizsargātu vietni. Truwio šos žurnālus nesaņem un neanalizē. [[APSTIPRINĀT: atjaunināt šo rindkopu, ja vietne tiek pārcelta pie cita mitinātāja]]</p><p>Lūdzu, nesūtiet ar kontaktformu īpašu kategoriju datus (piemēram, veselības datus) vai konfidenciālu informāciju.</p>"
         },
         {
           "id": "purposes",
@@ -49,7 +49,7 @@
         {
           "id": "recipients",
           "title": "7. Kas saņem jūsu datus",
-          "html": "<p>Personas dati tiek nodoti tikai tad, kad tas nepieciešams:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., ASV) saņem kontaktformas ziņas un pārsūta tās uz Truwio e-pastu. Tas darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: pieņemti Formspree datu apstrādes noteikumi]]</li><li><strong>Google</strong> nodrošina Truwio e-pastu (Gmail). [[APSTIPRINĀT: Google Workspace (apstrādātājs saskaņā ar Google datu apstrādes noteikumiem) vai bezmaksas Gmail konts]]</li><li><strong>GitHub</strong> (GitHub, Inc., ASV) mitina vietni un glabā tās pirmkodu. Jūsu personas dati pirmkodā netiek glabāti. [[APSTIPRINĀT: atjaunināt, ja mainās mitinātājs]]</li><li><strong>Piegādātāji un pircēji</strong>, kas piedalās iepazīstināšanā, saņem tai nepieciešamo kontaktinformāciju; turpmāk viņi šos datus apstrādā kā patstāvīgi pārziņi.</li><li><strong>Iestādes un tiesas</strong>, ja to prasa likums.</li></ul><p>Truwio nepārdod personas datus un nenodod tos citu tirgvedībai.</p>"
+          "html": "<p>Personas dati tiek nodoti tikai tad, kad tas nepieciešams:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., ASV) saņem kontaktformas ziņas un pārsūta tās uz Truwio e-pastu. Tas darbojas kā Truwio apstrādātājs. [[APSTIPRINĀT: pieņemti Formspree datu apstrādes noteikumi]]</li><li><strong>Google</strong> nodrošina Truwio e-pastu (Gmail). [[APSTIPRINĀT: Google Workspace (apstrādātājs saskaņā ar Google datu apstrādes noteikumiem) vai bezmaksas Gmail konts]]</li><li><strong>GitHub</strong> (GitHub, Inc., ASV) mitina vietni un glabā tās pirmkodu. Jūsu personas dati pirmkodā netiek glabāti. [[APSTIPRINĀT: atjaunināt, ja mainās mitinātājs]]</li>{{c.bookingPrivacyHtml}}<li><strong>Piegādātāji un pircēji</strong>, kas piedalās iepazīstināšanā, saņem tai nepieciešamo kontaktinformāciju; turpmāk viņi šos datus apstrādā kā patstāvīgi pārziņi.</li><li><strong>Iestādes un tiesas</strong>, ja to prasa likums.</li></ul><p>Truwio nepārdod personas datus un nenodod tos citu tirgvedībai.</p>"
         },
         {
           "id": "transfers",
@@ -94,7 +94,7 @@
       ]
     },
     "terms": {
-      "slug": "terms.html",
+      "slug": "terms/",
       "nav": "Lietošanas noteikumi",
       "title": "Lietošanas noteikumi",
       "description": "Noteikumi, kas attiecas uz Truwio vietnes lietošanu, tostarp Truwio pakalpojumu būtība, atbildības ierobežojumi un piemērojamie tiesību akti.",
@@ -168,7 +168,7 @@
         {
           "id": "general",
           "title": "14. Vispārīgie noteikumi",
-          "html": "<p>Ja kāds šo noteikumu punkts tiek atzīts par spēkā neesošu vai neizpildāmu, pārējie punkti paliek spēkā. Noteikumi publicēti angļu un latviešu valodā; abām versijām paredzēta vienāda nozīme. [[APSTIPRINĀT: valodu noteikumu pārbaudījis Latvijas jurists]] Truwio var atjaunināt šos noteikumus; uz vietnes lietošanu attiecas versija un spēkā stāšanās datums, kas norādīti lapas augšpusē.</p>"
+          "html": "<p>Ja kāds šo noteikumu punkts tiek atzīts par spēkā neesošu vai neizpildāmu, pārējie punkti paliek spēkā. Noteikumi publicēti angļu valodā. Truwio var atjaunināt šos noteikumus; uz vietnes lietošanu attiecas versija un spēkā stāšanās datums, kas norādīti lapas augšpusē.</p>"
         },
         {
           "id": "contact",
@@ -178,7 +178,7 @@
       ]
     },
     "notice": {
-      "slug": "legal-notice.html",
+      "slug": "legal-notice/",
       "nav": "Rekvizīti",
       "title": "Rekvizīti",
       "description": "Informācija par Truwio vietnes uzturētāju, kas sniegta saskaņā ar Informācijas sabiedrības pakalpojumu likumu.",
@@ -187,7 +187,7 @@
         {
           "id": "provider",
           "title": "Pakalpojuma sniedzējs",
-          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Fiziska persona, kas veic saimniecisko darbību (pašnodarbinātais), nav reģistrēta Komercreģistrā. [[APSTIPRINĀT: reģistrēts Valsts ieņēmumu dienestā kā saimnieciskās darbības veicējs]]</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>"
+          "html": "<dl class=\"legal-dl\"><div><dt>Vārds, uzvārds</dt><dd>{{c.legalName}}</dd></div><div><dt>Darbības nosaukums</dt><dd>Truwio</dd></div><div><dt>Juridiskais statuss</dt><dd>Privātpersona (fiziska persona), nav reģistrēta Komercreģistrā.</dd></div><div><dt>Deklarētā adrese</dt><dd>{{c.address}}, Latvija</dd></div><div><dt>Valsts</dt><dd>Latvijas Republika</dd></div><div><dt>E-pasts</dt><dd>{{c.emailHtml}}</dd></div><div><dt>PVN</dt><dd>{{c.vatText}}</dd></div></dl>"
         },
         {
           "id": "activity",
@@ -202,7 +202,7 @@
       ]
     },
     "accessibility": {
-      "slug": "accessibility.html",
+      "slug": "accessibility/",
       "nav": "Piekļūstamība",
       "title": "Piekļūstamības paziņojums",
       "description": "Truwio vietnes pašreizējā piekļūstamība, zināmie ierobežojumi un kā ziņot par problēmu.",
@@ -236,7 +236,7 @@
       ]
     },
     "licences": {
-      "slug": "licences.html",
+      "slug": "licences/",
       "nav": "Trešo pušu licences",
       "title": "Trešo pušu licences",
       "description": "Truwio vietnē izmantotā atvērtā koda programmatūra, fonti un dati un to licences.",

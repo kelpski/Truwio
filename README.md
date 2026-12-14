@@ -19,7 +19,7 @@ build.mjs               Builds the site into docs/
 docs/                   Built site: deploy this folder
 ```
 
-The English pages are built at `/` and `/privacy.html`. The Latvian pages are built at `/lv/` and `/lv/privacy.html`. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
+The site is currently published in **English only**. The Latvian texts stay in `src/i18n/lv.json` and `src/legal/lv.json`, and are still checked against the English ones; to publish them again, set `"languages": ["en", "lv"]` in `site.config.json` (pages then appear at `/lv/`, with the language switch and hreflang links). English pages are built at `/` and in folders such as `/privacy/`. A `404.html` page and `_redirects` (old `.html` addresses) are generated too. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
 
 ## Edit and rebuild
 
@@ -69,6 +69,7 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 - `email`, `linkedin`
 - `legalName`, `regNumber`, `address`
 - `formEndpoint`: the URL that receives the contact form (a form service such as Formspree or Basin, or your own endpoint). The form sends a normal POST request with the header `Accept: application/json`. Until you set it, the form opens the visitor's email app addressed to `email`.
+- `bookingUrl` and `bookingProvider`: optional "Book a call" link (for example a Cal.com or Calendly page; must start with `https://`). While `bookingUrl` is empty, nothing is shown. Once set, a "Book a 20-minute call" link appears under "Or contact directly", opening in a new tab, and the Privacy Policy's recipients list gains a line naming `bookingProvider`. That is a change to the Privacy Policy, so also update `legalUpdatedDate`, raise `legalVersion`, add a row to the version history in `LEGAL-COMPLIANCE.md`, and replace the `[[CONFIRM]]` note after checking the provider's data processing terms.
 
 **Text (en.json and lv.json)**
 - `buyers.p4`, `faq.a1`: confirm that buyers pay nothing, then remove the marker.
@@ -98,3 +99,7 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 
 - **GitHub Pages:** Settings → Pages → Branch `main`, folder `/docs`.
 - **Netlify / Cloudflare Pages:** build command `npm install && node build.mjs`, output directory `docs`.
+
+## Supplier overview PDF
+
+`src/assets/docs/truwio-supplier-overview.pdf` is the one-page A4 overview linked from the Suppliers chapter and the contact section. Its text lives in `tools/supplier-pdf/overview.html`; contact details come from `site.config.json`. After changing either, regenerate it with `node tools/make-supplier-pdf.mjs` (needs Playwright with Chromium). The script refuses to write the file if the content no longer fits on one page. If the file size changes noticeably, update `suppliers.pdfMeta` in `src/i18n/*.json`.

@@ -10,7 +10,7 @@
   },
   "docs": {
     "privacy": {
-      "slug": "privacy.html",
+      "slug": "privacy/",
       "nav": "Privacy Policy",
       "title": "Privacy Policy",
       "description": "How Truwio collects, uses and protects personal data, the legal bases it relies on, and the rights you have under the GDPR.",
@@ -29,7 +29,7 @@
         {
           "id": "data",
           "title": "3. What data is processed and where it comes from",
-          "html": "<p><strong>a) Enquiries.</strong> When you use the contact form or write by email: your name, company (optional), email address, whether you are a supplier or a buyer, your message, the language of the page, and the date and time. Source: you.</p><p><strong>b) Business contacts for outreach.</strong> To find potential buyers for a supplier (or suppliers for a buyer), Truwio collects business contact details of people at relevant companies: name, job title, company, work email address, work phone number and the public source where they were found. Sources: company websites, public business registers, trade directories and trade-fair listings, professional networks such as LinkedIn (viewed manually, not scraped), and introductions by the person themselves or their colleagues.</p><p><strong>c) Clients and introduced parties.</strong> For suppliers and buyers Truwio works with: contact persons' names and business contact details, correspondence, records of introductions (who was introduced to whom, and when), and the information needed for agreements, invoicing and commission calculation. Sources: you, your company, and the other party to an introduction.</p><p><strong>d) Website visits.</strong> The website is hosted on GitHub Pages. When you visit it, the hosting provider GitHub may log technical data such as your IP address, browser and time of the request, to deliver the site and protect it. Truwio does not receive or analyse these logs. [[CONFIRM: update this paragraph if the website moves to another host]]</p><p>Please do not send special categories of data (such as health data) or confidential information through the contact form.</p>"
+          "html": "<p><strong>a) Enquiries.</strong> When you use the contact form or write by email: your name, company (optional), email address, whether you are a supplier or a buyer, your message, and the date and time. Source: you.</p><p><strong>b) Business contacts for outreach.</strong> To find potential buyers for a supplier (or suppliers for a buyer), Truwio collects business contact details of people at relevant companies: name, job title, company, work email address, work phone number and the public source where they were found. Sources: company websites, public business registers, trade directories and trade-fair listings, professional networks such as LinkedIn (viewed manually, not scraped), and introductions by the person themselves or their colleagues.</p><p><strong>c) Clients and introduced parties.</strong> For suppliers and buyers Truwio works with: contact persons' names and business contact details, correspondence, records of introductions (who was introduced to whom, and when), and the information needed for agreements, invoicing and commission calculation. Sources: you, your company, and the other party to an introduction.</p><p><strong>d) Website visits.</strong> The website is hosted on GitHub Pages. When you visit it, the hosting provider GitHub may log technical data such as your IP address, browser and time of the request, to deliver the site and protect it. Truwio does not receive or analyse these logs. [[CONFIRM: update this paragraph if the website moves to another host]]</p><p>Please do not send special categories of data (such as health data) or confidential information through the contact form.</p>"
         },
         {
           "id": "purposes",
@@ -49,7 +49,7 @@
         {
           "id": "recipients",
           "title": "7. Who receives your data",
-          "html": "<p>Personal data is shared only where needed:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., USA) receives contact form submissions and forwards them to Truwio's email. It acts as a processor for Truwio. [[CONFIRM: Formspree data processing terms accepted]]</li><li><strong>Google</strong> provides Truwio's email (Gmail). [[CONFIRM: Google Workspace (processor under Google's data processing terms) or a free Gmail account]]</li><li><strong>GitHub</strong> (GitHub, Inc., USA) hosts the website and stores the website's source code. Your personal data is not stored in the source code. [[CONFIRM: update if the host changes]]</li><li><strong>Suppliers and buyers</strong> taking part in an introduction receive the contact details needed for it; they then act as independent controllers of the data.</li><li><strong>Authorities and courts</strong>, where the law requires it.</li></ul><p>Truwio does not sell personal data and does not share it for others' marketing.</p>"
+          "html": "<p>Personal data is shared only where needed:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., USA) receives contact form submissions and forwards them to Truwio's email. It acts as a processor for Truwio. [[CONFIRM: Formspree data processing terms accepted]]</li><li><strong>Google</strong> provides Truwio's email (Gmail). [[CONFIRM: Google Workspace (processor under Google's data processing terms) or a free Gmail account]]</li><li><strong>GitHub</strong> (GitHub, Inc., USA) hosts the website and stores the website's source code. Your personal data is not stored in the source code. [[CONFIRM: update if the host changes]]</li>{{c.bookingPrivacyHtml}}<li><strong>Suppliers and buyers</strong> taking part in an introduction receive the contact details needed for it; they then act as independent controllers of the data.</li><li><strong>Authorities and courts</strong>, where the law requires it.</li></ul><p>Truwio does not sell personal data and does not share it for others' marketing.</p>"
         },
         {
           "id": "transfers",
@@ -94,7 +94,7 @@
       ]
     },
     "terms": {
-      "slug": "terms.html",
+      "slug": "terms/",
       "nav": "Terms of Use",
       "title": "Terms of Use",
       "description": "The terms that apply to using the Truwio website, including the nature of Truwio's services, limits of liability and governing law.",
@@ -168,7 +168,7 @@
         {
           "id": "general",
           "title": "14. General",
-          "html": "<p>If any provision of these terms is found invalid or unenforceable, the remaining provisions remain in effect. These terms are published in English and Latvian; both versions are intended to have the same meaning. [[CONFIRM: language clause reviewed by a Latvian lawyer]] Truwio may update these terms; the version and effective date at the top of this page apply to your use from that date.</p>"
+          "html": "<p>If any provision of these terms is found invalid or unenforceable, the remaining provisions remain in effect. These terms are published in English. Truwio may update these terms; the version and effective date at the top of this page apply to your use from that date.</p>"
         },
         {
           "id": "contact",
@@ -178,7 +178,7 @@
       ]
     },
     "notice": {
-      "slug": "legal-notice.html",
+      "slug": "legal-notice/",
       "nav": "Legal notice",
       "title": "Legal notice",
       "description": "Business information about the operator of the Truwio website, as required by the Latvian Law on Information Society Services.",
@@ -187,7 +187,7 @@
         {
           "id": "provider",
           "title": "Service provider",
-          "html": "<dl class=\"legal-dl\"><div><dt>Name</dt><dd>{{c.legalName}}</dd></div><div><dt>Trading name</dt><dd>Truwio</dd></div><div><dt>Legal form</dt><dd>Individual carrying out economic activity (self-employed), not entered in the Commercial Register. [[CONFIRM: registered with the State Revenue Service (VID) as a performer of economic activity]]</dd></div><div><dt>Declared address</dt><dd>{{c.address}}, Latvia</dd></div><div><dt>Country</dt><dd>Republic of Latvia</dd></div><div><dt>Email</dt><dd>{{c.emailHtml}}</dd></div><div><dt>VAT</dt><dd>{{c.vatText}}</dd></div></dl>"
+          "html": "<dl class=\"legal-dl\"><div><dt>Name</dt><dd>{{c.legalName}}</dd></div><div><dt>Trading name</dt><dd>Truwio</dd></div><div><dt>Legal form</dt><dd>Private individual (natural person), not entered in the Commercial Register.</dd></div><div><dt>Declared address</dt><dd>{{c.address}}, Latvia</dd></div><div><dt>Country</dt><dd>Republic of Latvia</dd></div><div><dt>Email</dt><dd>{{c.emailHtml}}</dd></div><div><dt>VAT</dt><dd>{{c.vatText}}</dd></div></dl>"
         },
         {
           "id": "activity",
@@ -202,7 +202,7 @@
       ]
     },
     "accessibility": {
-      "slug": "accessibility.html",
+      "slug": "accessibility/",
       "nav": "Accessibility",
       "title": "Accessibility statement",
       "description": "The current accessibility status of the Truwio website, known limitations and how to report a problem.",
@@ -236,7 +236,7 @@
       ]
     },
     "licences": {
-      "slug": "licences.html",
+      "slug": "licences/",
       "nav": "Third-party licences",
       "title": "Third-party licences",
       "description": "Open-source software, fonts and data used on the Truwio website, with their licences.",

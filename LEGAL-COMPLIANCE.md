@@ -34,6 +34,7 @@ This document is not legal advice. Where it says "verified", it means checked ag
 | Commercial agency | Commercial Law (Komerclikums), chapter on commercial agents, [likumi.lv](https://likumi.lv/ta/en/en/id/5490-the-commercial-law); Directive 86/653/EEC | **Conditional** | See section 1 |
 | Contracts | Civil Law (Civillikums) | **Yes** | Service, mandate and commission contracts; limitation periods |
 | Advertising | Advertising Law (Reklāmas likums); Directive 2006/114/EC | **Yes** | No misleading claims. The website copy was reviewed (section 7) |
+| Official language | State Language Law (Valsts valodas likums) | **Probably not for this B2B site** | Since 11 Dec 2026 the site is English-only. The duty to inform the public in Latvian applies mainly where legitimate public interests are involved (e.g. consumer protection, safety); a lawyer should confirm before targeting Latvian consumers or public bodies |
 | Consumer protection | Consumer Rights Protection Law; Unfair Commercial Practices Prohibition Law | **Largely no** | B2B only; the Terms do not exclude mandatory rights |
 | Accessibility | European Accessibility Act (Directive 2019/882), as transposed in Latvia (in force 28 June 2025) | **Probably no** | Microenterprises providing services are exempt at EU level. The Latvian transposition wording is not verified. The accessibility statement is voluntary |
 | Intellectual property | Copyright Law (Autortiesību likums); trademark law (EUIPO / LRPV) | **Yes** | Licences are documented; "Truwio" is unregistered, so do a clearance search |
@@ -125,7 +126,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 1. **Legitimate interest assessment** written once, and reviewed if the method changes. It covers: purpose (B2B introductions); necessity (business contacts only); balancing (B2B context, reasonable expectations, opt-out offered, short retention).
 2. **Target companies, not private individuals.** Prefer generic company addresses (info@, sales@) for the first contact. Treat named addresses (name.surname@company) as natural persons unless a lawyer advises otherwise. Section 9(1) of the Law on Information Society Services then requires prior consent for commercial email, so use other channels (a phone call to the company, a LinkedIn message as a personal and relevant note, or a referral) to get permission first.
 3. **Art. 14 notice in the first message:** who you are, why you are contacting them, the data source, a link to the Privacy Policy, and how to object. Template:
-   > I found your contact details on [source] and am writing because [supplier type] may be relevant to [company]. Truwio is a one-person business development service based in Latvia. If you'd rather not hear from me, just reply "stop" and I won't contact you again. How I handle data: https://truwio.com/privacy.html
+   > I found your contact details on [source] and am writing because [supplier type] may be relevant to [company]. Truwio is a one-person business development service based in Latvia. If you'd rather not hear from me, just reply "stop" and I won't contact you again. How I handle data: https://truwio.com/privacy/
 4. **An opt-out in every message**, honoured at once, and the address added to the suppression list (email only).
 5. **Check the suppression list** before every send.
 6. **Recipient's country:** other EU countries have their own rules on email to legal persons. Check before contacting companies there (for example Germany is strict).
@@ -137,7 +138,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 
 ## 10. Launch blockers (CRITICAL)
 
-1. **VID registration confirmed** as a performer of economic activity. Until then, the legal notice and footer show a placeholder.
+1. **VID registration** as a performer of economic activity. **Still required before trading or invoicing.** The status line was removed from the website on 11 Dec 2026 at the owner's request; once registered, add it back (footer and Legal notice) if wanted.
 2. **Formspree:** accept or verify its data processing terms; confirm its transfer safeguard; confirm the form; switch on spam filtering; test real delivery.
 3. **Email:** confirm whether you use Google Workspace or consumer Gmail; set up the truwio.com mailbox; add SPF, DKIM and DMARC records.
 4. **Transfer safeguards** for Google and GitHub (or the replacement host) checked, and the Privacy Policy placeholders removed.
@@ -145,7 +146,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
 8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
-9. **Photo** added (or the About section adjusted), and the Latvian legal text proofread.
+9. **Photo** added (or the About section adjusted). The Latvian legal text only needs proofreading if Latvian is published again (the site is English only since 11 Dec 2026).
 
 ## 11. Owner confirmations needed
 
@@ -156,7 +157,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 - **Partner:** has no role in the business, so "one-person service" is accurate. They still hold the domain.
 - **Accountant:** none yet. Add one to the Privacy Policy before engaging one.
 - **Two-factor authentication:** on for all accounts.
-- **Bio:** keep as is (the owner accepts the wording).
+- **Bio:** rewritten on 13 Dec 2026 at the owner's request: the school is no longer mentioned. The new text states only what the owner confirmed (based in Riga, one-person service, languages English and Latvian).
 - **Reply within 2 working days:** confirmed realistic.
 - **Photo:** later.
 
@@ -190,6 +191,8 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 | 0.x | Before 3 Dec 2026 | A basic Privacy Policy only |
 | 1.0 | 3 Dec 2026 | Full Privacy Policy, Terms of Use, Legal notice, Accessibility statement and Third-party licences in EN/LV; form notice; security policy. Effective and last-updated date: 3 December 2026 (set at the owner's request). Items marked `[[CONFIRM]]` are still open |
 | 1.1 | 5 Dec 2026 | Owner answers applied: no accountant (recipient removed from Privacy Policy), two-factor authentication confirmed (placeholder removed). Effective and last-updated date: 5 December 2026 |
+| 1.2 | 11 Dec 2026 | At the owner's request, the VID / self-employed status was removed from the website (footer status line and Legal notice "Legal form"). The Legal notice now says only: private individual, not in the Commercial Register. Effective and last-updated date: 11 December 2026 |
+| 1.3 | 11 Dec 2026 | Website made English-only at the owner's request (Latvian pages unpublished; Latvian sources kept in `src/` and switchable with `languages` in `site.config.json`). Terms: language clause now "published in English". Privacy: the page-language form field was removed. Effective and last-updated date: 11 December 2026 |
 
 ## 14. Maintenance schedule
 
