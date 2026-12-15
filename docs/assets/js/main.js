@@ -397,6 +397,7 @@
     const summary = form.querySelector('[data-form-summary]');
     const submit = form.querySelector('[data-submit]');
     const endpoint = (form.dataset.endpoint || '').trim();
+    const formStarted = Date.now(); // sent along so the endpoint can drop instant (bot) submissions
     const email = (form.dataset.email || '').trim();
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -444,7 +445,7 @@
         return;
       }
       summary.hidden = true;
-      if (form.elements._gotcha.value) return; // spam trap filled (Formspree also rejects these)
+      if (form.elements._gotcha.value) return; // spam trap filled (the server checks it too)
 
       const data = new FormData(form);
 
@@ -470,11 +471,11 @@
       submit.disabled = true;
       submit.textContent = S.sending || '…';
       try {
-        // Formspree's AJAX protocol: POST the form data, ask for JSON back.
-        data.set('_subject', `New Truwio enquiry (${data.get('role') || 'website'})`);
+        // POST the form data to the site's own endpoint (worker/index.js), which emails it to Truwio.
+        data.set('t', String(formStarted));
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) {
-          // Formspree explains rejections as { errors: [{ field, code, message }] }: mark our own fields.
+          // The endpoint explains rejections as { errors: [{ field, code }] }: mark those fields.
           const body = await res.json().catch(() => ({}));
           (body.errors || []).forEach((er) => { if (er.field && fields[er.field]) setErr(er.field, true); });
           throw new Error(String(res.status));

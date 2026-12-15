@@ -1,0 +1,28 @@
+// Cloudflare Workers deployment for truwio.com.
+// The static site (built into ./docs by `node build.mjs --release`) is served as assets;
+// the Worker code in ./worker runs only for /api/* (the contact form).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "truwio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Contact form mail: sent from an address on truwio.com (the domain must be onboarded to
+  // Cloudflare Email Sending) and locked to one recipient, so the form can only ever mail Truwio.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "kristofers@truwio.com" }
+  ],
+  "vars": {
+    "CONTACT_TO": "kristofers@truwio.com",
+    "CONTACT_FROM": "website@truwio.com"
+  },
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": false
+}

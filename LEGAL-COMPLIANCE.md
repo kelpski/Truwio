@@ -39,7 +39,7 @@ This document is not legal advice. Where it says "verified", it means checked ag
 | Accessibility | European Accessibility Act (Directive 2019/882), as transposed in Latvia (in force 28 June 2025) | **Probably no** | Microenterprises providing services are exempt at EU level. The Latvian transposition wording is not verified. The accessibility statement is voluntary |
 | Intellectual property | Copyright Law (Autortiesību likums); trademark law (EUIPO / LRPV) | **Yes** | Licences are documented; "Truwio" is unregistered, so do a clearance search |
 | Tax / VAT | VAT Law; VID guidance | **Yes** | Registration duty for cross-border B2B services is **unconfirmed**; sources conflict. Ask VID or an accountant |
-| International transfers | GDPR Chapter V; EU-US Data Privacy Framework (adequacy decision 2023) | **Yes** | The safeguards used by Formspree, Google and GitHub are **unverified** |
+| International transfers | GDPR Chapter V; EU-US Data Privacy Framework (adequacy decision 2023) | **Yes** | Checked 15 Dec 2026 on the DPF list: Google LLC and Cloudflare, Inc. are **active** participants; both data processing terms also include the SCCs. Formspree (withdrawn from the DPF) is no longer used |
 
 The likumi.lv pages were read on 3 December 2026. The English versions on likumi.lv are unofficial translations, so check the Latvian originals for exact wording.
 
@@ -77,9 +77,9 @@ The Art. 30(5) exemption for organisations with fewer than 250 employees does **
 
 | Provider | Role | What it receives | Transfer outside the EEA | Agreement needed | Evidence on file |
 |---|---|---|---|---|---|
-| Formspree, Inc. (USA) | Processor (form relay) | Form fields | Yes | Data processing terms (Art. 28) | **None.** Check Formspree's legal pages and DPA |
-| Google (Gmail / Workspace) | Processor (Workspace) or controller (consumer Gmail) | All email | Possibly | Google Workspace data processing terms | **Unknown** which product is used |
-| GitHub, Inc. (USA) | Host (GitHub Pages) and code storage | Visitor IP and request data | Yes | GitHub terms. The GitHub Pages docs say Pages is not intended as free hosting "to run your online business" | **Not reviewed for Pages logs.** Consider Cloudflare Pages or Netlify |
+| Google (Workspace) | Processor | All email | Yes (DPF certified, SCCs in the Cloud Data Processing Addendum) | Cloud Data Processing Addendum | **Owner to accept** the addendum in the Workspace Admin console |
+| Cloudflare, Inc. (USA) | Processor: hosting (Workers static assets) and contact form delivery (Email Sending) | Visitor IP and request data; contact form fields | Yes (DPF certified, SCCs in the DPA as fallback) | Cloudflare Data Processing Addendum (part of the self-serve terms) | Checked 15 Dec 2026. Turn off **Email preview** so message contents are not stored |
+| GitHub, Inc. (USA) | Source code storage only (no visitor data) | - | - | - | Not a recipient of personal data |
 | Google Fonts / CDNs / analytics | None used | - | - | - | **Verified:** zero third-party requests (tested) |
 
 ## 6. Cookie and storage inventory
@@ -87,7 +87,7 @@ The Art. 30(5) exemption for organisations with fewer than 250 employees does **
 **Verified in Chromium on 3 December 2026** (all 12 pages, navigating, switching language and submitting the form):
 - no cookies, localStorage, sessionStorage, IndexedDB or Cache Storage entries
 - no third-party requests while browsing
-- Formspree is contacted only when the form is submitted
+- form data leaves the browser only when the form is submitted (to the site's own `/api/contact`)
 
 So no consent banner is legally required. Re-test after any change that adds a script, embed, font or analytics.
 
@@ -139,14 +139,14 @@ So no consent banner is legally required. Re-test after any change that adds a s
 ## 10. Launch blockers (CRITICAL)
 
 1. **VID registration** as a performer of economic activity. **Still required before trading or invoicing.** The status line was removed from the website on 11 Dec 2026 at the owner's request; once registered, add it back (footer and Legal notice) if wanted.
-2. **Formspree:** accept or verify its data processing terms; confirm its transfer safeguard; confirm the form; switch on spam filtering; test real delivery.
+2. ~~Formspree~~: replaced on 15 Dec 2026 by the site's own endpoint (`worker/index.js`, Cloudflare Email Sending to kristofers@truwio.com). Still to do: onboard truwio.com to Email Sending, verify the destination address, and send a real test message.
 3. **Email:** confirm whether you use Google Workspace or consumer Gmail; set up the truwio.com mailbox; add SPF, DKIM and DMARC records.
-4. **Transfer safeguards** for Google and GitHub (or the replacement host) checked, and the Privacy Policy placeholders removed.
+4. ~~Transfer safeguards~~: checked 15 Dec 2026 (Google and Cloudflare DPF certified); Privacy Policy placeholders removed.
 5. ~~Two-factor authentication~~: confirmed on 5 Dec 2026.
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
 8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
-9. **Photo** added (or the About section adjusted). The Latvian legal text only needs proofreading if Latvian is published again (the site is English only since 11 Dec 2026).
+9. ~~Photo~~ added 15 Dec 2026. The Latvian legal text only needs proofreading if Latvian is published again (the site is English only since 11 Dec 2026).
 
 ## 11. Owner confirmations needed
 
@@ -167,7 +167,7 @@ See the questionnaire in the hand-over message. It is repeated here in short:
 - VID registration date
 - the email product (Workspace or Gmail)
 - who will be your accountant
-- Formspree plan and DPA
+- ~~Formspree plan and DPA~~ (Formspree replaced on 15 Dec 2026)
 - the hosting decision
 - the partner's role
 - whether 2FA is on
@@ -194,13 +194,14 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 | 1.2 | 11 Dec 2026 | At the owner's request, the VID / self-employed status was removed from the website (footer status line and Legal notice "Legal form"). The Legal notice now says only: private individual, not in the Commercial Register. Effective and last-updated date: 11 December 2026 |
 | 1.3 | 11 Dec 2026 | Website made English-only at the owner's request (Latvian pages unpublished; Latvian sources kept in `src/` and switchable with `languages` in `site.config.json`). Terms: language clause now "published in English". Privacy: the page-language form field was removed. Effective and last-updated date: 11 December 2026 |
 | 1.4 | 15 Dec 2026 | Owner answers applied. Hosting moved to Cloudflare Pages (Privacy: website-visits paragraph, recipients and transfers updated; GitHub no longer listed). Email confirmed as Google Workspace (processor under Google's Cloud Data Processing Addendum). Transfers checked against the DPF list on 15 Dec 2026: Google LLC and Cloudflare, Inc. active; Formspree, Inc. withdrawn and no public data processing terms - left as `[[CONFIRM]]` until Formspree's terms are obtained or it is replaced. Accessibility: microenterprise note removed at the owner's request (wording kept). Founder's photo added the same day (cropped, alt text set), so the "photo not yet available" limitation was removed. Latvian sources (unpublished) not updated. Still open: outreach review (Privacy section 6). Effective and last-updated date: 15 December 2026 |
+| 1.5 | 15 Dec 2026 | Owner answers applied: outreach wording kept (option A, the strict reading of Section 9 - no cold email to named personal addresses without consent) and its review note removed; lawyer review still recommended. Formspree replaced by the site's own contact endpoint on Cloudflare (Workers + Email Sending): Privacy summary, recipients, transfers, retention, security, cookies and Terms links sections updated; Formspree removed everywhere. Release build passes with no placeholders. Effective and last-updated date: 15 December 2026 |
 
 ## 14. Maintenance schedule
 
 - **Dates rule (owner's instruction, 3 Dec 2026):** every time legal information is updated, set `legalUpdatedDate` in `site.config.json` to the date of the change, without asking. For a new version, also set `legalEffectiveDate` and bump `legalVersion`, and add a row to section 13.
 
 - **Every change that adds a script, font, embed or analytics:** re-run the storage and request tests; update the Privacy Policy section 13 and this file; introduce consent management **before** any non-essential technology goes live.
-- **Every quarter:** apply outreach retention; check the suppression list; check the Formspree and email account security.
+- **Every quarter:** apply outreach retention; check the suppression list; check the Cloudflare and email account security, and the contact form's delivery (send a test).
 - **Every 6 months:** check provider terms and DPF status; check likumi.lv for amendments to the laws in section 2; renew `security.txt` before it expires (it is regenerated by the build with a one-year expiry).
 - **Every year:** a full review of the legal pages, with the effective date and version updated, and an accessibility re-test.
 - **On a status change** (IK or SIA registration, VAT registration, an employee, a new host): update the legal notice, the Privacy Policy, the agreements and this file at once.

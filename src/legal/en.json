@@ -24,7 +24,7 @@
         {
           "id": "summary",
           "title": "2. Summary",
-          "html": "<ul><li>The website itself places <strong>no cookies</strong>, uses no analytics and no tracking, and loads no third-party fonts or scripts.</li><li>When you send an enquiry, your message is delivered through Formspree to Truwio's email, and is used only to reply and, if you wish, to discuss working together.</li><li>To find potential buyers for suppliers, Truwio researches publicly available business contact details. People contacted this way are told where their details came from and can object at any time.</li><li>Personal data is never sold.</li></ul>"
+          "html": "<ul><li>The website itself places <strong>no cookies</strong>, uses no analytics and no tracking, and loads no third-party fonts or scripts.</li><li>When you send an enquiry, your message is delivered straight to Truwio's email, and is used only to reply and, if you wish, to discuss working together.</li><li>To find potential buyers for suppliers, Truwio researches publicly available business contact details. People contacted this way are told where their details came from and can object at any time.</li><li>Personal data is never sold.</li></ul>"
         },
         {
           "id": "data",
@@ -44,27 +44,27 @@
         {
           "id": "outreach",
           "title": "6. Business outreach",
-          "html": "<p>If Truwio contacted you about a business opportunity, your details were found in one of the sources listed in section 3(b). Truwio will tell you in its first message who is contacting you and why, where your details came from, and how to opt out, and will link to this policy (Art. 14 GDPR).</p><p>Under Section 9 of the Latvian Law on Information Society Services, commercial emails to natural persons need their prior consent. Truwio therefore sends commercial emails without consent only to companies (for example generic company addresses), always with a free and simple way to opt out, and follows the rules that apply in the recipient's country. [[CONFIRM: outreach approach reviewed by a Latvian lawyer, including how named employee addresses are treated]]</p><p>When you opt out, Truwio keeps only your email address on a do-not-contact list so that you are not contacted again.</p>"
+          "html": "<p>If Truwio contacted you about a business opportunity, your details were found in one of the sources listed in section 3(b). Truwio will tell you in its first message who is contacting you and why, where your details came from, and how to opt out, and will link to this policy (Art. 14 GDPR).</p><p>Under Section 9 of the Latvian Law on Information Society Services, commercial emails to natural persons need their prior consent. Truwio therefore sends commercial emails without consent only to companies (for example generic company addresses), always with a free and simple way to opt out, and follows the rules that apply in the recipient's country.</p><p>When you opt out, Truwio keeps only your email address on a do-not-contact list so that you are not contacted again.</p>"
         },
         {
           "id": "recipients",
           "title": "7. Who receives your data",
-          "html": "<p>Personal data is shared only where needed:</p><ul><li><strong>Formspree</strong> (Formspree, Inc., USA) receives contact form submissions and forwards them to Truwio's email. It acts as a processor for Truwio.</li><li><strong>Google</strong> provides Truwio's email through Google Workspace and acts as a processor for Truwio under Google's Cloud Data Processing Addendum.</li><li><strong>Cloudflare</strong> (Cloudflare, Inc., USA) hosts the website and processes the technical data of website visits described in section 3(d), as a processor for Truwio.</li>{{c.bookingPrivacyHtml}}<li><strong>Suppliers and buyers</strong> taking part in an introduction receive the contact details needed for it; they then act as independent controllers of the data.</li><li><strong>Authorities and courts</strong>, where the law requires it.</li></ul><p>Truwio does not sell personal data and does not share it for others' marketing.</p>"
+          "html": "<p>Personal data is shared only where needed:</p><ul><li><strong>Google</strong> provides Truwio's email through Google Workspace and acts as a processor for Truwio under Google's Cloud Data Processing Addendum.</li><li><strong>Cloudflare</strong> (Cloudflare, Inc., USA) hosts the website, processes the technical data of website visits described in section 3(d), and delivers contact form messages to Truwio's email. It acts as a processor for Truwio.</li>{{c.bookingPrivacyHtml}}<li><strong>Suppliers and buyers</strong> taking part in an introduction receive the contact details needed for it; they then act as independent controllers of the data.</li><li><strong>Authorities and courts</strong>, where the law requires it.</li></ul><p>Truwio does not sell personal data and does not share it for others' marketing.</p>"
         },
         {
           "id": "transfers",
           "title": "8. Transfers outside the EU/EEA",
-          "html": "<p>Formspree, Google and Cloudflare are based in the United States, so your data may be processed outside the European Economic Area. Such transfers take place only with safeguards recognised by the GDPR. Google LLC and Cloudflare, Inc. are certified under the EU-U.S. Data Privacy Framework (an adequacy decision of the European Commission), and their data processing terms also include the European Commission's Standard Contractual Clauses. [[CONFIRM: Formspree's safeguard - Formspree, Inc. withdrew from the Data Privacy Framework and publishes no data processing terms; obtain its terms with Standard Contractual Clauses, or replace Formspree]] You can ask for information about the safeguards that apply at {{c.emailHtml}}.</p>"
+          "html": "<p>Google and Cloudflare are based in the United States, so your data may be processed outside the European Economic Area. Such transfers take place only with safeguards recognised by the GDPR. Google LLC and Cloudflare, Inc. are certified under the EU-U.S. Data Privacy Framework (an adequacy decision of the European Commission), and their data processing terms also include the European Commission's Standard Contractual Clauses. You can ask for information about the safeguards that apply at {{c.emailHtml}}.</p>"
         },
         {
           "id": "retention",
           "title": "9. How long data is kept",
-          "html": "<ul><li><strong>Enquiries and outreach contacts</strong> that do not lead to cooperation: up to 24 months after the last contact, then deleted - including copies held by Formspree and in email.</li><li><strong>Do-not-contact list:</strong> only the email address, for as long as needed to respect your objection.</li><li><strong>Clients, agreements and introduction records:</strong> for the duration of the agreement and afterwards until claims can no longer be brought (limitation periods under Latvian law), or longer where a dispute is pending.</li><li><strong>Accounting documents:</strong> as long as Latvian accounting and tax law requires.</li><li><strong>Website logs:</strong> as determined by the hosting provider.</li></ul>"
+          "html": "<ul><li><strong>Enquiries and outreach contacts</strong> that do not lead to cooperation: up to 24 months after the last contact, then deleted - including copies in email.</li><li><strong>Do-not-contact list:</strong> only the email address, for as long as needed to respect your objection.</li><li><strong>Clients, agreements and introduction records:</strong> for the duration of the agreement and afterwards until claims can no longer be brought (limitation periods under Latvian law), or longer where a dispute is pending.</li><li><strong>Accounting documents:</strong> as long as Latvian accounting and tax law requires.</li><li><strong>Website logs:</strong> as determined by the hosting provider.</li></ul>"
         },
         {
           "id": "security",
           "title": "10. How your data is protected",
-          "html": "<p>The website is served over an encrypted HTTPS connection, sets no cookies and loads no third-party scripts. Form submissions are sent directly to Formspree over HTTPS and are not stored on the website. Accounts used for Truwio's business are protected with strong passwords and two-factor authentication where available. No method of transmission or storage is completely secure, but Truwio takes reasonable measures appropriate to a small business and will act promptly on any incident, including notifying the supervisory authority and you where the GDPR requires it.</p>"
+          "html": "<p>The website is served over an encrypted HTTPS connection, sets no cookies and loads no third-party scripts. Form submissions are sent over HTTPS to the website's own endpoint, which emails them to Truwio; they are not stored on the website. Accounts used for Truwio's business are protected with strong passwords and two-factor authentication where available. No method of transmission or storage is completely secure, but Truwio takes reasonable measures appropriate to a small business and will act promptly on any incident, including notifying the supervisory authority and you where the GDPR requires it.</p>"
         },
         {
           "id": "rights",
@@ -79,7 +79,7 @@
         {
           "id": "cookies",
           "title": "13. Cookies and similar technologies",
-          "html": "<p>This website does not place cookies and does not use local storage, session storage, analytics, advertising tags, tracking pixels or fingerprinting. Fonts, the 3D graphics library and all other files are served from this website itself, so visiting the site makes no requests to third parties. Formspree is contacted only when you choose to send the contact form.</p><p>Because nothing is stored on or read from your device, no consent is needed under Section 7.1 of the Latvian Law on Information Society Services, and the site has no cookie banner. If this ever changes, this section will be updated before any such technology is used, and consent will be requested where required.</p>"
+          "html": "<p>This website does not place cookies and does not use local storage, session storage, analytics, advertising tags, tracking pixels or fingerprinting. Fonts, the 3D graphics library and all other files are served from this website itself, so visiting the site makes no requests to third parties. Form data leaves your browser only when you choose to send the contact form.</p><p>Because nothing is stored on or read from your device, no consent is needed under Section 7.1 of the Latvian Law on Information Society Services, and the site has no cookie banner. If this ever changes, this section will be updated before any such technology is used, and consent will be requested where required.</p>"
         },
         {
           "id": "children",
@@ -143,7 +143,7 @@
         {
           "id": "third-party",
           "title": "9. Third-party websites and services",
-          "html": "<p>The website links to external websites (for example LinkedIn and the Data State Inspectorate) and uses Formspree to deliver form submissions. Truwio is not responsible for the content, availability or privacy practices of third-party websites; their own terms apply.</p>"
+          "html": "<p>The website links to external websites (for example LinkedIn and the Data State Inspectorate) and uses Cloudflare's email service to deliver form submissions. Truwio is not responsible for the content, availability or privacy practices of third-party websites; their own terms apply.</p>"
         },
         {
           "id": "availability",

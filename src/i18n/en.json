@@ -177,7 +177,7 @@
     "mailSubject": "Enquiry via truwio website",
     "headline": "Your next market starts with a connection.",
     "connected": "Connection made.",
-    "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",
+    "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service. There is no newsletter and no tracking. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",
     "noticeHint": "Please do not include confidential or sensitive personal information.",
     "bookingLabel": "Call",
     "bookingLink": "Book a 20-minute call",

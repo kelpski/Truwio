@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -326,8 +326,8 @@
             </div>
           </div>
 
-          <form class="form" id="contact-form" action="https://formspree.io/f/xbgonwvk" method="post" novalidate data-rise
-                data-endpoint="https://formspree.io/f/xbgonwvk" data-email="Kristofers@truwio.com">
+          <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
+                data-endpoint="/api/contact" data-email="Kristofers@truwio.com">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">
@@ -362,15 +362,15 @@
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
-                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
+            <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
+                 drops submissions that fill it, as well as ones sent too quickly after the page loaded. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="field-full form-notice" id="form-notice">
-              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
+              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service. There is no newsletter and no tracking. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
               <p class="fine">Please do not include confidential or sensitive personal information.</p>
             </div>
 

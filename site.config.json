@@ -6,11 +6,11 @@
   "legalName": "Kristofers Ķelpis",
   "address": "Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052",
   "vatNumber": "",
-  "formEndpoint": "https://formspree.io/f/xbgonwvk",
+  "formEndpoint": "/api/contact",
   "bookingUrl": "",
   "bookingProvider": "",
   "legalEffectiveDate": "2026-12-15",
-  "legalVersion": "1.4",
+  "legalVersion": "1.5",
   "legalUpdatedDate": "2026-12-15",
   "languages": [
     "en"

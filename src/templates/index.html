@@ -361,8 +361,8 @@
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
-                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
+            <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
+                 drops submissions that fill it, as well as ones sent too quickly after the page loaded. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">

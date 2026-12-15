@@ -151,14 +151,14 @@ function render(tpl, lang, page) {
   return withCsp(html);
 }
 
-// Content-Security-Policy, per page: only this site's own files, plus Formspree for the contact form.
+// Content-Security-Policy, per page: only this site's own files (the contact form posts to /api/contact on the same site).
 // Inline scripts are allowed by their SHA-256 hash (computed here), so no 'unsafe-inline' is needed.
 function withCsp(html) {
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
   const csp = [
     "default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self'", "img-src 'self' data: blob:",
-    "font-src 'self'", "connect-src 'self' https://formspree.io", "form-action 'self' https://formspree.io",
+    "font-src 'self'", "connect-src 'self'", "form-action 'self'",
     "base-uri 'self'", "object-src 'none'", "worker-src 'self' blob:", "manifest-src 'self'", 'upgrade-insecure-requests',
   ].join('; ');
   return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${csp}">`);
