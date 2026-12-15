@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -168,7 +168,7 @@
           <p class="lead" data-rise>Four clear steps from first conversation to first order. You are kept informed at every stage.</p>
           <ol class="steps" data-steps>
             <li class="step" data-step="0"><span class="step-num" aria-hidden="true">01</span><div><h3>Research</h3><p>I study your product, pricing and the target market to understand who is most likely to buy - and why.</p></div></li>
-            <li class="step" data-step="1"><span class="step-num" aria-hidden="true">02</span><div><h3>Outreach & qualification</h3><p>I contact potential buyers directly, present your offer and check real interest, volumes and fit before anyone's time is spent.</p></div></li>
+            <li class="step" data-step="1"><span class="step-num" aria-hidden="true">02</span><div><h3>Outreach and qualification</h3><p>I contact potential buyers directly, present your offer and check real interest, volumes and fit before anyone's time is spent.</p></div></li>
             <li class="step" data-step="2"><span class="step-num" aria-hidden="true">03</span><div><h3>Introduction</h3><p>When a buyer is genuinely interested, I introduce you to each other, with the context both sides need.</p></div></li>
             <li class="step" data-step="3"><span class="step-num" aria-hidden="true">04</span><div><h3>Support until the deal closes</h3><p>I stay involved through samples, quotes, questions and follow-ups until the deal is done.</p></div></li>
           </ol>
@@ -269,11 +269,7 @@
       <div class="stage">
         <div class="content content-person">
           <figure class="portrait" data-rise>
-            <!-- Replace with: <img src="./assets/img/kristofers.jpg" alt="Photo of Kristofers Ķelpis" width="480" height="560" loading="lazy"> -->
-            <div class="portrait-ph" role="img" aria-label="Photo of Kristofers Ķelpis (Placeholder - to be completed)">
-              <svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 136c4-30 22-46 46-46s42 16 46 46"/></svg>
-              <span><mark class="ph" title="Placeholder">[PHOTO]</mark></span>
-            </div>
+            <img src="./assets/img/kristofers-480.webp" srcset="./assets/img/kristofers-480.webp 480w, ./assets/img/kristofers-960.webp 960w" sizes="(max-width: 700px) 120px, 300px" alt="Kristofers Ķelpis, founder of Truwio, smiling in a navy blazer" width="480" height="560" loading="lazy" decoding="async">
             <span class="portrait-light" aria-hidden="true"></span>
           </figure>
           <div class="person-text">
@@ -330,8 +326,8 @@
             </div>
           </div>
 
-          <form class="form" id="contact-form" action="https://formspree.io/f/xbgonwvk" method="post" novalidate data-rise
-                data-endpoint="https://formspree.io/f/xbgonwvk" data-email="Kristofers@truwio.com">
+          <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
+                data-endpoint="/api/contact" data-email="Kristofers@truwio.com">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">
@@ -366,15 +362,15 @@
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
-                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
+            <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
+                 drops submissions that fill it, as well as ones sent too quickly after the page loaded. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="field-full form-notice" id="form-notice">
-              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message is delivered to my email through Formspree (USA). There is no newsletter and no tracking. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
+              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service. There is no newsletter and no tracking. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
               <p class="fine">Please do not include confidential or sensitive personal information.</p>
             </div>
 

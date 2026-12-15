@@ -315,7 +315,7 @@
 .statement { font-size: clamp(2.2rem, 1.2rem + 3vw, 4rem) !important; }
 .person-name { font-size: 1.3rem !important; color: var(--amber); margin: 0.2em 0 0.6em; }
 .portrait { position: relative; margin: 0; }
-.portrait-ph, .portrait img { aspect-ratio: 6 / 7; width: 100%; border-radius: 26px; object-fit: cover; border: 1px solid rgba(255, 200, 140, 0.22); }
+.portrait-ph, .portrait img { aspect-ratio: 6 / 7; width: 100%; height: auto; display: block; border-radius: 26px; object-fit: cover; object-position: 50% 30%; border: 1px solid rgba(255, 200, 140, 0.22); }
 .portrait-ph { display: grid; place-items: center; align-content: center; gap: 14px; background: radial-gradient(90% 80% at 30% 20%, rgba(255, 181, 71, 0.12), transparent 60%), linear-gradient(160deg, #0f1527, #090d1b); }
 .portrait-ph svg { width: 42%; fill: none; stroke: rgba(255, 210, 160, 0.3); stroke-width: 2; }
 .portrait-light {

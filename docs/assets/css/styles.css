@@ -209,6 +209,12 @@ mark.ph {
     max-height: calc(100svh - var(--header-h)); overflow-y: auto;
   }
   .js .nav-menu:not(.is-open) { display: none; }
+  /* Without JavaScript the menu cannot open or close, so keep only the "Get in touch" button in the header
+     (the hero's skip links and the footer still reach every section). */
+  html:not(.js) .nav-toggle, html:not(.js) .nav-menu li:not(.nav-cta-li) { display: none; }
+  html:not(.js) .nav-menu { position: static; flex-direction: row; padding: 0; background: none; box-shadow: none; border: 0; max-height: none; overflow: visible; }
+  html:not(.js) .nav-cta-li { margin: 0; }
+  html:not(.js) .nav-cta-li .btn { width: auto; }
   .nav-menu a:not(.btn) { padding: 12px 10px; font-size: 1.05rem; }
   .nav-cta-li { margin: 12px 0 0; }
   .nav-cta-li .btn { width: 100%; }

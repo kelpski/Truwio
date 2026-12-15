@@ -268,11 +268,7 @@
       <div class="stage">
         <div class="content content-person">
           <figure class="portrait" data-rise>
-            <!-- Replace with: <img src="{{p.root}}assets/img/kristofers.jpg" alt="{{a.about.photoAlt}}" width="480" height="560" loading="lazy"> -->
-            <div class="portrait-ph" role="img" aria-label="{{a.about.photoAlt}} ({{a.ui.placeholderNote}})">
-              <svg viewBox="0 0 120 140" aria-hidden="true"><circle cx="60" cy="52" r="24"/><path d="M14 136c4-30 22-46 46-46s42 16 46 46"/></svg>
-              <span>{{t.about.photoPh}}</span>
-            </div>
+            <img src="{{p.root}}assets/img/kristofers-480.webp" srcset="{{p.root}}assets/img/kristofers-480.webp 480w, {{p.root}}assets/img/kristofers-960.webp 960w" sizes="(max-width: 700px) 120px, 300px" alt="{{a.about.photoAlt}}" width="480" height="560" loading="lazy" decoding="async">
             <span class="portrait-light" aria-hidden="true"></span>
           </figure>
           <div class="person-text">
@@ -365,8 +361,8 @@
               <p class="err" id="e-message" data-err-for="message"></p>
             </div>
 
-            <!-- Spam trap: hidden from people, left empty by them. "_gotcha" is Formspree's own trap field,
-                 so submissions that fill it are also rejected by Formspree, not only by this page. -->
+            <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
+                 drops submissions that fill it, as well as ones sent too quickly after the page loaded. -->
             <div class="hp" aria-hidden="true">
               <label for="f-website">Website</label>
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">

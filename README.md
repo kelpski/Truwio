@@ -68,7 +68,7 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 - `siteUrl`: for example `https://truwio.lv`. Canonical URLs, social share tags and the sitemap need it.
 - `email`, `linkedin`
 - `legalName`, `regNumber`, `address`
-- `formEndpoint`: the URL that receives the contact form (a form service such as Formspree or Basin, or your own endpoint). The form sends a normal POST request with the header `Accept: application/json`. Until you set it, the form opens the visitor's email app addressed to `email`.
+- `formEndpoint`: where the contact form is posted. It is `/api/contact`, the site's own endpoint (`worker/index.js`), which emails each message to `kristofers@truwio.com` with Cloudflare Email Sending - no third-party form service. The form posts `multipart/form-data` with `Accept: application/json`, plus a hidden timestamp `t` and a spam trap `_gotcha`. If `formEndpoint` is a placeholder, the form opens the visitor's email app addressed to `email` instead.
 - `bookingUrl` and `bookingProvider`: optional "Book a call" link (for example a Cal.com or Calendly page; must start with `https://`). While `bookingUrl` is empty, nothing is shown. Once set, a "Book a 20-minute call" link appears under "Or contact directly", opening in a new tab, and the Privacy Policy's recipients list gains a line naming `bookingProvider`. That is a change to the Privacy Policy, so also update `legalUpdatedDate`, raise `legalVersion`, add a row to the version history in `LEGAL-COMPLIANCE.md`, and replace the `[[CONFIRM]]` note after checking the provider's data processing terms.
 
 **Text (en.json and lv.json)**
@@ -95,10 +95,22 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 - three.js (MIT licence) is bundled into the site, with its licence kept at the end of `galaxy.js`. The globe uses Natural Earth data (public domain) through the `world-atlas` package.
 - The previous classic version of the site is saved on the `v1-classic` branch.
 
-## Deploy
+## Deploy (Cloudflare Workers)
 
-- **GitHub Pages:** Settings → Pages → Branch `main`, folder `/docs`.
-- **Netlify / Cloudflare Pages:** build command `npm install && node build.mjs`, output directory `docs`.
+The site runs as one Cloudflare Worker (`wrangler.jsonc`): the built `docs/` folder is served as static assets, and `worker/index.js` runs only for `/api/*` (the contact form). Cloudflare Pages is not used, because Pages Functions cannot send email.
+
+One-time setup in the Cloudflare dashboard:
+
+1. **Workers & Pages → Create → Import a repository** → `kelpski/Truwio`, production branch `main`.
+   - Build command: `npm ci && node build.mjs --release`
+   - Deploy command: `npx wrangler deploy`
+2. **Email Service → Email Sending → Onboard Domain → truwio.com.** It adds DNS records on `cf-bounce.truwio.com` only (your Google Workspace MX records are not touched). If truwio.com has no DMARC record yet, Cloudflare adds `p=reject`: change it to `v=DMARC1; p=none;` until Google Workspace DKIM is set up, or Google mail may be rejected.
+3. **Email Sending → Settings:** turn **Email preview** off (the Privacy Policy promises no stored copies beyond delivery).
+4. **Email Service → Destination addresses:** add `kristofers@truwio.com` and click the link in the verification email (required on the free Workers plan).
+5. **Worker → Settings → Domains & Routes:** add `truwio.com` and `www.truwio.com` as custom domains.
+6. Send a test message through the live form.
+
+Local development: `npx wrangler dev` serves the site with the Worker; sent emails are saved under `.wrangler/tmp/email/` instead of being delivered.
 
 ## Supplier overview PDF
 
