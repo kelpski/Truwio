@@ -638,3 +638,45 @@
   .portrait { max-width: none; }
   .facts { grid-template-columns: repeat(3, auto); }
 }
+
+/* ==========================================================================
+   Paged mode (portrait touch screens; main.js adds .paged to <html>).
+   Every page is a fixed screen with its text centred vertically. Scrolling moves nothing
+   until the swap point; then the old page fades out and the new one fades and rises in.
+   ========================================================================== */
+.paged .chapter::after { display: none; }
+/* The chapters themselves are only scroll distance: they must not catch taps meant for the page on screen */
+.paged .chapter { pointer-events: none; }
+/* During a page change scrolling is frozen (this also stops a fling from carrying on) */
+.paged.page-turning, .paged.page-turning body { overflow: hidden; }
+.paged .stage {
+  position: fixed; inset: 0 0 auto 0; height: 100svh; min-height: 0; max-width: none; margin: 0;
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  padding: 5.25rem 2.6rem calc(1.25rem + env(safe-area-inset-bottom)) 1.1rem;
+  overflow: hidden; scrollbar-width: none;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.32s var(--ease), visibility 0s linear 0.32s;
+}
+.paged .stage::-webkit-scrollbar { display: none; }
+.paged .stage.is-tall { overflow-y: auto; }
+.paged .chapter.is-page .stage { z-index: 1; opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.5s var(--ease) 0.18s, visibility 0s; }
+.paged .stage > .content { margin-block: auto; flex: none; opacity: 1; transform: none; will-change: auto; }
+/* Text backdrop: dark behind the text, fading out above and below so the 3D shows around it */
+.paged .content::before {
+  display: block; inset: -3.5rem -2.6rem -3.5rem -1.1rem;
+  background: linear-gradient(to bottom, rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.82) 3.5rem, rgba(5, 7, 15, 0.86) calc(100% - 3.5rem), rgba(5, 7, 15, 0));
+}
+.paged .stage::before { display: none; }
+.paged .chapter-origin .stage { padding-bottom: calc(3.4rem + env(safe-area-inset-bottom)); }
+.paged .content-beats, .paged .phases { align-items: center; }
+/* The contact page scrolls inside itself and ends with the footer */
+.paged .chapter-contact .stage > .content { margin-top: 0.5rem; }
+.paged .chapter-contact .site-footer { flex: none; margin: 2.5rem -2.6rem calc(-1.25rem - env(safe-area-inset-bottom)) -1.1rem; padding: 2.5rem 2.6rem calc(1.5rem + env(safe-area-inset-bottom)) 1.1rem; background: rgba(5, 7, 15, 0.94); animation: none; }
+/* While typing: the header and the chapter dots step aside to leave room above the keyboard */
+.paged.typing .site-header, .paged.typing .chapter-rail, .paged.typing .explore { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.paged.typing .chapter-contact .stage { padding-top: 0.75rem; }
+/* The progress line follows scrolling smoothly; everything else waits for the swap point */
+.paged .chapter-rail { transition: opacity 0.2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .paged .stage, .paged .chapter.is-page .stage { transition: none; }
+}
