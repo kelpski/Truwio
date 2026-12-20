@@ -41,8 +41,8 @@ Last updated: 20 December 2026. Steps marked ✅ are done; everything else is fo
 ## 4. Analytics and spam check
 
 - [ ] **Web Analytics:** Analytics & Logs → Web Analytics → **Add a site** → `truwio.com` → choose the **automatic setup**. Nothing to paste into the site.
-- [ ] **Turnstile:** Turnstile → **Add widget** → name `Truwio contact form`, hostnames `truwio.com` and `www.truwio.com`, widget mode **Invisible** → Create.
-- [ ] Send me the **site key** (it is public, safe to share). I put it in `site.config.json` and push.
+- [x] **Turnstile:** Turnstile → **Add widget** → name `Truwio contact form`, hostnames `truwio.com` and `www.truwio.com`, widget mode **Invisible** → Create.
+- [x] Site key `0x4AAAAAAG5eoCLcSw-pTgxu` is in `site.config.json` and live. The Worker only accepts tokens made for the contact form (action `contact`) on `truwio.com` / `www.truwio.com` (`TURNSTILE_HOSTNAMES` in `wrangler.jsonc`).
 - [ ] The **secret key** is private, so don't send it to me or anyone else. Add it yourself: Worker `truwio` → **Settings → Variables and Secrets → Add** → Type **Secret**, Name `TURNSTILE_SECRET`, Value = the secret key → Deploy. Add it only **after** the site key is live, otherwise the form rejects every message.
 
 ## 5. Test the live site

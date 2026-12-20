@@ -59,22 +59,33 @@ const page = (title, body, status = 200) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" } },
 );
 
-// Asks Cloudflare whether the Turnstile token from the form is genuine, unused and recent.
-async function verifyTurnstile(token, request, secret) {
+// Asks Cloudflare whether the Turnstile token from the form is genuine, unused and recent, was made
+// for this form (action "contact") and on one of this site's own hostnames.
+const TURNSTILE_ACTION = 'contact';
+async function verifyTurnstile(token, request, env) {
   if (!token || token.length > 2048) return false;
+  const hostnames = new Set(String(env.TURNSTILE_HOSTNAMES || '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean));
+  if (!hostnames.size) { console.error('turnstile: TURNSTILE_HOSTNAMES is empty'); return false; }
+  let out;
   try {
     const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ secret, response: token, remoteip: request.headers.get('cf-connecting-ip') || undefined }),
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: token, remoteip: request.headers.get('cf-connecting-ip') || undefined }),
+      signal: AbortSignal.timeout(10000),
     });
-    const out = await res.json();
-    if (!out.success) console.warn('turnstile rejected', out['error-codes']);
-    return out.success === true;
+    if (!res.ok) throw new Error(`siteverify ${res.status}`);
+    out = await res.json();
   } catch (e) {
     console.error('turnstile check failed', e && e.message);
     return false;
   }
+  if (out.success !== true) { console.warn('turnstile rejected', out['error-codes']); return false; }
+  if (out.action !== TURNSTILE_ACTION || !hostnames.has(String(out.hostname || '').toLowerCase())) {
+    console.warn('turnstile mismatch', out.action, out.hostname);
+    return false;
+  }
+  return true;
 }
 
 async function handleContact(request, env) {
@@ -109,7 +120,7 @@ async function handleContact(request, env) {
 
   // Cloudflare Turnstile: checked only once the secret is set (Worker settings > Variables and Secrets).
   if (env.TURNSTILE_SECRET) {
-    const human = await verifyTurnstile(String(form['cf-turnstile-response'] || ''), request, env.TURNSTILE_SECRET);
+    const human = await verifyTurnstile(String(form['cf-turnstile-response'] || ''), request, env);
     if (!human) return json({ ok: false, error: 'verify' }, 403);
   }
 

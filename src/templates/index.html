@@ -53,19 +53,7 @@
   <link rel="stylesheet" href="{{p.root}}assets/css/journey.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Truwio",
-    "slogan": "{{a.footer.tagline}}",
-    "description": "{{a.meta.description}}",
-    "url": "{{p.canonical}}",
-    "inLanguage": "{{p.lang}}",
-    "founder": { "@type": "Person", "name": "Kristofers Ķelpis" },
-    "areaServed": ["Latvia", "Lithuania", "Estonia", "Europe"],
-    "address": { "@type": "PostalAddress", "streetAddress": "Tīnūžu šoseja 21", "addressLocality": "Ikšķile", "addressRegion": "Ogres novads", "postalCode": "LV-5052", "addressCountry": "LV" },
-    "knowsLanguage": ["en", "lv"]
-  }
+  {{p.jsonLd}}
   </script>
   <script src="{{p.root}}assets/js/main.js" defer></script>
 </head>

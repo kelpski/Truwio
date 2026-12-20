@@ -2,7 +2,7 @@
 <html lang="lv">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -23,7 +23,7 @@
       }
     })();
   </script>
-  <title>Truwio - Uzticami kontakti jauniem tirgiem</title>
+  <title>Truwio - Uzticami B2B kontakti ar pircējiem Latvijā un Baltijā</title>
   <meta name="description" content="Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/lv/">
@@ -58,16 +58,143 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Truwio",
-    "slogan": "Uzticami kontakti jauniem tirgiem",
-    "description": "Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.",
-    "url": "https://truwio.com/lv/",
-    "inLanguage": "lv",
-    "founder": { "@type": "Person", "name": "Kristofers Ķelpis" },
-    "areaServed": ["Latvia", "Lithuania", "Estonia", "Europe"],
-    "address": { "@type": "PostalAddress", "streetAddress": "Tīnūžu šoseja 21", "addressLocality": "Ikšķile", "addressRegion": "Ogres novads", "postalCode": "LV-5052", "addressCountry": "LV" },
-    "knowsLanguage": ["en", "lv"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://truwio.com/#website",
+        "url": "https://truwio.com/",
+        "name": "Truwio",
+        "inLanguage": [
+          "en",
+          "lv"
+        ],
+        "publisher": {
+          "@id": "https://truwio.com/#business"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://truwio.com/lv/#page",
+        "url": "https://truwio.com/lv/",
+        "name": "Truwio - Uzticami B2B kontakti ar pircējiem Latvijā un Baltijā",
+        "description": "Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.",
+        "inLanguage": "lv",
+        "isPartOf": {
+          "@id": "https://truwio.com/#website"
+        },
+        "about": {
+          "@id": "https://truwio.com/#business"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://truwio.com/#business",
+        "name": "Truwio",
+        "url": "https://truwio.com/",
+        "logo": "https://truwio.com/assets/img/apple-touch-icon.png",
+        "image": "https://truwio.com/assets/img/og-image.png",
+        "slogan": "Uzticami kontakti jauniem tirgiem",
+        "description": "Truwio palīdz ražotājiem un piegādātājiem no Eiropas un Āzijas atrast reālus pircējus Latvijā, Baltijā un Eiropā. Neatkarīga biznesa attīstība, samaksa galvenokārt par rezultātu.",
+        "founder": {
+          "@id": "https://truwio.com/#founder"
+        },
+        "areaServed": [
+          "Latvia",
+          "Lithuania",
+          "Estonia",
+          "Europe"
+        ],
+        "knowsLanguage": [
+          "en",
+          "lv"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Tīnūžu šoseja 21",
+          "addressLocality": "Ikšķile",
+          "addressRegion": "Ogres novads",
+          "postalCode": "LV-5052",
+          "addressCountry": "LV"
+        },
+        "email": "kristofers@truwio.com"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://truwio.com/#founder",
+        "name": "Kristofers Ķelpis",
+        "jobTitle": "Dibinātājs",
+        "image": "https://truwio.com/assets/img/kristofers-960.webp",
+        "worksFor": {
+          "@id": "https://truwio.com/#business"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/kristoferskelpis/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://truwio.com/lv/#faq",
+        "inLanguage": "lv",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Kas jums maksā?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tas, kurš lūdz Truwio strādāt savā labā. Parasti tas ir piegādātājs, kurš maksā komisiju vai veiksmes maksu par darījumiem, kas izriet no Truwio iepazīstināšanas, dažkārt arī nelielu ikmēneša maksu. Ja esat pircējs un Truwio jūs iepazīstina ar piegādātāju, ar kuru tas sadarbojas, jums tas neko nemaksā. Ja vēlaties, lai Truwio meklē piegādātājus jūsu vārdā, arī tas ir iespējams par komisiju - vienmēr iepriekš rakstiski vienojoties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ar kādiem produktiem jūs strādājat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ar Eiropas un Āzijas ražotāju un piegādātāju produktiem un pakalpojumiem, kas piemēroti veikaliem, e-veikaliem, restorāniem, izplatītājiem, dīleriem un uzņēmumiem. Neesat pārliecināts, vai jūsu produkts der? Jautājiet - saņemsiet godīgu atbildi."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vai jūs glabājat krājumus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nē. Truwio neglabā krājumus, neimportē preces un nepārdod savā vārdā. Pircēji pasūta tieši no piegādātāja, un līgumi, piegāde un rēķini ir starp jums abiem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kādos tirgos jūs strādājat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vispirms Latvijā, tad pārējās Baltijas valstīs - Lietuvā un Igaunijā - un plašākā Eiropā."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kā sākt?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nosūtiet īsu ziņu, izmantojot kontaktformu. Mēs sazvanīsimies, es pārbaudīšu, vai jūsu produktam ir reāls tirgus, un, ja tas ir lietderīgi, rakstiski vienosimies par noteikumiem, pirms sākas uzrunāšana."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vai ir rakstisks līgums?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jā, vienmēr. Tajā noteikta likme, kad komisija tiek nopelnīta, pēcperiods atkārtotiem pasūtījumiem un kuri no jūsu esošajiem klientiem ir izslēgti."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Vai jūs garantējat rezultātu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nē. Es rūpīgi meklēju piemērotus kontaktus, taču neviens nevar garantēt, ka iepazīstināšana novedīs pie darījuma vai noteikta pārdošanas apjoma vai ieņēmumiem. Tāpēc lielākā daļa manu ienākumu ir komisija par darījumiem, kas patiešām notiek. Piegādātāji un pircēji paši vienojas par noteikumiem un paši pārbauda viens otru."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <script src="../assets/js/main.js" defer></script>
@@ -329,7 +456,7 @@
           </div>
 
           <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
-                data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="">
+                data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="0x4AAAAAAG5eoCLcSw-pTgxu">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">

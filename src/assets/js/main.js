@@ -750,7 +750,8 @@
     let waiters = [];
     let widget = null;
     let loading = null;
-    const settle = (t) => { token = t; waiters.forEach((w) => w(t)); waiters = []; };
+    let failed = false; // the script could not load or the widget errored: don't keep the visitor waiting
+    const settle = (t) => { token = t; failed = !t; waiters.forEach((w) => w(t)); waiters = []; };
     const load = () => loading || (loading = new Promise((resolve) => {
       const s = document.createElement('script');
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -764,7 +765,7 @@
             theme: 'dark',
             language: document.documentElement.lang || 'auto',
             callback: (t) => settle(t),
-            'expired-callback': () => { token = ''; },
+            'expired-callback': () => { token = ''; failed = false; },
             'error-callback': () => { settle(''); return true; },
           });
         } catch (_) { settle(''); }
@@ -778,14 +779,14 @@
     return {
       token: async () => {
         await load();
-        if (token) return token;
+        if (token || failed) return token;
         return new Promise((resolve) => {
           waiters.push(resolve);
           setTimeout(() => resolve(token), 15000);
         });
       },
       reset: () => {
-        token = '';
+        token = ''; failed = false;
         if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (_) { /* ignore */ } }
       },
     };

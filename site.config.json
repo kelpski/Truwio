@@ -9,7 +9,7 @@
   "formEndpoint": "/api/contact",
   "bookingUrl": "",
   "bookingProvider": "",
-  "turnstileSiteKey": "",
+  "turnstileSiteKey": "0x4AAAAAAG5eoCLcSw-pTgxu",
   "cloudflareWebAnalytics": true,
   "legalEffectiveDate": "2026-12-20",
   "legalVersion": "1.6",
