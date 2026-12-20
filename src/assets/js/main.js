@@ -716,7 +716,9 @@
           // The endpoint explains rejections as { errors: [{ field, code }] }: mark those fields.
           const body = await res.json().catch(() => ({}));
           (body.errors || []).forEach((er) => { if (er.field && fields[er.field]) setErr(er.field, true); });
-          throw new Error(String(res.status));
+          // A short reason (e.g. "verify" or Cloudflare's E_... code) is shown after the message,
+          // so a setup problem can be read straight off the page.
+          throw new Error(String(body.code || body.error || res.status));
         }
         form.reset();
         Object.keys(fields).forEach((k) => fields[k].el.removeAttribute('aria-invalid'));
@@ -725,8 +727,9 @@
         // Only a delivered message completes the connection in the galaxy.
         state.success = performance.now(); if (state.wake) state.wake();
         window.dispatchEvent(new CustomEvent('truwio:connected'));
-      } catch (_) {
-        status.textContent = S.error || 'Error';
+      } catch (err) {
+        const why = err && /^[A-Za-z0-9_]{1,60}$/.test(err.message) ? ` (${err.message})` : '';
+        status.textContent = (S.error || 'Error') + why;
         status.classList.add('bad');
       } finally {
         submit.disabled = false;

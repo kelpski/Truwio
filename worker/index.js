@@ -115,7 +115,9 @@ async function handleContact(request, env) {
     return json({ ok: true });
   } catch (e) {
     console.error('contact send failed', e && e.code, e && e.message);
-    return json({ ok: false, error: 'send' }, 502);
+    // Cloudflare's error code (e.g. E_RECIPIENT_PLAN_RESTRICTED) says what to fix; it holds no personal data.
+    const code = e && typeof e.code === 'string' && /^E_[A-Z_]{3,60}$/.test(e.code) ? e.code : 'E_UNKNOWN';
+    return json({ ok: false, error: 'send', code }, 502);
   }
 }
 
