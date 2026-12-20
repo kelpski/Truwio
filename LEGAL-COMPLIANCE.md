@@ -34,7 +34,7 @@ This document is not legal advice. Where it says "verified", it means checked ag
 | Commercial agency | Commercial Law (Komerclikums), chapter on commercial agents, [likumi.lv](https://likumi.lv/ta/en/en/id/5490-the-commercial-law); Directive 86/653/EEC | **Conditional** | See section 1 |
 | Contracts | Civil Law (Civillikums) | **Yes** | Service, mandate and commission contracts; limitation periods |
 | Advertising | Advertising Law (Reklāmas likums); Directive 2006/114/EC | **Yes** | No misleading claims. The website copy was reviewed (section 7) |
-| Official language | State Language Law (Valsts valodas likums) | **Probably not for this B2B site** | Since 11 Dec 2026 the site is English-only. The duty to inform the public in Latvian applies mainly where legitimate public interests are involved (e.g. consumer protection, safety); a lawyer should confirm before targeting Latvian consumers or public bodies |
+| Official language | State Language Law (Valsts valodas likums) | **Probably not for this B2B site** | Since 20 Dec 2026 the site is published in English and Latvian again. The duty to inform the public in Latvian applies mainly where legitimate public interests are involved (e.g. consumer protection, safety); a lawyer should confirm before targeting Latvian consumers or public bodies |
 | Consumer protection | Consumer Rights Protection Law; Unfair Commercial Practices Prohibition Law | **Largely no** | B2B only; the Terms do not exclude mandatory rights |
 | Accessibility | European Accessibility Act (Directive 2019/882), as transposed in Latvia (in force 28 June 2025) | **Probably no** | Microenterprises providing services are exempt at EU level. The Latvian transposition wording is not verified. The accessibility statement is voluntary |
 | Intellectual property | Copyright Law (Autortiesību likums); trademark law (EUIPO / LRPV) | **Yes** | Licences are documented; "Truwio" is unregistered, so do a clearance search |
@@ -66,21 +66,23 @@ The Art. 30(5) exemption for organisations with fewer than 250 employees does **
 
 | Activity | Data subjects | Data | Source | Purpose | Legal basis | Recipients | Retention |
 |---|---|---|---|---|---|---|---|
-| Enquiries | People who write in | Name, company, email, role, message, language, timestamp | The data subject | Reply; discuss an engagement | 6(1)(b) / 6(1)(f) | Formspree, Google | 24 months after last contact |
+| Enquiries | People who write in | Name, company, email, role, message, timestamp | The data subject | Reply; discuss an engagement | 6(1)(b) / 6(1)(f) | Cloudflare (delivery), Google | 24 months after last contact |
 | Outreach research | Business contacts at target companies | Name, title, company, work email and phone, source | Public sources, referrals | Find buyers/suppliers | 6(1)(f), with LIA (section 9) | Google (email) | 24 months after last contact; suppression list kept indefinitely (email only) |
 | Introductions | Contacts of both sides | Contact details, context | Both parties | Make introductions | 6(1)(f), after interest is shown | The introduced party (independent controller) | As for clients |
 | Clients | Client contact persons | Contact, correspondence, introduction log, commission data | The client | Perform agreement; commission | 6(1)(b), 6(1)(f) | Accountant (if any) | Agreement period plus limitation periods |
 | Accounting | Client signatories | Invoice data | The client | Legal obligation | 6(1)(c) | Accountant, VID | As accounting and tax law requires |
-| Website | Visitors | IP, user agent, time (host logs) | Automatic | Delivery, security | 6(1)(f) | GitHub (host) | Set by the host |
+| Website | Visitors | IP, user agent, time (host logs) | Automatic | Delivery, security | 6(1)(f) | Cloudflare (host) | Set by Cloudflare |
+| Visitor statistics | Visitors | Page, referrer, country, browser, device type, load times (aggregated; no cookies) | Cloudflare Web Analytics beacon | Understand use of the site | 6(1)(f) | Cloudflare (processor) | Aggregates visible for 6 months |
+| Form spam check | People using the contact form | IP, User-Agent, TLS and browser signals | Cloudflare Turnstile | Block bot submissions | 6(1)(f) | Cloudflare (processor; independent controller for improving bot detection) | Set by Cloudflare |
 
 ## 5. Third-party service inventory
 
 | Provider | Role | What it receives | Transfer outside the EEA | Agreement needed | Evidence on file |
 |---|---|---|---|---|---|
 | Google (Workspace) | Processor | All email | Yes (DPF certified, SCCs in the Cloud Data Processing Addendum) | Cloud Data Processing Addendum | **Owner to accept** the addendum in the Workspace Admin console |
-| Cloudflare, Inc. (USA) | Processor: hosting (Workers static assets) and contact form delivery (Email Sending) | Visitor IP and request data; contact form fields | Yes (DPF certified, SCCs in the DPA as fallback) | Cloudflare Data Processing Addendum (part of the self-serve terms) | Checked 15 Dec 2026. Turn off **Email preview** so message contents are not stored |
+| Cloudflare, Inc. (USA) | Processor: hosting (Workers static assets), contact form delivery (Email Sending), Web Analytics, Turnstile (Cloudflare is also an independent controller for improving Turnstile, per its Turnstile Privacy Addendum) | Visitor IP and request data; contact form fields; analytics beacon data; Turnstile signals | Yes (DPF certified, SCCs in the DPA as fallback) | Cloudflare Data Processing Addendum (part of the self-serve terms) | Checked 15 Dec 2026. Turn off **Email preview** so message contents are not stored |
 | GitHub, Inc. (USA) | Source code storage only (no visitor data) | - | - | - | Not a recipient of personal data |
-| Google Fonts / CDNs / analytics | None used | - | - | - | **Verified:** zero third-party requests (tested) |
+| Google Fonts / CDNs / other analytics | None used | - | - | - | **Verified:** the only third-party requests are Cloudflare's analytics beacon and, after the visitor starts the form, Turnstile (tested 20 Dec 2026) |
 
 ## 6. Cookie and storage inventory
 
@@ -89,7 +91,9 @@ The Art. 30(5) exemption for organisations with fewer than 250 employees does **
 - no third-party requests while browsing
 - form data leaves the browser only when the form is submitted (to the site's own `/api/contact`)
 
-So no consent banner is legally required. Re-test after any change that adds a script, embed, font or analytics.
+**Update 20 Dec 2026:** Cloudflare Web Analytics (beacon script, no cookies or storage) and Cloudflare Turnstile (loaded only once the visitor starts the form) were added at the owner's request. Neither stores anything in the site's origin storage. Truwio's position is that no consent is needed under ISPL Section 7.1: Web Analytics stores and reads nothing on the device, and Turnstile is strictly necessary for the message the visitor asks to send. **Risk to review with a lawyer:** the EDPB Guidelines 2/2023 on the technical scope of Art. 5(3) ePrivacy read "access" broadly (including scripts that collect information from the device). A strict reading could require consent for the analytics beacon. If the lawyer takes that view, switch Web Analytics off (`cloudflareWebAnalytics: false` and disable it in the dashboard) or add consent.
+
+Re-test after any change that adds a script, embed, font or analytics.
 
 ## 7. Website claims review
 
@@ -146,7 +150,7 @@ So no consent banner is legally required. Re-test after any change that adds a s
 6. **Lawyer review:** Privacy Policy, Terms of Use (including the liability and language clauses), the outreach approach under Section 9, commercial agent status, and the agreement templates.
 7. **VAT position** confirmed with VID or an accountant before the first cross-border invoice.
 8. **Effective date:** set to 3 December 2026. `node build.mjs --release` must pass once the remaining `[[CONFIRM]]` items are resolved.
-9. ~~Photo~~ added 15 Dec 2026. The Latvian legal text only needs proofreading if Latvian is published again (the site is English only since 11 Dec 2026).
+9. ~~Photo~~ added 15 Dec 2026. Latvian published again on 20 Dec 2026 (synced with English v1.6); a native-speaker proofread of the Latvian legal text is still recommended.
 
 ## 11. Owner confirmations needed
 
@@ -195,6 +199,7 @@ Prepared for lawyer review and kept in `private-drafts/`, which is excluded by `
 | 1.3 | 11 Dec 2026 | Website made English-only at the owner's request (Latvian pages unpublished; Latvian sources kept in `src/` and switchable with `languages` in `site.config.json`). Terms: language clause now "published in English". Privacy: the page-language form field was removed. Effective and last-updated date: 11 December 2026 |
 | 1.4 | 15 Dec 2026 | Owner answers applied. Hosting moved to Cloudflare Pages (Privacy: website-visits paragraph, recipients and transfers updated; GitHub no longer listed). Email confirmed as Google Workspace (processor under Google's Cloud Data Processing Addendum). Transfers checked against the DPF list on 15 Dec 2026: Google LLC and Cloudflare, Inc. active; Formspree, Inc. withdrawn and no public data processing terms - left as `[[CONFIRM]]` until Formspree's terms are obtained or it is replaced. Accessibility: microenterprise note removed at the owner's request (wording kept). Founder's photo added the same day (cropped, alt text set), so the "photo not yet available" limitation was removed. Latvian sources (unpublished) not updated. Still open: outreach review (Privacy section 6). Effective and last-updated date: 15 December 2026 |
 | 1.5 | 15 Dec 2026 | Owner answers applied: outreach wording kept (option A, the strict reading of Section 9 - no cold email to named personal addresses without consent) and its review note removed; lawyer review still recommended. Formspree replaced by the site's own contact endpoint on Cloudflare (Workers + Email Sending): Privacy summary, recipients, transfers, retention, security, cookies and Terms links sections updated; Formspree removed everywhere. Release build passes with no placeholders. Effective and last-updated date: 15 December 2026 |
+| 1.6 | 20 Dec 2026 | Owner requests: Cloudflare Web Analytics and Cloudflare Turnstile added. Privacy: summary, 3(d) website visits (analytics), new 3(e) spam check, purposes (statistics; spam check under website security), recipients, retention, security and cookies (section 13) updated; Terms third-party links section and Licences note updated; footer and form notice no longer say "no tracking". Latvian version published again and synced with English (Formspree, GitHub and old hosting text removed). Contact email `kristofers@truwio.com` and LinkedIn `linkedin.com/in/kristoferskelpis` updated. Effective and last-updated date: 20 December 2026 |
 
 ## 14. Maintenance schedule
 

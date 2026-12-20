@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -27,7 +27,9 @@
   <meta name="description" content="Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/">
-  
+  <link rel="alternate" hreflang="en" href="https://truwio.com/">
+  <link rel="alternate" hreflang="lv" href="https://truwio.com/lv/">
+  <link rel="alternate" hreflang="x-default" href="https://truwio.com/">
   <meta name="theme-color" content="#05070f">
   <meta name="color-scheme" content="dark">
 
@@ -116,7 +118,7 @@
           <li class="nav-cta-li"><a class="btn btn-sm btn-primary" href="#contact">Get in touch</a></li>
         </ul>
       </nav>
-      
+      <a class="lang-switch" href="./lv/index.html" hreflang="lv" lang="lv" data-lang-switch><span class="sr-only">Language: </span>Latviski <span class="lang-code" aria-hidden="true">lv</span></a>
     </div>
   </header>
 
@@ -145,7 +147,7 @@
           <p class="hero-sub" data-rise>Truwio helps manufacturers and suppliers find real buyers in Latvia, the Baltics and Europe. You pay mainly on results.</p>
           <div class="hero-ctas" data-rise>
             <a class="btn btn-primary btn-glow" href="#suppliers" data-magnetic data-role-link="supplier">I'm a supplier</a>
-            <a class="btn btn-ghost" href="#contact" data-magnetic>Get in touch</a>
+            <a class="btn btn-ghost" href="#buyers" data-magnetic data-role-link="buyer">I'm a buyer</a>
           </div>
           <p class="hero-note" data-rise>A one-person service with a personal approach - you deal directly with the person doing the work.</p>
           <nav class="hero-skip" aria-label="Skip the journey" data-rise>
@@ -318,16 +320,16 @@
             <div class="direct" data-rise>
               <h3>Or contact directly</h3>
               <dl>
-                <div><dt>Email</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
-                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/" rel="noopener me" target="_blank">linkedin.com/in/kristofers-ķelpis-3ab596387</a></dd></div>
-                
+                <div><dt>Email</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
+                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristoferskelpis/" rel="noopener me" target="_blank">linkedin.com/in/kristoferskelpis</a></dd></div>
+
                 <div><dt>Overview</dt><dd><a href="./assets/docs/truwio-supplier-overview.pdf" download>One-page overview for suppliers</a> <span class="meta">(PDF, 185 KB)</span></dd></div>
               </dl>
             </div>
           </div>
 
           <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
-                data-endpoint="/api/contact" data-email="Kristofers@truwio.com">
+                data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">
@@ -370,9 +372,13 @@
             </div>
 
             <div class="field-full form-notice" id="form-notice">
-              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service. There is no newsletter and no tracking. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
+              <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service - after an automatic Cloudflare spam check. There is no newsletter. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
               <p class="fine">Please do not include confidential or sensitive personal information.</p>
             </div>
+
+            <!-- Cloudflare Turnstile spam check (only when a site key is set). It is invisible unless a visitor
+                 has to confirm they are human, and loads only once someone starts filling in the form. -->
+            <div class="field-full ts-slot" data-turnstile-slot></div>
 
             <div class="form-foot field-full">
               <p class="req-note"><span aria-hidden="true">*</span> Required</p>
@@ -400,19 +406,19 @@
         <dl class="legal">
           <div><dt>Name</dt><dd>Kristofers Ķelpis</dd></div>
           <div><dt>Address</dt><dd>Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052</dd></div>
-          
-          <div><dt>Email</dt><dd><a href="mailto:Kristofers@truwio.com">Kristofers@truwio.com</a></dd></div>
+
+          <div><dt>Email</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
         </dl>
       </div>
       <div>
         <h2 class="footer-h">Legal information</h2>
         <nav class="legal-links" aria-label="Legal information"><ul><li><a href="./privacy/index.html">Privacy Policy</a></li><li><a href="./terms/index.html">Terms of Use</a></li><li><a href="./legal-notice/index.html">Legal notice</a></li><li><a href="./accessibility/index.html">Accessibility</a></li><li><a href="./licences/index.html">Third-party licences</a></li></ul></nav>
-        <p class="fine">No cookies or tracking. Fonts and all other files are served from this website.</p>
+        <p class="fine">No cookies. Visitor statistics are cookieless and aggregated (Cloudflare Web Analytics).</p>
       </div>
     </div>
     <div class="wrap footer-bottom">
       <p>© 2026 Truwio. All rights reserved.</p>
-      
+      <a href="./lv/index.html" hreflang="lv" lang="lv" data-lang-switch>Latviski</a>
     </div>
   </footer>
 </body>

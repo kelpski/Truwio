@@ -1,18 +1,18 @@
 {
   "_comment": "Values in [[DOUBLE BRACKETS]] are placeholders and show as highlighted markers. vatNumber: leave empty until VAT-registered. Legal dates are ISO (YYYY-MM-DD): whenever legal text changes, set legalUpdatedDate to that day (and legalEffectiveDate + legalVersion for a new version). Run `node build.mjs`; `node build.mjs --release` refuses to build while any placeholder remains.",
   "siteUrl": "https://truwio.com",
-  "email": "Kristofers@truwio.com",
-  "linkedin": "https://www.linkedin.com/in/kristofers-%C4%B7elpis-3ab596387/",
+  "email": "kristofers@truwio.com",
+  "linkedin": "https://www.linkedin.com/in/kristoferskelpis/",
   "legalName": "Kristofers Ķelpis",
   "address": "Tīnūžu šoseja 21, Ikšķile, Ogres novads, LV-5052",
   "vatNumber": "",
   "formEndpoint": "/api/contact",
   "bookingUrl": "",
   "bookingProvider": "",
-  "legalEffectiveDate": "2026-12-15",
-  "legalVersion": "1.5",
-  "legalUpdatedDate": "2026-12-15",
-  "languages": [
-    "en"
-  ]
+  "turnstileSiteKey": "",
+  "cloudflareWebAnalytics": true,
+  "legalEffectiveDate": "2026-12-20",
+  "legalVersion": "1.6",
+  "legalUpdatedDate": "2026-12-20",
+  "languages": ["en", "lv"]
 }

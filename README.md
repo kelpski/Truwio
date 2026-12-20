@@ -19,7 +19,7 @@ build.mjs               Builds the site into docs/
 docs/                   Built site: deploy this folder
 ```
 
-The site is currently published in **English only**. The Latvian texts stay in `src/i18n/lv.json` and `src/legal/lv.json`, and are still checked against the English ones; to publish them again, set `"languages": ["en", "lv"]` in `site.config.json` (pages then appear at `/lv/`, with the language switch and hreflang links). English pages are built at `/` and in folders such as `/privacy/`. A `404.html` page and `_redirects` (old `.html` addresses) are generated too. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
+The site is published in **English and Latvian** (`"languages": ["en", "lv"]` in `site.config.json`). Latvian pages are at `/lv/`; the EN/LV switch in the header keeps the current chapter and preloads the other page when pointed at. The texts are in `src/i18n/` and `src/legal/`; the build checks that both languages have the same keys and sections, so change both together. The supplier PDF is English only. English pages are built at `/` and in folders such as `/privacy/`. A `404.html` page and `_redirects` (old `.html` addresses) are generated too. Each page links to its other-language version with `hreflang` tags and has its own title, description and Open Graph tags.
 
 ## Edit and rebuild
 
@@ -82,14 +82,15 @@ Anything written as `[[LIKE THIS]]` shows on the site as a highlighted amber mar
 ## Legal and security
 
 - **Legal pages** (all in EN and LV, linked from every footer): Privacy Policy (including cookies), Terms of Use, Legal notice, Accessibility statement and Third-party licences. Items still to be confirmed are marked `[[CONFIRM: …]]`. Set `legalEffectiveDate` in `site.config.json` on launch day.
-- **Security:** each page carries a Content-Security-Policy. Inline scripts are allowed by hashes the build computes, so after editing an inline script, just rebuild. `docs/_headers` holds the extra security headers for Netlify or Cloudflare Pages (GitHub Pages ignores it). `docs/.well-known/security.txt` is regenerated with a one-year expiry.
+- **Security:** each page carries a Content-Security-Policy. Inline scripts are allowed by hashes the build computes, so after editing an inline script, just rebuild. `docs/_headers` holds the extra security headers (Cloudflare Workers static assets read it). `docs/.well-known/security.txt` is regenerated with a one-year expiry.
 - **Compliance record:** `LEGAL-COMPLIANCE.md` covers legislation, the data inventory, providers, licences, the outreach checklist, blockers and maintenance.
 - **Draft contracts** go in `private-drafts/`, which is git-ignored on purpose. This repository is public, so never commit contracts, IDs or passwords.
 
 ## Notes
 
 - The Privacy Policy is a starting template, not legal advice. Have it checked before launch.
-- The site sets no cookies. If you add analytics later, you will need a consent banner, and the Privacy Policy and footer text must be updated.
+- The site sets no cookies. Visitor statistics come from **Cloudflare Web Analytics** (cookieless; `cloudflareWebAnalytics: true` in `site.config.json` allows its beacon in the CSP). Do not add other analytics or tracking without a consent banner and Privacy Policy update.
+- **Turnstile** (spam check on the form): put the widget's site key in `turnstileSiteKey` in `site.config.json` and the secret key in the Worker as the secret `TURNSTILE_SECRET`. With an empty site key the check is off; with the secret set, the Worker rejects messages without a valid token. The script loads only when someone starts filling in the form.
 - All animation respects `prefers-reduced-motion`. The hero animation pauses when it is off-screen or the browser tab is hidden.
 - Fonts: Space Grotesk and Inter, under the SIL Open Font License (`src/assets/fonts/OFL-*.txt`).
 - three.js (MIT licence) is bundled into the site, with its licence kept at the end of `galaxy.js`. The globe uses Natural Earth data (public domain) through the `world-atlas` package.
@@ -108,7 +109,9 @@ One-time setup in the Cloudflare dashboard:
 3. **Email Sending → Settings:** turn **Email preview** off (the Privacy Policy promises no stored copies beyond delivery).
 4. **Email Service → Destination addresses:** add `kristofers@truwio.com` and click the link in the verification email (required on the free Workers plan).
 5. **Worker → Settings → Domains & Routes:** add `truwio.com` and `www.truwio.com` as custom domains.
-6. Send a test message through the live form.
+6. **Web Analytics:** Analytics & Logs → Web Analytics → Add a site → truwio.com → automatic setup (the beacon is injected by Cloudflare; the CSP already allows it).
+7. **Turnstile:** Turnstile → Add widget → hostnames `truwio.com`, `www.truwio.com`, mode **Invisible**. Put the site key in `site.config.json` → `turnstileSiteKey` and push; add the secret key in the Worker under **Settings → Variables and Secrets** as a *Secret* named `TURNSTILE_SECRET`.
+8. Send a test message through the live form, in both languages.
 
 Local development: `npx wrangler dev` serves the site with the Worker; sent emails are saved under `.wrangler/tmp/email/` instead of being delivered.
 

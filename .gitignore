@@ -3,3 +3,4 @@ node_modules/
 # Draft contracts for lawyer review - never commit (this repository is public)
 private-drafts/
 .wrangler/
+.dev.vars*

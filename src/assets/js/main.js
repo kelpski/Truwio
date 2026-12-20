@@ -62,6 +62,15 @@
 
   /* ---------- Language switch: keep the chapter, fade between pages ---------- */
   document.querySelectorAll('[data-lang-switch]').forEach((a) => {
+    // Fetch the other language's page as soon as the pointer or focus reaches the switch, so it opens instantly.
+    const prefetch = () => {
+      const l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = a.href.split('#')[0];
+      document.head.appendChild(l);
+    };
+    a.addEventListener('pointerenter', prefetch, { once: true });
+    a.addEventListener('focus', prefetch, { once: true });
+    a.addEventListener('touchstart', prefetch, { once: true, passive: true });
     a.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       const hash = location.hash && location.hash.length > 1 ? location.hash : '';
@@ -399,6 +408,7 @@
     const endpoint = (form.dataset.endpoint || '').trim();
     const formStarted = Date.now(); // sent along so the endpoint can drop instant (bot) submissions
     const email = (form.dataset.email || '').trim();
+    const turnstile = initTurnstile(form);
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     const fields = {
@@ -473,6 +483,7 @@
       try {
         // POST the form data to the site's own endpoint (worker/index.js), which emails it to Truwio.
         data.set('t', String(formStarted));
+        if (turnstile) data.set('cf-turnstile-response', await turnstile.token());
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
         if (!res.ok) {
           // The endpoint explains rejections as { errors: [{ field, code }] }: mark those fields.
@@ -493,7 +504,60 @@
       } finally {
         submit.disabled = false;
         submit.innerHTML = label;
+        if (turnstile) turnstile.reset(); // a token is valid for one message only
       }
     });
+  }
+
+  /* Cloudflare Turnstile: loaded on the first interaction with the form (not on page load, so it costs
+     visitors who never use the form nothing). token() resolves with the current token, waiting up to
+     15 s for the check to finish; an empty string lets the endpoint answer with its own error. */
+  function initTurnstile(form) {
+    const key = (form.dataset.turnstile || '').trim();
+    const slot = form.querySelector('[data-turnstile-slot]');
+    if (!key || !slot) return null;
+    let token = '';
+    let waiters = [];
+    let widget = null;
+    let loading = null;
+    const settle = (t) => { token = t; waiters.forEach((w) => w(t)); waiters = []; };
+    const load = () => loading || (loading = new Promise((resolve) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = () => {
+        try {
+          widget = window.turnstile.render(slot, {
+            sitekey: key,
+            action: 'contact',
+            appearance: 'interaction-only',
+            theme: 'dark',
+            language: document.documentElement.lang || 'auto',
+            callback: (t) => settle(t),
+            'expired-callback': () => { token = ''; },
+            'error-callback': () => { settle(''); return true; },
+          });
+        } catch (_) { settle(''); }
+        resolve();
+      };
+      s.onerror = () => { settle(''); resolve(); };
+      document.head.appendChild(s);
+    }));
+    form.addEventListener('focusin', load, { once: true });
+    form.addEventListener('pointerdown', load, { once: true });
+    return {
+      token: async () => {
+        await load();
+        if (token) return token;
+        return new Promise((resolve) => {
+          waiters.push(resolve);
+          setTimeout(() => resolve(token), 15000);
+        });
+      },
+      reset: () => {
+        token = '';
+        if (widget !== null && window.turnstile) { try { window.turnstile.reset(widget); } catch (_) { /* ignore */ } }
+      },
+    };
   }
 })();

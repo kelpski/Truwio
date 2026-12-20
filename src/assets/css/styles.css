@@ -301,6 +301,7 @@ mark.ph {
 .consent .err { grid-column: 2; }
 
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ts-slot:empty { display: none; }
 .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
 .req-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .req-note span { color: var(--amber); }

@@ -1,72 +1,74 @@
 # Truwio launch checklist
 
-Last updated: 15 December 2026. Steps marked ✅ are done; everything else is for Kristofers, in this order.
+Last updated: 20 December 2026. Steps marked ✅ are done; everything else is for Kristofers, in this order.
 
-## ✅ Done on the website (15 Dec 2026)
+## ✅ Done on the website
 
-- ✅ Phone smoothness fixes, English-only site, new About text, supplier PDF, skip links (merged into `main`)
-- ✅ Founder's photo added (cropped), accessibility statement updated
-- ✅ Hosting text in the Privacy Policy switched to Cloudflare; email to Google Workspace
-- ✅ Data-transfer safeguards checked on the official Data Privacy Framework list (Google and Cloudflare certified)
-- ✅ Outreach wording kept (option A: no cold email to named personal addresses without consent)
-- ✅ **Own contact form**: messages go straight to kristofers@truwio.com through Cloudflare (no Formspree). Tested locally: real submit, server error, spam traps, other websites blocked, no-JavaScript fallback
-- ✅ Privacy Policy version 1.5, effective 15 December 2026; the launch build passes with **no placeholders left**
-- ✅ Full test pass: navigation, phone layout (every chapter fits one screen), forms, legal pages, links (56, 0 broken), accessibility (all pages, phone, tablet and desktop), HTML validation, idle pause, no-JavaScript visitors
+- ✅ (15 Dec) Own contact form: messages go straight to kristofers@truwio.com through Cloudflare (no Formspree). Founder's photo, supplier PDF, skip links, phone fixes.
+- ✅ (20 Dec) LinkedIn link `linkedin.com/in/kristoferskelpis`, email `kristofers@truwio.com` everywhere (site and PDF).
+- ✅ (20 Dec) "I'm a buyer" button on the first screen, next to "I'm a supplier".
+- ✅ (20 Dec) Latvian version back at `/lv/`, with an EN/LV switch in the header (keeps your place on the page and preloads the other language).
+- ✅ (20 Dec) Ready for Cloudflare Web Analytics and Turnstile: the security policy allows them, the Privacy Policy (version 1.6) and the footer describe them.
+- ✅ (20 Dec) Smaller files: the site's own script and styles are now minified (about 30% smaller).
+- ✅ (20 Dec) Full test pass in English and Latvian: navigation, phones (iPhone SE to desktop), forms, Turnstile, legal pages, 118 links (0 broken), accessibility (all 13 pages), HTML validation.
 
-## 1. Cloudflare account and domain (about 30 min, plus waiting)
+## 1. Domain on Cloudflare
 
-- [ ] Create a free Cloudflare account at dash.cloudflare.com and turn on two-factor authentication.
-- [ ] **Add a domain → truwio.com → Free plan.** Cloudflare copies your existing DNS records.
-- [ ] Before continuing, check that the copied records include your **Google Workspace MX record(s)** (for example `smtp.google.com`) and any `google-site-verification` TXT record. If any are missing, add them. Otherwise your email stops working.
-- [ ] Change the domain's **nameservers** to the two Cloudflare gives you. This is done where truwio.com is registered. Your partner still holds the domain, so ask them to do it, or better, move the domain into your own name.
-- [ ] Wait until Cloudflare shows truwio.com as **Active**. This usually takes minutes, sometimes a few hours.
+- [ ] On the "confirm scanned records" screen: keep the Google records (MX `smtp.google.com`, `google._domainkey`, SPF, `google-site-verification`) and set them to **DNS only** (grey cloud).
+- [ ] Add a DMARC record: Type **TXT**, Name `_dmarc`, Content `v=DMARC1; p=none; rua=mailto:kristofers@truwio.com`. Then click **Continue**.
+- [ ] Cloudflare shows two nameservers (like `xxx.ns.cloudflare.com`). Your partner changes the nameservers for truwio.com to these two, at the company where the domain is registered.
+- [ ] Wait until Cloudflare shows truwio.com as **Active** (minutes to a few hours). Nothing on the site works on truwio.com before this.
 
-## 2. Email security (15 min). Do this BEFORE step 3
+## 2. Email security (in Google)
 
-- [ ] In admin.google.com: **Apps → Google Workspace → Gmail → Authenticate email**. Generate a DKIM key, add it as a TXT record in Cloudflare DNS, then click **Start authentication**.
-- [ ] In Cloudflare DNS, check that there is exactly one SPF record at `truwio.com`: `v=spf1 include:_spf.google.com ~all`
-- [ ] Add a DMARC record (TXT, name `_dmarc`): `v=DMARC1; p=none; rua=mailto:kristofers@truwio.com`
-- [ ] In admin.google.com: **Account → Account settings → Legal and compliance**. Accept the **Cloud Data Processing Addendum**. The Privacy Policy says Google acts as your processor, so this must be accepted.
+- [ ] admin.google.com → **Apps → Google Workspace → Gmail → Authenticate email**. If DKIM is not running yet, generate the key, add it as TXT `google._domainkey` in Cloudflare DNS, then click **Start authentication**.
+- [ ] Check there is exactly one SPF record at `truwio.com`: `v=spf1 include:_spf.google.com ~all`
+- [ ] admin.google.com → **Account → Account settings → Legal and compliance** → accept the **Cloud Data Processing Addendum**.
 
-## 3. Put the website on Cloudflare (20 min)
+## 3. Put the website on Cloudflare
 
-- [ ] **Workers & Pages → Create → Import a repository** → connect GitHub → `kelpski/Truwio`
+- [ ] **Workers & Pages → Create → Import a repository** → connect GitHub → `kelpski/Truwio`.
+  - Project name: `truwio` (must match `wrangler.jsonc`)
   - Production branch: `main`
   - Build command: `npm ci && node build.mjs --release`
   - Deploy command: `npx wrangler deploy`
-- [ ] **Email Service → Email Sending → Onboard Domain → truwio.com.** This only adds records on `cf-bounce.truwio.com`, so your Google mail is not affected.
-- [ ] In **Email Sending → Settings**, turn **Email preview** off.
-- [ ] In **Email Service → Destination addresses**, add `kristofers@truwio.com`, then click the link in the verification email.
-- [ ] In the `truwio` Worker, go to **Settings → Domains & Routes → Add → Custom domain**, and add `truwio.com` and `www.truwio.com`.
-- [ ] Don't turn on any analytics. The Privacy Policy says there are none.
-- [ ] If the site was ever switched on in GitHub Pages (GitHub repository → Settings → Pages), switch it off once Cloudflare works.
+- [ ] Wait for the first build to show **Success**. If it fails, open the build log and send me the red lines.
+- [ ] **Email Service → Email Sending → Onboard Domain → truwio.com.** It only adds records on `cf-bounce.truwio.com`, so Google mail is not affected. If it offers to add a DMARC `p=reject` record, skip it (you already have one).
+- [ ] **Email Sending → Settings:** turn **Email preview** off.
+- [ ] **Email Service → Destination addresses:** add `kristofers@truwio.com`, then click the link in the verification email.
+- [ ] **Worker `truwio` → Settings → Domains & Routes → Add → Custom domain:** add `truwio.com`, then `www.truwio.com`.
 
-## 4. Test the live site (30 min)
+## 4. Analytics and spam check
+
+- [ ] **Web Analytics:** Analytics & Logs → Web Analytics → **Add a site** → `truwio.com` → choose the **automatic setup**. Nothing to paste into the site.
+- [ ] **Turnstile:** Turnstile → **Add widget** → name `Truwio contact form`, hostnames `truwio.com` and `www.truwio.com`, widget mode **Invisible** → Create.
+- [ ] Send me the **site key** (it is public, safe to share). I put it in `site.config.json` and push.
+- [ ] The **secret key** is private, so don't send it to me or anyone else. Add it yourself: Worker `truwio` → **Settings → Variables and Secrets → Add** → Type **Secret**, Name `TURNSTILE_SECRET`, Value = the secret key → Deploy. Add it only **after** the site key is live, otherwise the form rejects every message.
+
+## 5. Test the live site
 
 - [ ] `https://truwio.com` and `https://www.truwio.com` load with the padlock.
-- [ ] **On your phone:**
-  - Scroll from the home page through every chapter. It should be smooth, and each chapter should fit one screen.
-  - Your photo shows in About.
-  - The menu, the chapter dots and "Skip the journey" go to the right places.
-  - Rotate the phone and back; nothing breaks.
-- [ ] **Contact form:** send a real message.
-  - It arrives at kristofers@truwio.com, not in spam.
-  - Pressing **Reply** answers the person who wrote, not the website address.
-- [ ] Reply from kristofers@truwio.com to an outside address, and check it arrives. You can also test at mail-tester.com and aim for 9/10.
-- [ ] Open the supplier PDF and every footer link: Privacy, Terms, Legal notice, Accessibility, Licences.
-- [ ] Do a quick run on a laptop, and in Safari if you have it.
-- [ ] Ask one friend what Truwio does. If they can't say it in one sentence, note what confused them.
+- [ ] On your phone: scroll through every chapter. Try the menu, "I'm a buyer", "Skip the journey" and the EN/LV switch.
+- [ ] Contact form, in English and in Latvian: send a real message.
+  - It arrives at kristofers@truwio.com, and not in spam.
+  - **Reply** answers the person who wrote, not the website address.
+- [ ] After a day, check that Web Analytics shows your own visits.
+- [ ] Open the supplier PDF and every footer link. Do a quick run in Safari if you have it.
 
-## 5. Before the first deal or invoice
+## 6. Google Search Console (after the site is live)
 
-- [ ] **VID registration** as a performer of economic activity, before the first invoice. Then add the status back to the footer and Legal notice.
+- [ ] search.google.com/search-console → **Add property → Domain** → `truwio.com`.
+- [ ] Google shows a TXT record. Cloudflare can add it automatically ("Verify with Cloudflare"); otherwise add it in Cloudflare DNS as TXT on `truwio.com`. Click **Verify**.
+- [ ] **Sitemaps** → enter `https://truwio.com/sitemap.xml` → Submit. It lists all 12 pages in both languages.
+- [ ] **URL inspection** → `https://truwio.com/` → **Request indexing**. Do the same for `https://truwio.com/lv/`.
+- [ ] Check back after a few days under **Pages** and fix anything marked as an error.
+
+## 7. Before the first deal or invoice
+
+- [ ] **VID registration** as a performer of economic activity, before the first invoice. Then add the status to the footer and Legal notice.
 - [ ] **VAT:** confirm with VID or an accountant whether you must register, before the first cross-border invoice.
-- [ ] **Lawyer review:**
-  - Privacy Policy and Terms
-  - the outreach method: named work addresses, LinkedIn messages, cold calls, and how to record consent
-  - commercial agent status
-  - the agreement templates (in `private-drafts/`, never committed)
-- [ ] Decide on an accountant; add them to the Privacy Policy when you engage one.
+- [ ] **Lawyer review:** Privacy Policy and Terms (including whether the analytics beacon needs consent, see LEGAL-COMPLIANCE.md section 6), the outreach method, commercial agent status, the agreement templates (in `private-drafts/`, never committed).
+- [ ] Ask a native speaker to proofread the Latvian pages, especially the legal ones.
 
 ## While working with clients
 
