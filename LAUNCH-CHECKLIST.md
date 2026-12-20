@@ -48,7 +48,7 @@ Last updated: 20 December 2026. Steps marked ✅ are done; everything else is fo
 ## 5. Test the live site
 
 - [ ] `https://truwio.com` and `https://www.truwio.com` load with the padlock.
-- [ ] On your phone: scroll through every chapter. Try the menu, "I'm a buyer", "Skip the journey" and the EN/LV switch.
+- [ ] On your phone: scroll through every chapter. Try the menu, "I'm a buyer", the "Jump to" links and the EN/LV switch.
 - [ ] Contact form, in English and in Latvian: send a real message.
   - It arrives at kristofers@truwio.com, and not in spam.
   - **Reply** answers the person who wrote, not the website address.
