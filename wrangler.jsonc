@@ -20,7 +20,9 @@
   ],
   "vars": {
     "CONTACT_TO": "kristofers@truwio.com",
-    "CONTACT_FROM": "website@truwio.com"
+    "CONTACT_FROM": "website@truwio.com",
+    // Hostnames a Turnstile token may come from (production only; never localhost).
+    "TURNSTILE_HOSTNAMES": "truwio.com,www.truwio.com"
   },
   "observability": { "enabled": true },
   "workers_dev": true,

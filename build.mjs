@@ -134,6 +134,30 @@ function render(tpl, lang, page) {
     p.docBody = d.sections.map((x) => `<section id="${x.id}" aria-labelledby="${x.id}-h"><h2 id="${x.id}-h">${esc(x.title)}</h2>${phHtml(x.html)}</section>`).join('\n      ');
     p.docDraftNote = /\[\[/.test(JSON.stringify(d)) || isPh(cfg.legalEffectiveDate) ? `<p class="draft-note"><mark class="ph">[ ]</mark> ${esc(L.ui.draftNote)}</p>` : '';
   }
+  // Structured data for search engines, built as real JSON (only facts already shown on the page).
+  if (page.tpl === 'index.html') {
+    const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const faq = [];
+    for (let i = 1; t.faq[`q${i}`]; i++) faq.push({ '@type': 'Question', name: strip(t.faq[`q${i}`]), acceptedAnswer: { '@type': 'Answer', text: strip(t.faq[`a${i}`]) } });
+    const person = { '@type': 'Person', '@id': `${siteUrl}/#founder`, name: 'Kristofers Ķelpis', jobTitle: lang === 'lv' ? 'Dibinātājs' : 'Founder', image: `${siteUrl}/assets/img/kristofers-960.webp`, worksFor: { '@id': `${siteUrl}/#business` } };
+    if (!isPh(cfg.linkedin)) person.sameAs = [cfg.linkedin];
+    const business = {
+      '@type': 'ProfessionalService', '@id': `${siteUrl}/#business`, name: 'Truwio', url: `${siteUrl}/`,
+      logo: `${siteUrl}/assets/img/apple-touch-icon.png`, image: p.ogImage,
+      slogan: strip(t.footer.tagline), description: t.meta.description,
+      founder: { '@id': `${siteUrl}/#founder` },
+      areaServed: ['Latvia', 'Lithuania', 'Estonia', 'Europe'], knowsLanguage: ['en', 'lv'],
+      address: { '@type': 'PostalAddress', streetAddress: 'Tīnūžu šoseja 21', addressLocality: 'Ikšķile', addressRegion: 'Ogres novads', postalCode: 'LV-5052', addressCountry: 'LV' },
+    };
+    if (!isPh(cfg.email)) business.email = cfg.email;
+    const graph = [
+      { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: 'Truwio', inLanguage: ['en', 'lv'], publisher: { '@id': `${siteUrl}/#business` } },
+      { '@type': 'WebPage', '@id': `${p.canonical}#page`, url: p.canonical, name: t.meta.title, description: t.meta.description, inLanguage: lang, isPartOf: { '@id': `${siteUrl}/#website` }, about: { '@id': `${siteUrl}/#business` } },
+      business, person,
+    ];
+    if (faq.length) graph.push({ '@type': 'FAQPage', '@id': `${p.canonical}#faq`, inLanguage: lang, mainEntity: faq });
+    p.jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c').replace(/\n/g, '\n  ');
+  }
   const t0 = dict[lang];
   p.langSwitchHtml = other ? `<a class="lang-switch" href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch><span class="sr-only">${esc(t0.ui.langLabel)}: </span>${esc(t0.ui.switchTo)} <span class="lang-code" aria-hidden="true">${other}</span></a>` : '';
   p.langSwitchFooterHtml = other ? `<a href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch>${esc(t0.ui.switchTo)}</a>` : '';

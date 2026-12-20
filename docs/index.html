@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GEkGuhzyz/enrCynyfDy4a5g9B8IC2tzt/6HXD+moq4=' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Start of the journey: runs before anything is drawn, so there is no jump or flicker.
@@ -23,7 +23,7 @@
       }
     })();
   </script>
-  <title>Truwio - Trusted introductions to new markets</title>
+  <title>Truwio - Trusted B2B introductions to buyers in Latvia and the Baltics</title>
   <meta name="description" content="Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/">
@@ -58,16 +58,143 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "Truwio",
-    "slogan": "Trusted introductions to new markets",
-    "description": "Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.",
-    "url": "https://truwio.com/",
-    "inLanguage": "en",
-    "founder": { "@type": "Person", "name": "Kristofers Ķelpis" },
-    "areaServed": ["Latvia", "Lithuania", "Estonia", "Europe"],
-    "address": { "@type": "PostalAddress", "streetAddress": "Tīnūžu šoseja 21", "addressLocality": "Ikšķile", "addressRegion": "Ogres novads", "postalCode": "LV-5052", "addressCountry": "LV" },
-    "knowsLanguage": ["en", "lv"]
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://truwio.com/#website",
+        "url": "https://truwio.com/",
+        "name": "Truwio",
+        "inLanguage": [
+          "en",
+          "lv"
+        ],
+        "publisher": {
+          "@id": "https://truwio.com/#business"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://truwio.com/#page",
+        "url": "https://truwio.com/",
+        "name": "Truwio - Trusted B2B introductions to buyers in Latvia and the Baltics",
+        "description": "Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://truwio.com/#website"
+        },
+        "about": {
+          "@id": "https://truwio.com/#business"
+        }
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://truwio.com/#business",
+        "name": "Truwio",
+        "url": "https://truwio.com/",
+        "logo": "https://truwio.com/assets/img/apple-touch-icon.png",
+        "image": "https://truwio.com/assets/img/og-image.png",
+        "slogan": "Trusted introductions to new markets",
+        "description": "Truwio helps manufacturers and suppliers from Europe and Asia find real buyers in Latvia, the Baltics and Europe. Independent business development, paid mainly on results.",
+        "founder": {
+          "@id": "https://truwio.com/#founder"
+        },
+        "areaServed": [
+          "Latvia",
+          "Lithuania",
+          "Estonia",
+          "Europe"
+        ],
+        "knowsLanguage": [
+          "en",
+          "lv"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Tīnūžu šoseja 21",
+          "addressLocality": "Ikšķile",
+          "addressRegion": "Ogres novads",
+          "postalCode": "LV-5052",
+          "addressCountry": "LV"
+        },
+        "email": "kristofers@truwio.com"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://truwio.com/#founder",
+        "name": "Kristofers Ķelpis",
+        "jobTitle": "Founder",
+        "image": "https://truwio.com/assets/img/kristofers-960.webp",
+        "worksFor": {
+          "@id": "https://truwio.com/#business"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/kristoferskelpis/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://truwio.com/#faq",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Who pays you?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Whoever asks Truwio to work for them. Usually that is the supplier, who pays a commission or success fee on deals that come from Truwio's introductions, sometimes with a small monthly retainer. If you are a buyer and Truwio introduces you to a supplier it works for, there is no cost to you. If you would like Truwio to search for suppliers on your behalf, that is also possible on commission - always agreed in writing first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What kinds of products do you work with?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Products and services from manufacturers and suppliers in Europe and Asia that suit stores, e-stores, restaurants, distributors, dealers and companies. Not sure your product fits? Ask - you'll get an honest answer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you hold stock?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Truwio does not hold stock, import goods or sell in its own name. Buyers order directly from the supplier, and contracts, delivery and invoicing are between the two of you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which markets do you cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Latvia first, then the other Baltic countries - Lithuania and Estonia - and wider Europe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do we start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send a short message through the contact form. We'll have a call, I'll check whether there is a realistic market for your product, and if it makes sense we'll agree terms in writing before any outreach begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a written agreement?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, always. It sets out the rate, when commission is earned, the tail period for repeat orders and which of your existing customers are excluded."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you guarantee results?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. I work carefully to find the right contacts, but no one can guarantee that an introduction leads to a deal, or any particular sales or revenue. That is why most of my income is commission on deals that actually happen. Suppliers and buyers agree their own terms and check each other independently."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <script src="./assets/js/main.js" defer></script>
@@ -329,7 +456,7 @@
           </div>
 
           <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
-                data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="">
+                data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="0x4AAAAAAG5eoCLcSw-pTgxu">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">
