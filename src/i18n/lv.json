@@ -154,6 +154,7 @@
     "lead": "Pastāstiet nedaudz par savu produktu vai to, ko meklējat. Atbildēšu personiski 2 darba dienu laikā.",
     "name": "Vārds",
     "company": "Uzņēmums",
+    "companyHint": "atstājiet tukšu, ja uzņēmuma nav",
     "email": "E-pasts",
     "role": "Es esmu…",
     "roleSupplier": "Piegādātājs",
