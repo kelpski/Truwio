@@ -38,8 +38,8 @@
     "note": "Viena cilvēka pakalpojums ar personisku pieeju - jūs sadarbojaties tieši ar to, kurš dara darbu.",
     "scroll": "Ritiniet, lai uzzinātu vairāk",
     "explore": "Izpētiet ceļu",
-    "skip": "Izlaist ceļu:",
-    "skipLabel": "Izlaist ceļu",
+    "skip": "Pāriet uz:",
+    "skipLabel": "Pāriet uz sadaļu",
     "skipContact": "Kontakti"
   },
   "how": {
@@ -53,7 +53,7 @@
     "s3t": "Iepazīstināšana",
     "s3d": "Kad pircējs ir patiesi ieinteresēts, iepazīstinu jūs savā starpā, sniedzot abām pusēm vajadzīgo kontekstu.",
     "s4t": "Atbalsts līdz darījuma noslēgšanai",
-    "s4d": "Palieku iesaistīts paraugu, piedāvājumu, jautājumu un atkārtotu sazināšanos posmā, līdz darījums ir noslēgts."
+    "s4d": "Palieku iesaistīts paraugu, piedāvājumu, jautājumu un atkārtotas saziņas posmā, līdz darījums ir noslēgts."
   },
   "suppliers": {
     "kicker": "Piegādātājiem",
@@ -66,7 +66,7 @@
     "c3t": "Iepazīstināšana",
     "c3d": "Personiska iepazīstināšana ar cilvēkiem, kuri pieņem lēmumus. Nevis auksti saraksti vai masveida e-pasti.",
     "c4t": "Atbalsts darījumā",
-    "c4d": "Palīdzība saziņā, atkārtotā sazināšanās un praktiskos jautājumos - līdz parakstītam pasūtījumam.",
+    "c4d": "Palīdzība saziņā, atkārtotā sazināšanā un praktiskos jautājumos - līdz parakstītam pasūtījumam.",
     "resultsTitle": "Samaksa galvenokārt par rezultātu",
     "resultsText": "Truwio ienākumi galvenokārt ir komisija vai veiksmes maksa par darījumiem, kas izriet no tā iepazīstināšanas. Ja darbs nenoved pie darījuma, komisija nav jāmaksā - jūs maksājat tikai ikmēneša maksu, ja par to iepriekš vienojāmies.",
     "cta": "Pārrunāt jūsu produktu",

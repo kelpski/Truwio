@@ -38,8 +38,8 @@
     "note": "A one-person service with a personal approach - you deal directly with the person doing the work.",
     "scroll": "Scroll to learn more",
     "explore": "Explore the journey",
-    "skip": "Skip the journey:",
-    "skipLabel": "Skip the journey",
+    "skip": "Jump to:",
+    "skipLabel": "Jump to a section",
     "skipContact": "Contact"
   },
   "how": {
@@ -154,7 +154,7 @@
     "lead": "Tell me a little about your product, or what you're looking for. I'll reply personally within 2 working days.",
     "name": "Name",
     "company": "Company",
-    "companyHint": "leave blank if you don’t have one",
+    "companyHint": "leave blank if you don't have one",
     "email": "Email",
     "role": "I'm a…",
     "roleSupplier": "Supplier",
@@ -176,7 +176,7 @@
     "direct": "Or contact directly",
     "emailLabel": "Email",
     "linkedinLabel": "LinkedIn",
-    "mailSubject": "Enquiry via truwio website",
+    "mailSubject": "Enquiry via Truwio website",
     "headline": "Your next market starts with a connection.",
     "connected": "Connection made.",
     "notice": "I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service - after an automatic Cloudflare spam check. There is no newsletter. Details: <a href=\"{{p.privacy}}\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> (opens in a new tab).",

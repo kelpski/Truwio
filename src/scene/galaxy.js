@@ -631,6 +631,7 @@ export async function start({ canvas, state, globeUrl }) {
   })();
 
   /* ---------- Resize ---------- */
+  let calmNow = false;
   let Wpx = 0, Hpx = 0, mobile = false, layoutW = 0;
   // The canvas is sized to the screen height with the address bar hidden (100lvh), so phones
   // do not resize it - which clears the picture - every time the address bar moves.
@@ -651,7 +652,10 @@ export async function start({ canvas, state, globeUrl }) {
     layoutW = Math.min(Wpx, Hpx * 16 / 9);
     // Pixel budget: very large canvases (4K, 5K) render at a lower internal resolution.
     const budget = Math.sqrt(4.5e6 / (Wpx * Hpx));
-    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale, budget));
+    // Phones and tablets (calm mode): the 3D is only a background behind ordinary scrolling, so it is
+    // drawn at a lower resolution to leave the phone's graphics chip free for smooth scrolling.
+    calmNow = !!state.calm;
+    const dpr = Math.max(0.5, Math.min(window.devicePixelRatio || 1, tier.dpr * dprScale, budget, calmNow ? 1 : 9));
     renderer.setPixelRatio(dpr);
     renderer.setSize(Wpx, Hpx, false);
     camera.aspect = Wpx / Hpx;
@@ -663,6 +667,7 @@ export async function start({ canvas, state, globeUrl }) {
   };
   let dprScale = 1;
   resize(true);
+  let lastDraw = 0;
   window.addEventListener('resize', resize);
 
   /* ---------- Frame loop ---------- */
@@ -681,6 +686,10 @@ export async function start({ canvas, state, globeUrl }) {
 
   const frame = (now) => {
     raf = 0;
+    // Calm mode: 30 frames a second is plenty for a slow background, and halves the graphics work.
+    if (state.calm && now - lastDraw < 30) { if (running) raf = requestAnimationFrame(frame); return; }
+    lastDraw = now;
+    if (!!state.calm !== calmNow) { slowAcc = 0; slowN = 0; resize(true); }
     const dt = Math.min(0.064, (now - last) / 1000); last = now;
     const time = (now - t0) / 1000;
     shared.uTime.value = state.reduced ? 0 : time;
@@ -698,7 +707,7 @@ export async function start({ canvas, state, globeUrl }) {
       state.jump = null;
     }
     const prev = kS;
-    kS = reduced ? kT : kS + (kT - kS) * (1 - Math.exp(-dt * 3.4));
+    kS = reduced ? kT : kS + (kT - kS) * (1 - Math.exp(-dt * (state.calm ? 1.3 : 3.4)));
     if (Math.abs(kT - kS) < 1e-4) kS = kT;
     vel = MathUtils.lerp(vel, (kS - prev) / Math.max(dt, 1e-3), 0.2);
     const k = clamp(kS, 0, KMAX);
@@ -888,12 +897,14 @@ export async function start({ canvas, state, globeUrl }) {
 
     // Adaptive quality: if frames are consistently slow, lower resolution, then star count.
     frames++;
+    // Phones and tablets (calm) draw at 30 fps on purpose, so their slow mark is a missed 30 fps frame.
     if (frames > 30 && !reduced) {
       slowAcc += dt; slowN++;
+      const slow = calmNow ? 0.045 : 0.024;
       if (slowN >= 90) {
         const avg = slowAcc / slowN; slowAcc = 0; slowN = 0;
-        if (avg > 0.024 && dprScale > 0.6) { dprScale *= 0.8; resize(true); }
-        else if (avg > 0.024) stars.geometry.setDrawRange(0, Math.floor(stars.geometry.attributes.position.count * 0.6));
+        if (avg > slow && dprScale > 0.6) { dprScale *= 0.8; resize(true); }
+        else if (avg > slow) stars.geometry.setDrawRange(0, Math.floor(stars.geometry.attributes.position.count * 0.6));
       }
     }
     // Idle pause: after a few minutes with no input and the camera at rest, stop drawing

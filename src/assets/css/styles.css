@@ -169,7 +169,7 @@ mark.ph {
   color: var(--text-2); text-decoration: none; font-size: 0.93rem; font-weight: 500;
   transition: color 0.2s, background-color 0.2s;
 }
-.nav-menu a:not(.btn):hover, .nav-menu a[aria-current="true"] { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+.nav-menu a:not(.btn):hover, .nav-menu a:not(.btn)[aria-current="true"] { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 .nav-cta-li { margin-left: 8px; }
 .nav-toggle { display: none; }
 

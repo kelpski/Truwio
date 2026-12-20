@@ -71,11 +71,13 @@
   background: linear-gradient(90deg, var(--amber), var(--cyan)); box-shadow: 0 0 8px var(--cyan);
   transition: width 0.35s var(--ease);
 }
-.journey .nav-menu a:not(.btn):hover::after, .journey .nav-menu a[aria-current="true"]::after { width: 60%; }
-.journey .nav-menu a[aria-current="true"] { background: none; color: var(--text); }
+.journey .nav-menu a:not(.btn):hover::after, .journey .nav-menu a:not(.btn)[aria-current="true"]::after { width: 60%; }
+.journey .nav-menu a:not(.btn)[aria-current="true"] { background: none; color: var(--text); }
 .journey .lang-switch { margin-left: 4px; }
 @media (max-width: 1080px) {
   .journey .nav { order: 3; }
+  .journey .lang-switch { margin-left: auto; } /* switch and menu button sit at the right */
+  .journey .nav-menu { max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain; }
   .journey .nav-menu { top: 84px; left: var(--pad); right: var(--pad); border-radius: 22px; border: 1px solid var(--border); }
 }
 
@@ -105,6 +107,8 @@
 .rail-track { position: absolute; right: 14px; top: 16px; bottom: 16px; width: 1px; background: rgba(160, 200, 255, 0.14); }
 .rail-fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--cyan), var(--amber)); transform-origin: top; transform: scaleY(var(--journey, 0)); box-shadow: 0 0 8px rgba(46, 230, 255, 0.5); }
 .chapter-rail .rail-label:not(:hover) { pointer-events: none; }
+/* Narrower computer screens: only the current chapter's label shows (on hover or keyboard focus any label), so it never covers text */
+@media (max-width: 1500px) { .chapter-rail a[aria-current="step"]:not(:hover):not(:focus-visible) .rail-label { opacity: 0; } }
 @media (max-aspect-ratio: 1/1) and (max-width: 1200px) {
   .chapter-rail { right: 6px; }
   .chapter-rail ol { gap: 0; }
@@ -490,6 +494,7 @@
 /* ---------- Phones in landscape (short screens): compact type, scenes stacked ---------- */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   .journey .site-header { padding-top: 6px; }
+  .journey .nav-menu { top: 58px; max-height: calc(100svh - 66px); }
   .header-bar { height: 2.75rem; }
   .stage { padding-top: 3.75rem; padding-bottom: 0.75rem; }
   .hero-title { font-size: clamp(2rem, 1rem + 6vh, 2.6rem); margin-bottom: 0.25em; }
@@ -640,43 +645,93 @@
 }
 
 /* ==========================================================================
-   Paged mode (portrait touch screens; main.js adds .paged to <html>).
-   Every page is a fixed screen with its text centred vertically. Scrolling moves nothing
-   until the swap point; then the old page fades out and the new one fades and rises in.
+   Flow mode (phones and tablets; main.js adds .flow to <html>).
+   An ordinary scrolling page: chapters follow one another at their natural height, every scene and
+   step is shown, nothing is pinned or faded by the scroll position. The 3D galaxy stays behind as a
+   calm, dimmed background.
    ========================================================================== */
-.paged .chapter::after { display: none; }
-/* The chapters themselves are only scroll distance: they must not catch taps meant for the page on screen */
-.paged .chapter { pointer-events: none; }
-/* During a page change scrolling is frozen (this also stops a fling from carrying on) */
-.paged.page-turning, .paged.page-turning body { overflow: hidden; }
-.paged .stage {
-  position: fixed; inset: 0 0 auto 0; height: 100svh; min-height: 0; max-width: none; margin: 0;
-  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
-  padding: 5.25rem 2.6rem calc(1.25rem + env(safe-area-inset-bottom)) 1.1rem;
-  overflow: hidden; scrollbar-width: none;
-  opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity 0.32s var(--ease), visibility 0s linear 0.32s;
+.flow .chapter::after, .flow .chapter-rail, .flow .warp-flash { display: none; }
+.flow .galaxy.is-ready { opacity: 0.75; }
+.flow .stage {
+  position: relative; top: auto; min-height: 0; display: block; max-width: 46rem;
+  padding: 3.25rem 1.25rem 3.25rem !important; isolation: auto;
 }
-.paged .stage::-webkit-scrollbar { display: none; }
-.paged .stage.is-tall { overflow-y: auto; }
-.paged .chapter.is-page .stage { z-index: 1; opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.5s var(--ease) 0.18s, visibility 0s; }
-.paged .stage > .content { margin-block: auto; flex: none; opacity: 1; transform: none; will-change: auto; }
-/* Text backdrop: dark behind the text, fading out above and below so the 3D shows around it */
-.paged .content::before {
-  display: block; inset: -3.5rem -2.6rem -3.5rem -1.1rem;
-  background: linear-gradient(to bottom, rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.82) 3.5rem, rgba(5, 7, 15, 0.86) calc(100% - 3.5rem), rgba(5, 7, 15, 0));
+.flow .stage::before { display: none; }
+.flow .content, .flow .content.side-left, .flow .content.side-right {
+  opacity: 1 !important; transform: none !important; will-change: auto; max-width: none; margin: 0;
+  font-size: 16px; line-height: 1.6;
 }
-.paged .stage::before { display: none; }
-.paged .chapter-origin .stage { padding-bottom: calc(3.4rem + env(safe-area-inset-bottom)); }
-.paged .content-beats, .paged .phases { align-items: center; }
-/* The contact page scrolls inside itself and ends with the footer */
-.paged .chapter-contact .stage > .content { margin-top: 0.5rem; }
-.paged .chapter-contact .site-footer { flex: none; margin: 2.5rem -2.6rem calc(-1.25rem - env(safe-area-inset-bottom)) -1.1rem; padding: 2.5rem 2.6rem calc(1.5rem + env(safe-area-inset-bottom)) 1.1rem; background: rgba(5, 7, 15, 0.94); animation: none; }
-/* While typing: the header and the chapter dots step aside to leave room above the keyboard */
-.paged.typing .site-header, .paged.typing .chapter-rail, .paged.typing .explore { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
-.paged.typing .chapter-contact .stage { padding-top: 0.75rem; }
-/* The progress line follows scrolling smoothly; everything else waits for the swap point */
-.paged .chapter-rail { transition: opacity 0.2s ease; }
-@media (prefers-reduced-motion: reduce) {
-  .paged .stage, .paged .chapter.is-page .stage { transition: none; }
+/* Text backdrop: dark behind each section, soft at its top and bottom edges, so the 3D shows between sections */
+.flow .content::before {
+  display: block; inset: -2.75rem -1.25rem;
+  background: linear-gradient(to bottom, rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.84) 2.75rem, rgba(5, 7, 15, 0.84) calc(100% - 2.75rem), rgba(5, 7, 15, 0));
+}
+.flow .content-beats .beat::before { display: none; }
+/* Everything is visible straight away: no word-by-word or rising reveals */
+.flow .chapter .wi, .flow .chapter [data-rise] { transform: none !important; opacity: 1 !important; transition: none !important; }
+.flow.intro-play .site-header { animation: none; }
+
+/* 00: the hero fills the first screen, the 3D logo above, the text at the bottom */
+.flow .chapter-origin .stage { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 6rem !important; padding-bottom: 4.75rem !important; }
+.flow .chapter-origin .content::before { inset: -4rem -1.25rem -1.5rem; background: linear-gradient(to bottom, rgba(5, 7, 15, 0), rgba(5, 7, 15, 0.8) 4rem, rgba(5, 7, 15, 0.86)); }
+.flow .hero-title { font-size: clamp(2.5rem, 1.6rem + 4vw, 3.6rem); }
+.flow .explore { display: none; }
+
+/* 02 and 03: scenes one below another */
+.flow .content-beats { display: grid; gap: 3rem; min-height: 0; align-items: start; }
+.flow .content-beats .beat { grid-area: auto; opacity: 1; pointer-events: auto; transform: none; transition: none; max-width: none; justify-self: stretch; text-align: left; padding: 0; }
+.flow .beat-results p, .flow .beat-results .disclaimer, .flow .beat-results .pdf-link { margin-inline: 0; }
+.flow .beat-results h3 { justify-content: flex-start; }
+.flow .phases { display: grid; gap: 1.75rem; align-items: start; }
+.flow .phases > .phase { grid-area: auto; opacity: 1; pointer-events: auto; transform: none; transition: none; }
+.flow .services, .flow .beat-buyers .points { grid-template-columns: 1fr; }
+
+/* 01 and 04: all steps and markets lit */
+.flow .steps::after { transform: none; transition: none; }
+
+/* 05: photo beside the name */
+.flow .content-person { display: block; }
+.flow .portrait { float: right; width: 6rem; max-width: none; margin: 0.2rem 0 0.6rem 1rem; }
+.flow .portrait-ph, .flow .portrait img, .flow .portrait-light { border-radius: 50%; aspect-ratio: 1; }
+.flow .facts { grid-template-columns: repeat(3, auto); gap: 0.4rem 1.4rem; clear: both; }
+
+/* 07: contact, then the footer */
+.flow .content-contact { display: grid; grid-template-columns: 1fr; padding-top: 0; gap: 2.25rem; }
+.flow .chapter-contact .stage { padding-bottom: 1rem !important; }
+.flow .journey .site-footer, .flow .site-footer { padding-top: 3.5rem; }
+
+/* Links to a section land just below the floating header */
+.flow .chapter, .flow [data-beat], .flow .form { scroll-margin-top: 5rem; }
+
+/* Tablets: a little more room */
+@media (min-width: 701px) {
+  .flow .stage { padding: 4.5rem 2rem 4.5rem !important; }
+  .flow .content-person { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .flow .portrait { float: none; width: auto; margin: 0; }
+  .flow .portrait-ph, .flow .portrait img, .flow .portrait-light { border-radius: 22px; aspect-ratio: 6 / 7; }
+}
+/* Phones turned sideways: short screens, so a smaller hero */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .flow .chapter-origin .stage { min-height: 100svh; padding-top: 4rem !important; padding-bottom: 1.5rem !important; }
+  .flow .hero-title { font-size: 2.3rem; }
+  .flow .stage { max-width: 40rem; padding-block: 2.5rem !important; }
+}
+
+/* A dark band behind the floating header so text never reads through or above it while scrolling */
+.flow .site-header::before {
+  content: ""; position: absolute; inset: 0 0 -2.25rem 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(5, 7, 15, 0.97), rgba(5, 7, 15, 0.94) calc(100% - 2.75rem), rgba(5, 7, 15, 0));
+  opacity: 0; transition: opacity 0.3s;
+}
+.flow .site-header.is-scrolled::before, .flow .site-header.menu-open::before { opacity: 1; }
+/* Solid pill on phones: no backdrop blur to repaint on every scroll frame */
+.flow .site-header .header-bar, .flow .site-header.is-scrolled .header-bar { background: rgba(7, 11, 22, 0.94); backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* No endless decorative animations on phones: they force style, layout and paint work on every frame */
+.flow .btn-glow::after, .flow .explore-line::after { animation: none; }
+.flow .btn-ghost { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(7, 11, 22, 0.82); }
+.flow.galaxy-ready .galaxy-fallback { visibility: hidden; }
+
+/* Tablets: the text backdrop fades out at its sides too, so the 3D is not cut off by a hard edge */
+@media (min-width: 701px) {
+  .flow .content::before { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); inset-inline: -3.5rem; }
 }
