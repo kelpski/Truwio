@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U='; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js")</script>
   <title>Third-party licences - Truwio</title>
   <meta name="description" content="Open-source software, fonts and data used on the Truwio website, with their licences.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://truwio.com/licences/">
-  
+  <link rel="alternate" hreflang="en" href="https://truwio.com/licences/">
+  <link rel="alternate" hreflang="lv" href="https://truwio.com/lv/licences/">
+  <link rel="alternate" hreflang="x-default" href="https://truwio.com/licences/">
   <meta name="theme-color" content="#060912">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="article">
@@ -39,7 +41,7 @@
         <span class="brand-word">Truwio</span>
       </a>
       <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Back to the homepage</a>
-      
+      <a class="lang-switch" href="../lv/licences/index.html" hreflang="lv" lang="lv" data-lang-switch><span class="sr-only">Language: </span>Latviski <span class="lang-code" aria-hidden="true">lv</span></a>
     </div>
   </header>
 
@@ -47,14 +49,14 @@
     <article class="wrap prose legal-doc">
       <p class="kicker">Legal information</p>
       <h1>Third-party licences</h1>
-      <p class="doc-meta">Effective date: 15 December 2026 · Last updated: 15 December 2026 · Version 1.5</p>
+      <p class="doc-meta">Effective date: 20 December 2026 · Last updated: 20 December 2026 · Version 1.6</p>
       <p class="lead">This website uses the following third-party components. Each is used under its licence, and the licence texts are provided with the website. All other content - text, design, logo, 3D scenes, shaders and animations - was created for Truwio.</p>
-      
+
       <nav class="toc" aria-labelledby="toc-title">
         <h2 id="toc-title" class="toc-title">Contents</h2>
         <ol><li><a href="#components">Components</a></li><li><a href="#tools">Build tools</a></li></ol>
       </nav>
-      <section id="components" aria-labelledby="components-h"><h2 id="components-h">Components</h2><div class="table-wrap"><table class="legal-table"><thead><tr><th>Component</th><th>Used for</th><th>Licence</th><th>Copyright</th></tr></thead><tbody><tr><td>Inter (variable font)</td><td>Body text</td><td>SIL Open Font License 1.1 - <a href="../assets/fonts/OFL-Inter.txt">licence text</a></td><td>The Inter Project Authors</td></tr><tr><td>Space Grotesk (variable font)</td><td>Headings</td><td>SIL Open Font License 1.1 - <a href="../assets/fonts/OFL-SpaceGrotesk.txt">licence text</a></td><td>The Space Grotesk Project Authors</td></tr><tr><td>three.js 0.187.0</td><td>3D galaxy</td><td>MIT License - <a href="../assets/licences/three.js-MIT.txt">licence text</a></td><td>three.js authors</td></tr><tr><td>world-atlas 2.0.2</td><td>Land outlines used to build the globe dots</td><td>ISC License - <a href="../assets/licences/world-atlas-ISC.txt">licence text</a></td><td>Michael Bostock</td></tr><tr><td>Natural Earth (1:110m land)</td><td>Underlying map data in world-atlas</td><td>Public domain</td><td>Natural Earth</td></tr></tbody></table></div><p>Fonts and libraries are self-hosted; no third-party servers are contacted when you browse the website.</p></section>
+      <section id="components" aria-labelledby="components-h"><h2 id="components-h">Components</h2><div class="table-wrap"><table class="legal-table"><thead><tr><th>Component</th><th>Used for</th><th>Licence</th><th>Copyright</th></tr></thead><tbody><tr><td>Inter (variable font)</td><td>Body text</td><td>SIL Open Font License 1.1 - <a href="../assets/fonts/OFL-Inter.txt">licence text</a></td><td>The Inter Project Authors</td></tr><tr><td>Space Grotesk (variable font)</td><td>Headings</td><td>SIL Open Font License 1.1 - <a href="../assets/fonts/OFL-SpaceGrotesk.txt">licence text</a></td><td>The Space Grotesk Project Authors</td></tr><tr><td>three.js 0.187.0</td><td>3D galaxy</td><td>MIT License - <a href="../assets/licences/three.js-MIT.txt">licence text</a></td><td>three.js authors</td></tr><tr><td>world-atlas 2.0.2</td><td>Land outlines used to build the globe dots</td><td>ISC License - <a href="../assets/licences/world-atlas-ISC.txt">licence text</a></td><td>Michael Bostock</td></tr><tr><td>Natural Earth (1:110m land)</td><td>Underlying map data in world-atlas</td><td>Public domain</td><td>Natural Earth</td></tr></tbody></table></div><p>Fonts and libraries are self-hosted. The only third-party requests are the Cloudflare services described in the Privacy Policy (visitor statistics and the contact form spam check).</p></section>
       <section id="tools" aria-labelledby="tools-h"><h2 id="tools-h">Build tools</h2><p>The site is built with esbuild (MIT License), which is used only during development and is not part of the published website.</p></section>
       <p class="doc-back"><a class="btn btn-ghost" href="../index.html">Back to the homepage</a></p>
     </article>

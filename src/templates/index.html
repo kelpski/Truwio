@@ -144,7 +144,7 @@
           <p class="hero-sub" data-rise>{{t.hero.sub}}</p>
           <div class="hero-ctas" data-rise>
             <a class="btn btn-primary btn-glow" href="#suppliers" data-magnetic data-role-link="supplier">{{t.hero.ctaSupplier}}</a>
-            <a class="btn btn-ghost" href="#contact" data-magnetic>{{t.hero.ctaContact}}</a>
+            <a class="btn btn-ghost" href="#buyers" data-magnetic data-role-link="buyer">{{t.hero.ctaBuyer}}</a>
           </div>
           <p class="hero-note" data-rise>{{t.hero.note}}</p>
           <nav class="hero-skip" aria-label="{{a.hero.skipLabel}}" data-rise>
@@ -326,7 +326,7 @@
           </div>
 
           <form class="form" id="contact-form" action="{{ca.endpoint}}" method="post" novalidate data-rise
-                data-endpoint="{{ca.endpoint}}" data-email="{{ca.emailReal}}">
+                data-endpoint="{{ca.endpoint}}" data-email="{{ca.emailReal}}" data-turnstile="{{ca.turnstileKey}}">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
             <div class="field">
@@ -372,6 +372,10 @@
               <p>{{t.contact.notice}}</p>
               <p class="fine">{{t.contact.noticeHint}}</p>
             </div>
+
+            <!-- Cloudflare Turnstile spam check (only when a site key is set). It is invisible unless a visitor
+                 has to confirm they are human, and loads only once someone starts filling in the form. -->
+            <div class="field-full ts-slot" data-turnstile-slot></div>
 
             <div class="form-foot field-full">
               <p class="req-note"><span aria-hidden="true">*</span> {{t.contact.required}}</p>

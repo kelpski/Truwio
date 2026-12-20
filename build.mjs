@@ -13,6 +13,9 @@ const SOURCE_LANGS = ['en', 'lv']; // text files kept in src/ (checked against e
 const DEFAULT = 'en';
 
 const cfg = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
+// Optional Cloudflare services (site.config.json): Turnstile site key and Web Analytics (automatic beacon injection).
+const TURNSTILE_KEY = typeof cfg.turnstileSiteKey === 'string' && /^[0-9a-zA-Z_-]{10,}$/.test(cfg.turnstileSiteKey) ? cfg.turnstileSiteKey : '';
+const WEB_ANALYTICS = cfg.cloudflareWebAnalytics === true;
 const dict = Object.fromEntries(SOURCE_LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'i18n', `${l}.json`), 'utf8'))]));
 const legal = Object.fromEntries(SOURCE_LANGS.map((l) => [l, JSON.parse(readFileSync(join(SRC, 'legal', `${l}.json`), 'utf8'))]));
 const RELEASE = process.argv.includes('--release');
@@ -75,6 +78,8 @@ function configFor(lang) {
   c.vatRowHtml = isPh(cfg.vatNumber) ? '' : `<div><dt>${esc(dict[lang].footer.vat)}</dt><dd>${esc(cfg.vatNumber)}</dd></div>`;
   c.vatText = isPh(cfg.vatNumber) ? dict[lang].footer.vatNone : esc(cfg.vatNumber);
   c.endpoint = isPh(cfg.formEndpoint) ? '' : cfg.formEndpoint;
+  // Cloudflare Turnstile (spam check on the contact form). Empty site key = switched off.
+  c.turnstileKey = TURNSTILE_KEY;
   // Optional "Book a call" link (site.config.json: bookingUrl, bookingProvider). Hidden while empty.
   const booking = typeof cfg.bookingUrl === 'string' && /^https:\/\//.test(cfg.bookingUrl) ? cfg.bookingUrl : '';
   const bt = dict[lang].contact;
@@ -148,19 +153,22 @@ function render(tpl, lang, page) {
   });
   const html = sub(tpl);
   if (/\{\{/.test(html)) throw new Error(`Unrendered tag left in ${ctx}`);
-  return withCsp(html);
+  return withCsp(html.replace(/[ \t]+$/gm, '')); // drop indentation left by empty optional slots
 }
 
-// Content-Security-Policy, per page: only this site's own files (the contact form posts to /api/contact on the same site).
+// Content-Security-Policy, per page: only this site's own files (the contact form posts to /api/contact on the same site),
+// plus Cloudflare's analytics beacon and the Turnstile check when those are switched on in site.config.json.
 // Inline scripts are allowed by their SHA-256 hash (computed here), so no 'unsafe-inline' is needed.
 function withCsp(html) {
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g)]
     .map((m) => `'sha256-${createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
   const csp = [
-    "default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self'", "img-src 'self' data: blob:",
-    "font-src 'self'", "connect-src 'self'", "form-action 'self'",
+    "default-src 'self'",
+    ["script-src 'self'", ...hashes, WEB_ANALYTICS && 'https://static.cloudflareinsights.com', TURNSTILE_KEY && 'https://challenges.cloudflare.com'].filter(Boolean).join(' '),
+    "style-src 'self'", "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "form-action 'self'",
+    TURNSTILE_KEY && 'frame-src https://challenges.cloudflare.com',
     "base-uri 'self'", "object-src 'none'", "worker-src 'self' blob:", "manifest-src 'self'", 'upgrade-insecure-requests',
-  ].join('; ');
+  ].filter(Boolean).join('; ');
   return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n  <meta http-equiv="Content-Security-Policy" content="${csp}">`);
 }
 
@@ -195,6 +203,13 @@ try {
     entryPoints: [join(SRC, 'scene', 'galaxy.js')], bundle: true, format: 'esm', minify: true,
     target: ['es2020'], legalComments: 'eof', outfile: join(OUT, 'assets', 'js', 'galaxy.js'), logLevel: 'warning',
   });
+  // Minify the site's own script and styles in the output (sources in src/ stay readable).
+  const { transform } = await import('esbuild');
+  for (const [f, loader] of [['js/main.js', 'js'], ['css/styles.css', 'css'], ['css/journey.css', 'css']]) {
+    const file = join(OUT, 'assets', f);
+    const out = await transform(readFileSync(file, 'utf8'), { loader, minify: true, target: loader === 'js' ? 'es2020' : undefined, legalComments: 'none' });
+    writeFileSync(file, out.code);
+  }
 } catch (err) {
   if (err && err.code === 'ERR_MODULE_NOT_FOUND') {
     console.error('esbuild is missing: run `npm install` once, then `node build.mjs` again.');
@@ -257,7 +272,7 @@ if (!isPh(cfg.email)) {
   writeFileSync(join(OUT, '.well-known', 'security.txt'), `Contact: mailto:${cfg.email}\nExpires: ${expires}\nPreferred-Languages: en, lv\nCanonical: ${siteUrl}/.well-known/security.txt\n`);
 }
 
-const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint', 'bookingUrl', 'bookingProvider'].includes(k) && typeof v === 'string' && isPh(v)).map(([k]) => k);
+const left = Object.entries(cfg).filter(([k, v]) => !k.startsWith('_') && !['vatNumber', 'formEndpoint', 'bookingUrl', 'bookingProvider', 'turnstileSiteKey'].includes(k) && typeof v === 'string' && isPh(v)).map(([k]) => k);
 console.log(`Built ${pages.length * LANGS.length} pages into docs/.`);
 if (left.length) console.log(`Placeholders still in site.config.json: ${left.join(', ')}`);
 if (unfinished.length) {

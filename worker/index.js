@@ -56,6 +56,24 @@ const page = (title, body, status = 200) => new Response(
   { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'" } },
 );
 
+// Asks Cloudflare whether the Turnstile token from the form is genuine, unused and recent.
+async function verifyTurnstile(token, request, secret) {
+  if (!token || token.length > 2048) return false;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ secret, response: token, remoteip: request.headers.get('cf-connecting-ip') || undefined }),
+    });
+    const out = await res.json();
+    if (!out.success) console.warn('turnstile rejected', out['error-codes']);
+    return out.success === true;
+  } catch (e) {
+    console.error('turnstile check failed', e && e.message);
+    return false;
+  }
+}
+
 async function handleContact(request, env) {
   if (request.method !== 'POST') return json({ ok: false, error: 'method' }, 405);
 
@@ -76,7 +94,7 @@ async function handleContact(request, env) {
   const started = Number(form.t);
   if (!viaScript || !started) {
     const to = esc(env.CONTACT_TO);
-    return page('Please send your message by email', `<p>The contact form needs JavaScript to send messages. Please write to <a href="mailto:${to}">${to}</a> instead - your message reaches the same inbox.</p>`);
+    return page('Please send your message by email', `<p>The contact form needs JavaScript to send messages. Please write to <a href="mailto:${to}">${to}</a> instead - your message reaches the same inbox.</p><p lang="lv">Kontaktformai ziņu nosūtīšanai vajadzīgs JavaScript. Lūdzu, rakstiet uz <a href="mailto:${to}">${to}</a> - ziņa nonāks tajā pašā pastkastē.</p>`);
   }
 
   // Spam traps: a hidden field people leave empty, and a minimum time on the page.
@@ -85,6 +103,12 @@ async function handleContact(request, env) {
 
   const { v, errors } = validate(form);
   if (errors.length) return json({ ok: false, errors }, 422);
+
+  // Cloudflare Turnstile: checked only once the secret is set (Worker settings > Variables and Secrets).
+  if (env.TURNSTILE_SECRET) {
+    const human = await verifyTurnstile(String(form['cf-turnstile-response'] || ''), request, env.TURNSTILE_SECRET);
+    if (!human) return json({ ok: false, error: 'verify' }, 403);
+  }
 
   try {
     await env.EMAIL.send(buildMail(v, env));
