@@ -154,6 +154,7 @@
     "lead": "Tell me a little about your product, or what you're looking for. I'll reply personally within 2 working days.",
     "name": "Name",
     "company": "Company",
+    "companyHint": "leave blank if you don’t have one",
     "email": "Email",
     "role": "I'm a…",
     "roleSupplier": "Supplier",

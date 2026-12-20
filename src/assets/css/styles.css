@@ -256,6 +256,7 @@ mark.ph {
 @media (max-width: 600px) { .form { grid-template-columns: 1fr; } }
 .field > label, .roles legend { font: 500 0.92rem/1.3 var(--font-body); color: var(--text); }
 .req { color: var(--amber); }
+.opt { font-weight: 400; font-size: 0.85em; color: var(--muted); }
 .form input[type="text"], .form input[type="email"], .form textarea {
   width: 100%; padding: 13px 15px; border-radius: 12px;
   font: inherit; font-size: 1rem; color: var(--text);

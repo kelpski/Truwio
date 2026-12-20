@@ -38,11 +38,14 @@ export function buildMail(v, env) {
   const html = `<table style="border-collapse:collapse;font:14px/1.5 sans-serif">${rows.map(([k, x]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td><strong>${esc(x)}</strong></td></tr>`).join('')}</table>`
     + `<p style="font:14px/1.6 sans-serif;white-space:pre-wrap">${esc(v.message)}</p>`
     + `<p style="font:12px sans-serif;color:#888">Sent from the contact form on truwio.com. Reply to this email to answer ${esc(v.name)}.</p>`;
+  // The inbox shows the sender's company (or their name when they have none) as the "from" name,
+  // while the address stays Truwio's own; Reply still goes to the person who wrote.
+  const sender = (v.company || v.name).replace(/["<>\\@]/g, '').trim().slice(0, 70) || 'Truwio website';
   return {
     to: env.CONTACT_TO,
-    from: { email: env.CONTACT_FROM, name: 'Truwio website' },
+    from: { email: env.CONTACT_FROM, name: sender },
     replyTo: { email: v.email, name: v.name.slice(0, 100) },
-    subject: `New Truwio enquiry (${role.toLowerCase()}) - ${v.name}`.slice(0, 200),
+    subject: `${v.company ? `${v.company} - ` : ''}New ${role.toLowerCase()} enquiry from ${v.name}`.slice(0, 200),
     text,
     html,
   };
