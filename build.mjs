@@ -143,7 +143,7 @@ function render(tpl, lang, page) {
     if (!isPh(cfg.linkedin)) person.sameAs = [cfg.linkedin];
     const business = {
       '@type': 'ProfessionalService', '@id': `${siteUrl}/#business`, name: 'Truwio', url: `${siteUrl}/`,
-      logo: `${siteUrl}/assets/img/apple-touch-icon.png`, image: p.ogImage,
+      logo: `${siteUrl}/assets/img/favicon-512.png`, image: p.ogImage,
       slogan: strip(t.footer.tagline), description: t.meta.description,
       founder: { '@id': `${siteUrl}/#founder` },
       areaServed: ['Latvia', 'Lithuania', 'Estonia', 'Europe'], knowsLanguage: ['en', 'lv'],
@@ -199,6 +199,7 @@ function withCsp(html) {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(SRC, 'assets'), join(OUT, 'assets'), { recursive: true });
+cpSync(join(SRC, 'favicon.ico'), join(OUT, 'favicon.ico')); // browsers and Google ask for /favicon.ico
 
 const unfinished = [];
 for (const page of pages) {
@@ -261,6 +262,7 @@ writeFileSync(join(OUT, '_redirects'), LEGAL_DOCS.flatMap((d) => {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Page not found - Truwio</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
