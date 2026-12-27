@@ -312,6 +312,71 @@ mark.ph {
 .form-status.bad { color: #ff9a9a; }
 .form-summary { grid-column: 1 / -1; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,122,122,.5); background: rgba(255,122,122,.08); color: #ffc0c0; font-size: 0.93rem; }
 
+/* ---------- Contact form, one question at a time (main.js adds .is-wizard) ---------- */
+.form [hidden] { display: none !important; }
+html:not(.js) .wiz-top, html:not(.js) .wiz-done, html:not(.js) .step-foot { display: none; }
+.wiz-hint { margin-top: 0.7em; font-size: 0.92rem; color: var(--muted); }
+.wiz-top { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 40px; }
+.wiz-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px 6px 0; border: 0; background: none; cursor: pointer;
+  font: 500 0.95rem/1 var(--font-body); color: var(--text-2); border-radius: 8px; transition: color 0.2s;
+}
+.wiz-back::before { content: "\2190"; transition: transform 0.25s var(--ease); }
+.wiz-back:hover { color: var(--text); }
+.wiz-back:hover::before { transform: translateX(-3px); }
+.wiz-back:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wiz-count { margin: 0 0 0 auto; font-size: 0.85rem; color: var(--muted); }
+.wiz-bar { flex-basis: 100%; height: 3px; border-radius: 3px; background: rgba(160, 200, 255, 0.14); overflow: hidden; }
+.wiz-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--cyan)); transform-origin: left; transform: scaleX(0.25); transition: transform 0.45s var(--ease); }
+
+.form .wstep { grid-column: 1 / -1; display: grid; gap: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.form .wstep legend { padding: 0; margin: 0 0 14px; }
+.form .step-q { display: block; margin: 0; font: 600 clamp(1.3rem, 1rem + 1vw, 1.65rem)/1.25 var(--font-head); color: var(--text); letter-spacing: -0.01em; }
+.step-q:focus { outline: none; }
+.step-q .opt { font-family: var(--font-body); font-size: 0.6em; letter-spacing: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-wizard .wstep:not([hidden]), .wiz-done:not([hidden]) { animation: step-in 0.4s var(--ease) both; }
+}
+@keyframes step-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.choice {
+  position: relative; display: grid; gap: 5px; align-content: center; min-height: 60px; padding: 16px 46px 16px 18px; cursor: pointer;
+  border-radius: 14px; border: 1px solid var(--border-strong); background: rgba(3, 6, 14, 0.6);
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.25s, transform 0.2s var(--ease);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.choice strong { font: 600 1.04rem/1.3 var(--font-head); color: var(--text); }
+.choice span { font-size: 0.9rem; line-height: 1.45; color: var(--muted); }
+.choice::after { content: "\2192"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; color: var(--muted); transition: transform 0.25s var(--ease), color 0.2s; }
+@media (hover: hover) { /* on touch screens a hover look would stick to the next step's option under the finger */
+  .choice:hover { border-color: rgba(46, 230, 255, 0.6); background: rgba(46, 230, 255, 0.07); }
+  .choice:hover::after { color: var(--cyan); transform: translateX(3px); }
+  .choice-buyer:hover { border-color: rgba(255, 181, 71, 0.65); background: rgba(255, 181, 71, 0.07); }
+  .choice-buyer:hover::after { color: var(--amber); }
+}
+.choice:active { transform: scale(0.985); }
+.choices input:checked + .choice { border-color: var(--cyan); background: rgba(46, 230, 255, 0.13); box-shadow: 0 0 26px -8px rgba(46, 230, 255, 0.85); }
+.choices input:checked + .choice::after { content: "\2713"; color: var(--cyan); }
+.choices input:checked + .choice-buyer { border-color: var(--amber); background: rgba(255, 181, 71, 0.13); box-shadow: 0 0 26px -8px rgba(255, 181, 71, 0.85); }
+.choices input:checked + .choice-buyer::after { color: var(--amber); }
+.choices input:focus-visible + .choice { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wstep[aria-invalid="true"] .choice { border-color: #ff7a7a; }
+
+.step-foot { display: flex; justify-content: flex-end; }
+.step-details { grid-template-columns: 1fr 1fr; gap: 18px 22px !important; }
+.step-details .step-q, .step-details .field:last-child { grid-column: 1 / -1; }
+.wiz-done { display: grid; gap: 10px; justify-items: start; padding: 6px 0 4px; }
+.wiz-done .step-q { color: #7ff0c2; }
+.wiz-done p { margin: 0; color: var(--text-2); }
+.wiz-done .btn { margin-top: 8px; }
+.form-status.is-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) {
+  .choices, .step-details { grid-template-columns: 1fr; }
+  .step-foot .btn { width: 100%; }
+}
+
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--border); background: linear-gradient(to bottom, rgba(10,16,32,.6), var(--bg)); padding-top: 56px; }
 .footer-grid { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 36px; padding-bottom: 40px; }
