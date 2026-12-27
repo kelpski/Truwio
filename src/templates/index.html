@@ -305,51 +305,77 @@
             <p class="overline" data-rise><span class="ov-num">07</span> - {{t.chapters.c7}}</p>
             <h2 id="contact-title" data-split tabindex="-1">{{t.contact.headline}}</h2>
             <p class="lead" data-rise>{{t.contact.lead}}</p>
-            <div class="direct" data-rise>
-              <h3>{{t.contact.direct}}</h3>
-              <dl>
-                <div><dt>{{t.contact.emailLabel}}</dt><dd>{{c.emailHtml}}</dd></div>
-                <div><dt>{{t.contact.linkedinLabel}}</dt><dd>{{c.linkedinHtml}}</dd></div>
-                {{c.bookingRowHtml}}
-                <div><dt>{{t.contact.pdfLabel}}</dt><dd><a href="{{p.root}}assets/docs/truwio-supplier-overview.pdf" download>{{t.contact.pdfLink}}</a> <span class="meta">({{t.suppliers.pdfMeta}})</span></dd></div>
-              </dl>
-            </div>
+            <p class="wiz-hint" data-rise>{{t.contact.steps}}</p>
           </div>
 
           <form class="form" id="contact-form" action="{{ca.endpoint}}" method="post" novalidate data-rise
                 data-endpoint="{{ca.endpoint}}" data-email="{{ca.emailReal}}" data-turnstile="{{ca.turnstileKey}}">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
-            <div class="field">
-              <label for="f-name">{{t.contact.name}} <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
-              <p class="err" id="e-name" data-err-for="name"></p>
-            </div>
-            <div class="field">
-              <label for="f-company">{{t.contact.company}} <span class="opt">({{t.contact.companyHint}})</span></label>
-              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
-            </div>
-            <div class="field field-full">
-              <label for="f-email">{{t.contact.email}} <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
-              <p class="err" id="e-email" data-err-for="email"></p>
+            <!-- One question at a time (main.js shows one step; without JavaScript every step is shown). -->
+            <div class="wiz-top" data-wiz-top>
+              <button class="wiz-back" type="button" data-wiz-back>{{t.contact.back}}</button>
+              <p class="wiz-count" data-wiz-count aria-live="polite"></p>
+              <div class="wiz-bar" aria-hidden="true"><span data-wiz-bar></span></div>
             </div>
 
-            <fieldset class="field field-full roles" aria-describedby="e-role">
-              <legend>{{t.contact.role}} <span class="req" aria-hidden="true">*</span></legend>
-              <div class="seg">
+            <fieldset class="wstep roles" data-step="1" aria-describedby="e-role">
+              <legend><span class="step-q" tabindex="-1">{{t.contact.q1}}</span></legend>
+              <div class="choices">
                 <input type="radio" id="r-supplier" name="role" value="supplier" required>
-                <label for="r-supplier">{{t.contact.roleSupplier}}</label>
+                <label class="choice" for="r-supplier"><strong>{{t.contact.roleSupplierT}}</strong><span>{{t.contact.roleSupplierD}}</span></label>
                 <input type="radio" id="r-buyer" name="role" value="buyer">
-                <label for="r-buyer">{{t.contact.roleBuyer}}</label>
+                <label class="choice choice-buyer" for="r-buyer"><strong>{{t.contact.roleBuyerT}}</strong><span>{{t.contact.roleBuyerD}}</span></label>
               </div>
               <p class="err" id="e-role" data-err-for="role"></p>
             </fieldset>
 
-            <div class="field field-full">
-              <label for="f-message">{{t.contact.message}} <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="{{a.contact.messagePh}}" aria-describedby="e-message form-notice"></textarea>
+            <fieldset class="wstep" data-step="2" aria-describedby="e-topic">
+              <legend><span class="step-q" tabindex="-1">{{t.contact.q2}}</span></legend>
+              <div class="choices choices-list" data-for-role="supplier">
+                <input type="radio" id="t-s1" name="topic" value="{{a.contact.tS1}}" required>
+                <label class="choice" for="t-s1"><strong>{{t.contact.tS1}}</strong></label>
+                <input type="radio" id="t-s2" name="topic" value="{{a.contact.tS2}}">
+                <label class="choice" for="t-s2"><strong>{{t.contact.tS2}}</strong></label>
+                <input type="radio" id="t-s3" name="topic" value="{{a.contact.tS3}}">
+                <label class="choice" for="t-s3"><strong>{{t.contact.tS3}}</strong></label>
+                <input type="radio" id="t-s4" name="topic" value="{{a.contact.tQ}}">
+                <label class="choice" for="t-s4"><strong>{{t.contact.tQ}}</strong></label>
+              </div>
+              <div class="choices choices-list" data-for-role="buyer">
+                <input type="radio" id="t-b1" name="topic" value="{{a.contact.tB1}}">
+                <label class="choice choice-buyer" for="t-b1"><strong>{{t.contact.tB1}}</strong></label>
+                <input type="radio" id="t-b2" name="topic" value="{{a.contact.tB2}}">
+                <label class="choice choice-buyer" for="t-b2"><strong>{{t.contact.tB2}}</strong></label>
+                <input type="radio" id="t-b3" name="topic" value="{{a.contact.tQ}}">
+                <label class="choice choice-buyer" for="t-b3"><strong>{{t.contact.tQ}}</strong></label>
+              </div>
+              <p class="err" id="e-topic" data-err-for="topic"></p>
+            </fieldset>
+
+            <div class="wstep" data-step="3">
+              <label class="step-q" for="f-message" tabindex="-1">{{t.contact.q3}} <span class="opt">({{t.contact.optional}})</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="4800" placeholder="{{a.contact.messagePh}}" aria-describedby="e-message"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
+              <div class="step-foot"><button class="btn btn-primary" type="button" data-wiz-next>{{t.contact.next}}</button></div>
+            </div>
+
+            <div class="wstep step-details" data-step="4">
+              <p class="step-q" tabindex="-1">{{t.contact.q4}}</p>
+              <div class="field">
+                <label for="f-name">{{t.contact.name}} <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
+                <p class="err" id="e-name" data-err-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">{{t.contact.email}} <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email form-notice" inputmode="email">
+                <p class="err" id="e-email" data-err-for="email"></p>
+              </div>
+              <div class="field">
+                <label for="f-company">{{t.contact.company}} <span class="opt">({{t.contact.companyHint}})</span></label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
             </div>
 
             <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
@@ -359,21 +385,38 @@
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field-full form-notice" id="form-notice">
+            <div class="field-full form-notice" id="form-notice" data-step-part="4">
               <p>{{t.contact.notice}}</p>
               <p class="fine">{{t.contact.noticeHint}}</p>
             </div>
 
             <!-- Cloudflare Turnstile spam check (only when a site key is set). It is invisible unless a visitor
                  has to confirm they are human, and loads only once someone starts filling in the form. -->
-            <div class="field-full ts-slot" data-turnstile-slot></div>
+            <div class="field-full ts-slot" data-turnstile-slot data-step-part="4"></div>
 
-            <div class="form-foot field-full">
+            <div class="form-foot field-full" data-step-part="4">
               <p class="req-note"><span aria-hidden="true">*</span> {{t.contact.required}}</p>
               <button class="btn btn-primary btn-glow" type="submit" data-submit data-magnetic>{{t.contact.submit}}</button>
             </div>
             <p class="form-status field-full" role="status" aria-live="polite" data-form-status></p>
+
+            <div class="wiz-done field-full" data-wiz-done hidden>
+              <p class="step-q" tabindex="-1" data-done-title>{{t.contact.doneTitle}}</p>
+              <p>{{t.contact.doneText}}</p>
+              <button class="btn btn-ghost btn-sm" type="button" data-wiz-again>{{t.contact.again}}</button>
+            </div>
           </form>
+
+          <!-- After the form in the page, so phones reach the questions first; beside the intro on wide screens -->
+          <div class="direct" data-rise>
+            <h3>{{t.contact.direct}}</h3>
+            <dl>
+              <div><dt>{{t.contact.emailLabel}}</dt><dd>{{c.emailHtml}}</dd></div>
+              <div><dt>{{t.contact.linkedinLabel}}</dt><dd>{{c.linkedinHtml}}</dd></div>
+              {{c.bookingRowHtml}}
+              <div><dt>{{t.contact.pdfLabel}}</dt><dd><a href="{{p.root}}assets/docs/truwio-supplier-overview.pdf" download>{{t.contact.pdfLink}}</a> <span class="meta">({{t.suppliers.pdfMeta}})</span></dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>

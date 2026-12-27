@@ -447,51 +447,77 @@
             <p class="overline" data-rise><span class="ov-num">07</span> - Kontakti</p>
             <h2 id="contact-title" data-split tabindex="-1">Jūsu nākamais tirgus sākas ar vienu savienojumu.</h2>
             <p class="lead" data-rise>Pastāstiet nedaudz par savu produktu vai to, ko meklējat. Atbildēšu personiski 2 darba dienu laikā.</p>
-            <div class="direct" data-rise>
-              <h3>Vai sazinieties tieši</h3>
-              <dl>
-                <div><dt>E-pasts</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
-                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristoferskelpis/" rel="noopener me" target="_blank">linkedin.com/in/kristoferskelpis</a></dd></div>
-
-                <div><dt>Pārskats</dt><dd><a href="../assets/docs/truwio-supplier-overview.pdf" download>Vienas lapas pārskats piegādātājiem</a> <span class="meta">(PDF, 185 KB)</span></dd></div>
-              </dl>
-            </div>
+            <p class="wiz-hint" data-rise>Aptuveni minūte - 4 īsi soļi.</p>
           </div>
 
           <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
                 data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="0x4AAAAAAG5eoCLcSw-pTgxu">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
-            <div class="field">
-              <label for="f-name">Vārds <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
-              <p class="err" id="e-name" data-err-for="name"></p>
-            </div>
-            <div class="field">
-              <label for="f-company">Uzņēmums <span class="opt">(atstājiet tukšu, ja uzņēmuma nav)</span></label>
-              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
-            </div>
-            <div class="field field-full">
-              <label for="f-email">E-pasts <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
-              <p class="err" id="e-email" data-err-for="email"></p>
+            <!-- One question at a time (main.js shows one step; without JavaScript every step is shown). -->
+            <div class="wiz-top" data-wiz-top>
+              <button class="wiz-back" type="button" data-wiz-back>Atpakaļ</button>
+              <p class="wiz-count" data-wiz-count aria-live="polite"></p>
+              <div class="wiz-bar" aria-hidden="true"><span data-wiz-bar></span></div>
             </div>
 
-            <fieldset class="field field-full roles" aria-describedby="e-role">
-              <legend>Es esmu… <span class="req" aria-hidden="true">*</span></legend>
-              <div class="seg">
+            <fieldset class="wstep roles" data-step="1" aria-describedby="e-role">
+              <legend><span class="step-q" tabindex="-1">Kas jūs esat?</span></legend>
+              <div class="choices">
                 <input type="radio" id="r-supplier" name="role" value="supplier" required>
-                <label for="r-supplier">Piegādātājs</label>
+                <label class="choice" for="r-supplier"><strong>Es pārdodu produktu</strong><span>Ražotājs vai piegādātājs, kas meklē pircējus</span></label>
                 <input type="radio" id="r-buyer" name="role" value="buyer">
-                <label for="r-buyer">Pircējs</label>
+                <label class="choice choice-buyer" for="r-buyer"><strong>Es meklēju produktus</strong><span>Veikals, restorāns, izplatītājs vai cits uzņēmums</span></label>
               </div>
               <p class="err" id="e-role" data-err-for="role"></p>
             </fieldset>
 
-            <div class="field field-full">
-              <label for="f-message">Ziņa <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="Ko jūs ražojat vai ko meklējat?" aria-describedby="e-message form-notice"></textarea>
+            <fieldset class="wstep" data-step="2" aria-describedby="e-topic">
+              <legend><span class="step-q" tabindex="-1">Kas jums palīdzētu visvairāk?</span></legend>
+              <div class="choices choices-list" data-for-role="supplier">
+                <input type="radio" id="t-s1" name="topic" value="Pircēji Latvijā" required>
+                <label class="choice" for="t-s1"><strong>Pircēji Latvijā</strong></label>
+                <input type="radio" id="t-s2" name="topic" value="Viss Baltijas tirgus">
+                <label class="choice" for="t-s2"><strong>Viss Baltijas tirgus</strong></label>
+                <input type="radio" id="t-s3" name="topic" value="Pircēji visā Eiropā">
+                <label class="choice" for="t-s3"><strong>Pircēji visā Eiropā</strong></label>
+                <input type="radio" id="t-s4" name="topic" value="Vispirms gribu uzdot jautājumu">
+                <label class="choice" for="t-s4"><strong>Vispirms gribu uzdot jautājumu</strong></label>
+              </div>
+              <div class="choices choices-list" data-for-role="buyer">
+                <input type="radio" id="t-b1" name="topic" value="Konkrēts produkts">
+                <label class="choice choice-buyer" for="t-b1"><strong>Konkrēts produkts</strong></label>
+                <input type="radio" id="t-b2" name="topic" value="Jauni piegādātāji manā jomā">
+                <label class="choice choice-buyer" for="t-b2"><strong>Jauni piegādātāji manā jomā</strong></label>
+                <input type="radio" id="t-b3" name="topic" value="Vispirms gribu uzdot jautājumu">
+                <label class="choice choice-buyer" for="t-b3"><strong>Vispirms gribu uzdot jautājumu</strong></label>
+              </div>
+              <p class="err" id="e-topic" data-err-for="topic"></p>
+            </fieldset>
+
+            <div class="wstep" data-step="3">
+              <label class="step-q" for="f-message" tabindex="-1">Kas man būtu jāzina? <span class="opt">(nav obligāti)</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="4800" placeholder="Ko jūs ražojat vai ko meklējat?" aria-describedby="e-message"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
+              <div class="step-foot"><button class="btn btn-primary" type="button" data-wiz-next>Tālāk</button></div>
+            </div>
+
+            <div class="wstep step-details" data-step="4">
+              <p class="step-q" tabindex="-1">Kur jums atbildēt?</p>
+              <div class="field">
+                <label for="f-name">Vārds <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
+                <p class="err" id="e-name" data-err-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">E-pasts <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email form-notice" inputmode="email">
+                <p class="err" id="e-email" data-err-for="email"></p>
+              </div>
+              <div class="field">
+                <label for="f-company">Uzņēmums <span class="opt">(atstājiet tukšu, ja uzņēmuma nav)</span></label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
             </div>
 
             <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
@@ -501,21 +527,38 @@
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field-full form-notice" id="form-notice">
+            <div class="field-full form-notice" id="form-notice" data-step-part="4">
               <p>Šos datus izmantoju tikai, lai atbildētu uz jūsu jautājumu un, ja vēlaties, pārrunātu sadarbību. Jūsu ziņa pēc automātiskas Cloudflare surogātpasta pārbaudes nonāk tieši manā e-pastā - bez trešās puses formu pakalpojuma. Jaunumu vēstuļu nav. Sīkāk: <a href="../lv/privacy/index.html" target="_blank" rel="noopener">Privātuma politika</a> (atveras jaunā cilnē).</p>
               <p class="fine">Lūdzu, nenorādiet konfidenciālu vai sensitīvu personas informāciju.</p>
             </div>
 
             <!-- Cloudflare Turnstile spam check (only when a site key is set). It is invisible unless a visitor
                  has to confirm they are human, and loads only once someone starts filling in the form. -->
-            <div class="field-full ts-slot" data-turnstile-slot></div>
+            <div class="field-full ts-slot" data-turnstile-slot data-step-part="4"></div>
 
-            <div class="form-foot field-full">
+            <div class="form-foot field-full" data-step-part="4">
               <p class="req-note"><span aria-hidden="true">*</span> Obligāts</p>
               <button class="btn btn-primary btn-glow" type="submit" data-submit data-magnetic>Nosūtīt ziņu</button>
             </div>
             <p class="form-status field-full" role="status" aria-live="polite" data-form-status></p>
+
+            <div class="wiz-done field-full" data-wiz-done hidden>
+              <p class="step-q" tabindex="-1" data-done-title>Paldies - jūsu ziņa ir ceļā.</p>
+              <p>Atbildēšu personīgi 2 darba dienu laikā.</p>
+              <button class="btn btn-ghost btn-sm" type="button" data-wiz-again>Nosūtīt vēl vienu ziņu</button>
+            </div>
           </form>
+
+          <!-- After the form in the page, so phones reach the questions first; beside the intro on wide screens -->
+          <div class="direct" data-rise>
+            <h3>Vai sazinieties tieši</h3>
+            <dl>
+              <div><dt>E-pasts</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristoferskelpis/" rel="noopener me" target="_blank">linkedin.com/in/kristoferskelpis</a></dd></div>
+
+              <div><dt>Pārskats</dt><dd><a href="../assets/docs/truwio-supplier-overview.pdf" download>Vienas lapas pārskats piegādātājiem</a> <span class="meta">(PDF, 185 KB)</span></dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>

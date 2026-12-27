@@ -85,10 +85,11 @@
   window.addEventListener('pageshow', () => body.classList.remove('page-leave'));
 
   /* ---------- Contact role pre-selection ---------- */
+  // "I'm a buyer", "Discuss your product" and the like answer the form's first question for the visitor.
   document.querySelectorAll('[data-role-link]').forEach((a) => {
     a.addEventListener('click', () => {
       const radio = document.querySelector(`input[name="role"][value="${a.dataset.roleLink}"]`);
-      if (radio) radio.checked = true;
+      if (radio) { radio.checked = true; window.dispatchEvent(new CustomEvent('truwio:role', { detail: a.dataset.roleLink })); }
     });
   });
 
@@ -500,8 +501,9 @@
       name: { el: form.elements.name, test: (v) => v.trim().length > 0, msg: 'errName' },
       email: { el: form.elements.email, test: (v) => emailRe.test(v.trim()), msg: 'errEmail' },
       role: { el: form.querySelector('.roles'), test: () => !!form.querySelector('input[name="role"]:checked'), msg: 'errRole' },
-      message: { el: form.elements.message, test: (v) => v.trim().length > 1, msg: 'errMessage' },
+      topic: { el: form.querySelector('[data-step="2"]'), test: () => !!form.querySelector('input[name="topic"]:checked:not(:disabled)'), msg: 'errTopic' },
     };
+    const radioKey = (key) => key === 'role' || key === 'topic';
     const setErr = (key, on) => {
       const f = fields[key];
       const out = form.querySelector(`[data-err-for="${key}"]`);
@@ -510,7 +512,7 @@
     };
     const check = (key) => {
       const f = fields[key];
-      const v = key !== 'role' && f.el.value !== undefined ? f.el.value : '';
+      const v = !radioKey(key) && f.el.value !== undefined ? f.el.value : '';
       const ok = f.test(v);
       setErr(key, !ok);
       return ok;
@@ -519,30 +521,101 @@
     // not on blur. Re-checking on blur changed the layout between mouse-down and mouse-up on the
     // next control (the error line disappeared), so that click was lost.
     Object.keys(fields).forEach((key) => {
-      const ev = key === 'role' ? 'change' : 'input';
-      const target = key === 'role' ? form.querySelectorAll('input[name="role"]') : [fields[key].el];
+      const ev = radioKey(key) ? 'change' : 'input';
+      const target = radioKey(key) ? form.querySelectorAll(`input[name="${key}"]`) : [fields[key].el];
       target.forEach((t) => t.addEventListener(ev, () => {
         if (fields[key].el.getAttribute('aria-invalid') !== 'true') return;
-        const v = key !== 'role' && fields[key].el.value !== undefined ? fields[key].el.value : '';
+        const v = !radioKey(key) && fields[key].el.value !== undefined ? fields[key].el.value : '';
         if (fields[key].test(v)) setErr(key, false);
       }));
     });
 
+    /* ---------- One question at a time ----------
+       Steps: 1 who you are, 2 what would help (options depend on step 1), 3 a few words (optional),
+       4 where to reply. Picking an option moves on by itself; Back returns. All answers live in the
+       one form, so sending works exactly as before. */
+    const steps = [...form.querySelectorAll('[data-step]')];
+    const total = steps.length;
+    const top = form.querySelector('[data-wiz-top]');
+    const back = form.querySelector('[data-wiz-back]');
+    const count = form.querySelector('[data-wiz-count]');
+    const bar = form.querySelector('[data-wiz-bar]');
+    const done = form.querySelector('[data-wiz-done]');
+    let at = 1;
+    form.classList.add('is-wizard');
+    const roleNow = () => (form.querySelector('input[name="role"]:checked') || {}).value;
+    const syncTopics = () => {
+      const role = roleNow();
+      form.querySelectorAll('[data-for-role]').forEach((g) => {
+        const on = g.dataset.forRole === role;
+        g.hidden = !on;
+        g.querySelectorAll('input').forEach((i) => { i.disabled = !on; if (!on) i.checked = false; });
+      });
+    };
+    const show = (n, { focus = true } = {}) => {
+      at = Math.max(1, Math.min(total, n));
+      if (at >= 2) syncTopics();
+      steps.forEach((st) => { st.hidden = Number(st.dataset.step) !== at; });
+      form.querySelectorAll('[data-step-part]').forEach((el) => { el.hidden = Number(el.dataset.stepPart) !== at; });
+      done.hidden = true; top.hidden = false;
+      back.hidden = at === 1;
+      count.textContent = (S.stepOf || '{n} / {total}').replace('{n}', at).replace('{total}', total);
+      bar.style.transform = `scaleX(${at / total})`;
+      summary.hidden = true;
+      if (focus) {
+        // On the last step go straight to the first box to fill in; elsewhere the question is read out.
+        const target = at === total ? form.elements.name : steps[at - 1].querySelector('.step-q');
+        target.focus({ preventScroll: true });
+        const r = form.getBoundingClientRect();
+        const hb = header ? header.getBoundingClientRect().bottom : 0;
+        if (r.top < hb || r.top > window.innerHeight * 0.6) window.scrollBy({ top: r.top - hb - 16, behavior: state.reduced ? 'instant' : 'smooth' });
+      }
+    };
+    const advanceFrom = (input) => {
+      const n = Number(input.closest('[data-step]').dataset.step);
+      setErr(input.name, false);
+      setTimeout(() => show(n + 1), state.reduced ? 0 : 180); // a moment to see the choice light up
+    };
+    // A pick moves on by itself when made with a tap, a click, Space or Enter - not while arrowing
+    // through the options with the keyboard (that only selects; Enter then moves on).
+    let keyPick = false;
+    form.addEventListener('keydown', (e) => {
+      if (!e.target.matches('input[type="radio"]')) return;
+      keyPick = e.key === ' ';
+      if (e.key === 'Enter') { e.preventDefault(); e.target.checked = true; e.target.dispatchEvent(new Event('change', { bubbles: true })); advanceFrom(e.target); }
+    });
+    form.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener('click', (e) => {
+      if (e.detail > 0 || keyPick) advanceFrom(r);
+      keyPick = false;
+    }));
+    form.querySelectorAll('[data-wiz-next]').forEach((b) => b.addEventListener('click', () => show(at + 1)));
+    back.addEventListener('click', () => show(at - 1));
+    window.addEventListener('truwio:role', () => show(2, { focus: false }));
+    form.querySelector('[data-wiz-again]').addEventListener('click', () => { status.textContent = ''; status.className = 'form-status field-full'; show(1); });
+    show(1, { focus: false });
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       status.textContent = ''; status.className = 'form-status field-full';
-      const bad = Object.keys(fields).filter((k) => !check(k));
+      if (at < total) { show(at + 1); return; } // Enter on an earlier step just moves on
+      const bad = ['role', 'topic', 'name', 'email'].filter((k) => !check(k));
       if (bad.length) {
+        const first = fields[bad[0]].el;
+        const stepOf = Number(first.closest('[data-step]').dataset.step);
+        if (stepOf !== at) show(stepOf, { focus: false });
         summary.hidden = false;
         summary.textContent = S.errSummary || '';
-        const first = fields[bad[0]].el;
-        (first.matches('fieldset, .roles') ? first.querySelector('input') : first).focus();
+        (first.matches('fieldset') ? first.querySelector('input:not(:disabled)') : first).focus();
         return;
       }
       summary.hidden = true;
       if (form.elements._gotcha.value) return; // spam trap filled (the server checks it too)
 
       const data = new FormData(form);
+      // The chosen option heads the message, so the email reads "Interested in: ..." and then the words.
+      const words = String(data.get('message') || '').trim();
+      data.set('message', `${S.topicLine || 'Interested in'}: ${data.get('topic')}${words ? `\n\n${words}` : ''}`);
+      data.delete('topic');
 
       if (!endpoint) {
         if (email) {
@@ -574,14 +647,20 @@
           // The endpoint explains rejections as { errors: [{ field, code }] }: mark those fields.
           const body = await res.json().catch(() => ({}));
           (body.errors || []).forEach((er) => { if (er.field && fields[er.field]) setErr(er.field, true); });
+          const firstBad = (body.errors || []).map((er) => fields[er.field]).find(Boolean);
+          if (firstBad) show(Number(firstBad.el.closest('[data-step]').dataset.step), { focus: false });
           // A short reason (e.g. "verify" or Cloudflare's E_... code) is shown after the message,
           // so a setup problem can be read straight off the page.
           throw new Error(String(body.code || body.error || res.status));
         }
         form.reset();
         Object.keys(fields).forEach((k) => fields[k].el.removeAttribute('aria-invalid'));
-        status.textContent = S.success || 'OK';
-        status.classList.add('ok');
+        status.textContent = S.success || 'OK'; // read out by screen readers; the panel below says it on screen
+        status.classList.add('ok', 'is-quiet');
+        steps.forEach((st) => { st.hidden = true; });
+        form.querySelectorAll('[data-step-part]').forEach((el) => { el.hidden = true; });
+        top.hidden = true; done.hidden = false;
+        done.querySelector('.step-q').focus({ preventScroll: true });
         // Only a delivered message completes the connection in the galaxy.
         state.success = performance.now(); if (state.wake) state.wake();
         window.dispatchEvent(new CustomEvent('truwio:connected'));

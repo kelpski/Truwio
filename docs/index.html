@@ -447,51 +447,77 @@
             <p class="overline" data-rise><span class="ov-num">07</span> - Contact</p>
             <h2 id="contact-title" data-split tabindex="-1">Your next market starts with a connection.</h2>
             <p class="lead" data-rise>Tell me a little about your product, or what you're looking for. I'll reply personally within 2 working days.</p>
-            <div class="direct" data-rise>
-              <h3>Or contact directly</h3>
-              <dl>
-                <div><dt>Email</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
-                <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristoferskelpis/" rel="noopener me" target="_blank">linkedin.com/in/kristoferskelpis</a></dd></div>
-
-                <div><dt>Overview</dt><dd><a href="./assets/docs/truwio-supplier-overview.pdf" download>One-page overview for suppliers</a> <span class="meta">(PDF, 185 KB)</span></dd></div>
-              </dl>
-            </div>
+            <p class="wiz-hint" data-rise>About a minute - 4 quick steps.</p>
           </div>
 
           <form class="form" id="contact-form" action="/api/contact" method="post" novalidate data-rise
                 data-endpoint="/api/contact" data-email="kristofers@truwio.com" data-turnstile="0x4AAAAAAG5eoCLcSw-pTgxu">
             <div class="form-summary" role="alert" data-form-summary hidden></div>
 
-            <div class="field">
-              <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
-              <p class="err" id="e-name" data-err-for="name"></p>
-            </div>
-            <div class="field">
-              <label for="f-company">Company <span class="opt">(leave blank if you don't have one)</span></label>
-              <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
-            </div>
-            <div class="field field-full">
-              <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
-              <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email" inputmode="email">
-              <p class="err" id="e-email" data-err-for="email"></p>
+            <!-- One question at a time (main.js shows one step; without JavaScript every step is shown). -->
+            <div class="wiz-top" data-wiz-top>
+              <button class="wiz-back" type="button" data-wiz-back>Back</button>
+              <p class="wiz-count" data-wiz-count aria-live="polite"></p>
+              <div class="wiz-bar" aria-hidden="true"><span data-wiz-bar></span></div>
             </div>
 
-            <fieldset class="field field-full roles" aria-describedby="e-role">
-              <legend>I'm a… <span class="req" aria-hidden="true">*</span></legend>
-              <div class="seg">
+            <fieldset class="wstep roles" data-step="1" aria-describedby="e-role">
+              <legend><span class="step-q" tabindex="-1">Who are you?</span></legend>
+              <div class="choices">
                 <input type="radio" id="r-supplier" name="role" value="supplier" required>
-                <label for="r-supplier">Supplier</label>
+                <label class="choice" for="r-supplier"><strong>I sell a product</strong><span>Manufacturer or supplier looking for buyers</span></label>
                 <input type="radio" id="r-buyer" name="role" value="buyer">
-                <label for="r-buyer">Buyer</label>
+                <label class="choice choice-buyer" for="r-buyer"><strong>I'm looking for products</strong><span>Store, restaurant, distributor or other company</span></label>
               </div>
               <p class="err" id="e-role" data-err-for="role"></p>
             </fieldset>
 
-            <div class="field field-full">
-              <label for="f-message">Message <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="f-message" name="message" rows="4" required maxlength="5000" placeholder="What do you make, or what are you looking for?" aria-describedby="e-message form-notice"></textarea>
+            <fieldset class="wstep" data-step="2" aria-describedby="e-topic">
+              <legend><span class="step-q" tabindex="-1">What would help most?</span></legend>
+              <div class="choices choices-list" data-for-role="supplier">
+                <input type="radio" id="t-s1" name="topic" value="Buyers in Latvia" required>
+                <label class="choice" for="t-s1"><strong>Buyers in Latvia</strong></label>
+                <input type="radio" id="t-s2" name="topic" value="The whole Baltic market">
+                <label class="choice" for="t-s2"><strong>The whole Baltic market</strong></label>
+                <input type="radio" id="t-s3" name="topic" value="Buyers across Europe">
+                <label class="choice" for="t-s3"><strong>Buyers across Europe</strong></label>
+                <input type="radio" id="t-s4" name="topic" value="I have a question first">
+                <label class="choice" for="t-s4"><strong>I have a question first</strong></label>
+              </div>
+              <div class="choices choices-list" data-for-role="buyer">
+                <input type="radio" id="t-b1" name="topic" value="A specific product">
+                <label class="choice choice-buyer" for="t-b1"><strong>A specific product</strong></label>
+                <input type="radio" id="t-b2" name="topic" value="New suppliers in my field">
+                <label class="choice choice-buyer" for="t-b2"><strong>New suppliers in my field</strong></label>
+                <input type="radio" id="t-b3" name="topic" value="I have a question first">
+                <label class="choice choice-buyer" for="t-b3"><strong>I have a question first</strong></label>
+              </div>
+              <p class="err" id="e-topic" data-err-for="topic"></p>
+            </fieldset>
+
+            <div class="wstep" data-step="3">
+              <label class="step-q" for="f-message" tabindex="-1">Anything I should know? <span class="opt">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" maxlength="4800" placeholder="What do you make, or what are you looking for?" aria-describedby="e-message"></textarea>
               <p class="err" id="e-message" data-err-for="message"></p>
+              <div class="step-foot"><button class="btn btn-primary" type="button" data-wiz-next>Next</button></div>
+            </div>
+
+            <div class="wstep step-details" data-step="4">
+              <p class="step-q" tabindex="-1">Where should I reply?</p>
+              <div class="field">
+                <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-name">
+                <p class="err" id="e-name" data-err-for="name"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="e-email form-notice" inputmode="email">
+                <p class="err" id="e-email" data-err-for="email"></p>
+              </div>
+              <div class="field">
+                <label for="f-company">Company <span class="opt">(leave blank if you don't have one)</span></label>
+                <input id="f-company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
             </div>
 
             <!-- Spam trap: hidden from people, left empty by them. The endpoint (worker/index.js) silently
@@ -501,21 +527,38 @@
               <input id="f-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="field-full form-notice" id="form-notice">
+            <div class="field-full form-notice" id="form-notice" data-step-part="4">
               <p>I use these details only to reply to your enquiry and, if you wish, to discuss working together. Your message goes straight to my email - no third-party form service - after an automatic Cloudflare spam check. There is no newsletter. Details: <a href="./privacy/index.html" target="_blank" rel="noopener">Privacy Policy</a> (opens in a new tab).</p>
               <p class="fine">Please do not include confidential or sensitive personal information.</p>
             </div>
 
             <!-- Cloudflare Turnstile spam check (only when a site key is set). It is invisible unless a visitor
                  has to confirm they are human, and loads only once someone starts filling in the form. -->
-            <div class="field-full ts-slot" data-turnstile-slot></div>
+            <div class="field-full ts-slot" data-turnstile-slot data-step-part="4"></div>
 
-            <div class="form-foot field-full">
+            <div class="form-foot field-full" data-step-part="4">
               <p class="req-note"><span aria-hidden="true">*</span> Required</p>
               <button class="btn btn-primary btn-glow" type="submit" data-submit data-magnetic>Send message</button>
             </div>
             <p class="form-status field-full" role="status" aria-live="polite" data-form-status></p>
+
+            <div class="wiz-done field-full" data-wiz-done hidden>
+              <p class="step-q" tabindex="-1" data-done-title>Thank you - your message is on its way.</p>
+              <p>I'll reply personally within 2 working days.</p>
+              <button class="btn btn-ghost btn-sm" type="button" data-wiz-again>Send another message</button>
+            </div>
           </form>
+
+          <!-- After the form in the page, so phones reach the questions first; beside the intro on wide screens -->
+          <div class="direct" data-rise>
+            <h3>Or contact directly</h3>
+            <dl>
+              <div><dt>Email</dt><dd><a href="mailto:kristofers@truwio.com">kristofers@truwio.com</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/kristoferskelpis/" rel="noopener me" target="_blank">linkedin.com/in/kristoferskelpis</a></dd></div>
+
+              <div><dt>Overview</dt><dd><a href="./assets/docs/truwio-supplier-overview.pdf" download>One-page overview for suppliers</a> <span class="meta">(PDF, 185 KB)</span></dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
