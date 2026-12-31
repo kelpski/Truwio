@@ -32,7 +32,7 @@ export function validate(f) {
 }
 
 export function buildMail(v, env) {
-  const role = v.role === 'buyer' ? 'Buyer' : 'Supplier';
+  const role = v.role === 'buyer' ? 'Buyer' : 'Seller';
   const rows = [['Name', v.name], ['Company', v.company || '-'], ['Email', v.email], ['Role', role]];
   const text = `${rows.map(([k, x]) => `${k}: ${x}`).join('\n')}\n\n${v.message}\n\n-- \nSent from the contact form on truwio.com. Reply to this email to answer ${v.name}.`;
   const html = `<table style="border-collapse:collapse;font:14px/1.5 sans-serif">${rows.map(([k, x]) => `<tr><td style="padding:2px 12px 2px 0;color:#666">${k}</td><td><strong>${esc(x)}</strong></td></tr>`).join('')}</table>`
