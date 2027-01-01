@@ -566,28 +566,37 @@
         // On the last step go straight to the first box to fill in; elsewhere the question is read out.
         const target = at === total ? form.elements.name : steps[at - 1].querySelector('.step-q');
         target.focus({ preventScroll: true });
-        const r = form.getBoundingClientRect();
+        // Bring the form into view when its top, or the box to fill in, is off screen or under the header.
+        const r = form.getBoundingClientRect(), tr = target.getBoundingClientRect();
         const hb = header ? header.getBoundingClientRect().bottom : 0;
-        if (r.top < hb || r.top > window.innerHeight * 0.6) window.scrollBy({ top: r.top - hb - 16, behavior: state.reduced ? 'instant' : 'smooth' });
+        if (r.top < hb || r.top > window.innerHeight * 0.6 || tr.bottom > window.innerHeight - 24) window.scrollBy({ top: r.top - hb - 16, behavior: state.reduced ? 'instant' : 'smooth' });
       }
     };
+    let moving = false;
     const advanceFrom = (input) => {
+      if (moving) return;
+      moving = true;
       const n = Number(input.closest('[data-step]').dataset.step);
       setErr(input.name, false);
-      setTimeout(() => show(n + 1), state.reduced ? 0 : 180); // a moment to see the choice light up
+      setTimeout(() => { moving = false; show(n + 1); }, state.reduced ? 0 : 180); // a moment to see the choice light up
     };
-    // A pick moves on by itself when made with a tap, a click, Space or Enter - not while arrowing
-    // through the options with the keyboard (that only selects; Enter then moves on).
-    let keyPick = false;
-    form.addEventListener('keydown', (e) => {
-      if (!e.target.matches('input[type="radio"]')) return;
-      keyPick = e.key === ' ';
-      if (e.key === 'Enter') { e.preventDefault(); e.target.checked = true; e.target.dispatchEvent(new Event('change', { bubbles: true })); advanceFrom(e.target); }
-    });
-    form.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener('click', (e) => {
-      if (e.detail > 0 || keyPick) advanceFrom(r);
-      keyPick = false;
+    // A tap or click on an option card moves on by itself. The card (the label) gets the event in every
+    // browser; the click it forwards to the hidden radio looks "synthetic" in Safari, so it is not used.
+    form.querySelectorAll('.choice').forEach((card) => card.addEventListener('click', () => {
+      const input = document.getElementById(card.htmlFor);
+      if (!input || input.disabled) return;
+      input.checked = true;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      advanceFrom(input);
     }));
+    // Keyboard: arrow keys only select (so people can look through the options); Space or Enter moves on.
+    form.addEventListener('keydown', (e) => {
+      if (!e.target.matches('input[type="radio"]') || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      e.target.checked = true;
+      e.target.dispatchEvent(new Event('change', { bubbles: true }));
+      advanceFrom(e.target);
+    });
     form.querySelectorAll('[data-wiz-next]').forEach((b) => b.addEventListener('click', () => show(at + 1)));
     back.addEventListener('click', () => show(at - 1));
     window.addEventListener('truwio:role', () => show(2, { focus: false }));
