@@ -93,7 +93,12 @@
   padding: 6px 4px 6px 10px; border-radius: 10px; text-decoration: none; color: var(--muted);
   font: 500 0.8rem/1 var(--font-head); font-variant-numeric: tabular-nums;
 }
-.rail-dot { width: 22px; display: grid; place-items: center; }
+.rail-dot { width: 24px; min-height: 24px; display: grid; place-items: center; }
+/* Only the dot takes clicks: the link is as wide as its (usually invisible) label, which otherwise covered
+   content at the right edge - e.g. the contact form's options on 1024px-wide screens. Hovering the dot
+   still shows the label. */
+.chapter-rail, .chapter-rail * { pointer-events: none; }
+.chapter-rail .rail-dot { pointer-events: auto; cursor: pointer; }
 .rail-dot::before {
   content: ""; display: block; width: 6px; height: 6px; border-radius: 50%;
   background: rgba(160, 200, 255, 0.35); transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s;
@@ -106,7 +111,6 @@
 .chapter-rail a:hover .rail-dot::before { background: var(--amber); }
 .rail-track { position: absolute; right: 14px; top: 16px; bottom: 16px; width: 1px; background: rgba(160, 200, 255, 0.14); }
 .rail-fill { position: absolute; inset: 0; background: linear-gradient(180deg, var(--cyan), var(--amber)); transform-origin: top; transform: scaleY(var(--journey, 0)); box-shadow: 0 0 8px rgba(46, 230, 255, 0.5); }
-.chapter-rail .rail-label:not(:hover) { pointer-events: none; }
 /* Narrower computer screens: only the current chapter's label shows (on hover or keyboard focus any label), so it never covers text */
 @media (max-width: 1500px) { .chapter-rail a[aria-current="step"]:not(:hover):not(:focus-visible) .rail-label { opacity: 0; } }
 @media (max-aspect-ratio: 1/1) and (max-width: 1200px) {
@@ -741,3 +745,7 @@
 @media (min-width: 701px) {
   .flow .content::before { -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent); inset-inline: -3.5rem; }
 }
+
+/* No rubber-band bounce or pull-to-refresh at the top of the page on phones: dragging the fixed 3D
+   background and header past the top made scrolling back up stutter. */
+html.flow, .flow body { overscroll-behavior-y: none; }

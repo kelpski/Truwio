@@ -159,7 +159,9 @@ function render(tpl, lang, page) {
     p.jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c').replace(/\n/g, '\n  ');
   }
   const t0 = dict[lang];
-  p.langSwitchHtml = other ? `<a class="lang-switch" href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch><span class="sr-only">${esc(t0.ui.langLabel)}: </span>${esc(t0.ui.switchTo)} <span class="lang-code" aria-hidden="true">${other}</span></a>` : '';
+  // EN | LV pill: the page's own language is the filled bubble (EN cyan, LV amber); the link goes to the other.
+  const pill = [lang, other].sort().map((l) => `<span class="lang-opt lang-${l}${l === lang ? ' is-current' : ''}">${l}</span>`).join('');
+  p.langSwitchHtml = other ? `<a class="lang-switch" href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch><span class="sr-only"><span lang="${lang}">${esc(t0.ui.langLabel)}:</span> ${esc(t0.ui.switchTo)}</span><span class="lang-pill" aria-hidden="true">${pill}</span></a>` : '';
   p.langSwitchFooterHtml = other ? `<a href="${p.alt}" hreflang="${other}" lang="${other}" data-lang-switch>${esc(t0.ui.switchTo)}</a>` : '';
   const c = configFor(lang);
   const ctx = `${lang}/${page.tpl}`;
